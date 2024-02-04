@@ -9,6 +9,8 @@ namespace HoleGame
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
 
+        private SpriteFont _font;
+
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -27,6 +29,7 @@ namespace HoleGame
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
 
+            _font = Content.Load<SpriteFont>("Font1");
             // TODO: use this.Content to load your game content here
         }
 
@@ -45,6 +48,12 @@ namespace HoleGame
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
             // TODO: Add your drawing code here
+
+            _spriteBatch.Begin();
+
+            _spriteBatch.DrawString(_font, "test", new Vector2(15, 15), Color.Black);
+            _spriteBatch.End();
+
 
             base.Draw(gameTime);
         }

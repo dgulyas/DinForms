@@ -60,16 +60,18 @@ namespace HoleGame
         {
             var mouseState = Mouse.GetState();
 
+            var holeRad = _circle.Height / 2;
+
             if (previousMouseState.LeftButton == ButtonState.Released && mouseState.LeftButton == ButtonState.Pressed)
             {
-                if (Vector2.Distance(new Vector2(mouseState.X, mouseState.Y), Center) > 100)
+                if (Vector2.Distance(new Vector2(mouseState.X, mouseState.Y), Center) > holeRad)
                 {
                     circles.Add(new Vector2(mouseState.X, mouseState.Y));
                 }
             }
 
-            score += circles.Count(c => Vector2.Distance(c, Center) < 100);
-            circles.RemoveAll(c => Vector2.Distance(c, Center) < 100);
+            score += circles.Count(c => Vector2.Distance(c, Center) < holeRad);
+            circles.RemoveAll(c => Vector2.Distance(c, Center) < holeRad);
             for (int i = 0; i < circles.Count; i++)
             {
                 var circle = circles[i];
@@ -94,7 +96,9 @@ namespace HoleGame
             {
                 _spriteBatch.DrawCircle(p, 20, 20, Color.Orange);
             }
-            _spriteBatch.Draw(_circle, Center, Color.Orange);
+
+            var textureCenter = new Vector2(_circle.Width / 2, _circle.Height / 2);
+            _spriteBatch.Draw(_circle, Center, null, Color.Orange, 0f, textureCenter, 1f, SpriteEffects.None, 1f);
             _spriteBatch.DrawString(_font, $"Score: {score}", new Vector2(15, 15), Color.Orange);
             _spriteBatch.End();
 

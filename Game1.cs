@@ -1,6 +1,10 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using MonoTest.Common;
+using System.Collections.Generic;
+using System.Linq;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace HoleGame
 {
@@ -9,20 +13,39 @@ namespace HoleGame
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
 
+        int screenSize = 1200;
+
+        List<Vector2> circles;
+        MouseState previousMouseState;
+        Vector2 Center;
+        int score = 0;
         private SpriteFont _font;
+        private Texture2D _circle;
 
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
+
+            circles = new List<Vector2>();
+
+            Center = new Vector2(screenSize / 2, screenSize / 2);
         }
 
         protected override void Initialize()
         {
-            // TODO: Add your initialization logic here
+            SetupGraphics();
 
             base.Initialize();
+        }
+
+        private void SetupGraphics()
+        {
+            _graphics.IsFullScreen = false;
+            _graphics.PreferredBackBufferWidth = screenSize;
+            _graphics.PreferredBackBufferHeight = screenSize;
+            _graphics.ApplyChanges();
         }
 
         protected override void LoadContent()
@@ -30,30 +53,50 @@ namespace HoleGame
             _spriteBatch = new SpriteBatch(GraphicsDevice);
 
             _font = Content.Load<SpriteFont>("Font1");
-            // TODO: use this.Content to load your game content here
+            _circle = Content.Load<Texture2D>("Circle");
         }
 
         protected override void Update(GameTime gameTime)
         {
-            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
-                Exit();
+            var mouseState = Mouse.GetState();
 
-            // TODO: Add your update logic here
+            if (previousMouseState.LeftButton == ButtonState.Released && mouseState.LeftButton == ButtonState.Pressed)
+            {
+                if (Vector2.Distance(new Vector2(mouseState.X, mouseState.Y), Center) > 100)
+                {
+                    circles.Add(new Vector2(mouseState.X, mouseState.Y));
+                }
+            }
+
+            score += circles.Count(c => Vector2.Distance(c, Center) < 100);
+            circles.RemoveAll(c => Vector2.Distance(c, Center) < 100);
+            for (int i = 0; i < circles.Count; i++)
+            {
+                var circle = circles[i];
+
+                var dir = Center - circle;
+                dir.Normalize();
+
+                circles[i] += dir * 2;
+            }
+
+            previousMouseState = mouseState;
 
             base.Update(gameTime);
         }
 
         protected override void Draw(GameTime gameTime)
         {
-            GraphicsDevice.Clear(Color.CornflowerBlue);
-
-            // TODO: Add your drawing code here
+            GraphicsDevice.Clear(Color.Black);
 
             _spriteBatch.Begin();
-
-            _spriteBatch.DrawString(_font, "test", new Vector2(15, 15), Color.Black);
+            foreach (var p in circles)
+            {
+                _spriteBatch.DrawCircle(p, 20, 20, Color.Orange);
+            }
+            _spriteBatch.Draw(_circle, Center, Color.Orange);
+            _spriteBatch.DrawString(_font, $"Score: {score}", new Vector2(15, 15), Color.Orange);
             _spriteBatch.End();
-
 
             base.Draw(gameTime);
         }

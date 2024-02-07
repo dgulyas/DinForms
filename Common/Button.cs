@@ -41,12 +41,17 @@ namespace HoleGame.Common
             return _rectangle.Contains(point);
         }
 
+        public void SetText(string text)
+        {
+            _text = text;
+        }
+
         public void Draw(SpriteBatch sb)
         {
             sb.Draw(_texture, _rectangle, _color);
             if(_text != null && _font != null)
             {
-                sb.DrawString(_font, _text, _textPosition, Color.White);
+                sb.DrawString(_font, _text, _textPosition, _textColor);
             }
         }
 

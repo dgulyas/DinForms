@@ -60,7 +60,7 @@ namespace HoleGame
             _circle = Content.Load<Texture2D>("Circle");
             _square = Content.Load<Texture2D>("Square");
 
-            var button = new Button(_square, new Rectangle(15, 80, 220, 50), default, _font, "Buy Mother");
+            var button = new Button(_square, new Rectangle(15, 80, 220, 100), default, _font, "Buy Mother\nW: 100");
             Buttons.Add("BuyMother", button);
             button.Click += AddMother;
         }

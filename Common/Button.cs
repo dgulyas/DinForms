@@ -27,7 +27,7 @@ namespace HoleGame.Common
             _textColor = txtColor == default ? Color.Red : buttonColor;
             if(_text != null)
             {
-                _textPosition = new Vector2(_rectangle.X + 10, _rectangle.Y);
+                _textPosition = new Vector2(_rectangle.X + 10, _rectangle.Y + 5);
             }
         }
 

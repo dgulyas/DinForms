@@ -21,7 +21,9 @@ namespace HoleGame
         Dictionary<string, Button> _buttons;
         MouseState previousMouseState;
         Vector2 _screenCenter;
-        int score = 0;
+        int _score = 0;
+        double _birthTimer;
+        readonly double _birthInterval = 8500; //milliseconds
 
         Assets _assets;
 
@@ -34,6 +36,7 @@ namespace HoleGame
             _mothers = new List<Vector2>();
             _buttons = new Dictionary<string, Button>();
             _screenCenter = new Vector2(screenSize / 2, screenSize / 2);
+            _birthTimer = _birthInterval;
         }
 
         protected override void Initialize()
@@ -72,12 +75,12 @@ namespace HoleGame
         public void AddMother(object sender, EventArgs e)
         {
             var cost = MotherCost();
-            if(score < cost)
+            if(_score < cost)
             {
                 return;
             }
 
-            score -= cost;
+            _score -= cost;
             var angle = 29 * _mothers.Count;
             _mothers.Add(_screenCenter + new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle)) * (screenSize / 3));
             _buttons["BuyMother"].SetText($"Buy Mother\n{MotherCost()}W");
@@ -90,6 +93,16 @@ namespace HoleGame
 
         protected override void Update(GameTime gameTime)
         {
+            _birthTimer -= gameTime.ElapsedGameTime.TotalMilliseconds;
+            if( _birthTimer < 0)
+            {
+                foreach (var m in _mothers)
+                {
+                    _circles.Add(new Vector2(m.X, m.Y));
+                }
+                _birthTimer = _birthInterval + _birthTimer;
+            }
+
             var mouseState = Mouse.GetState();
 
             var holeRad = _assets.Circle.Height / 2;
@@ -110,7 +123,7 @@ namespace HoleGame
                 }
             }
 
-            score += _circles.Count(c => Vector2.Distance(c, _screenCenter) < holeRad);
+            _score += _circles.Count(c => Vector2.Distance(c, _screenCenter) < holeRad);
             _circles.RemoveAll(c => Vector2.Distance(c, _screenCenter) < holeRad);
             for (int i = 0; i < _circles.Count; i++)
             {
@@ -147,7 +160,7 @@ namespace HoleGame
 
             var textureCenter = new Vector2(_assets.Circle.Width / 2, _assets.Circle.Height / 2);
             _spriteBatch.Draw(_assets.Circle, _screenCenter, null, Color.Orange, 0f, textureCenter, 1f, SpriteEffects.None, 1f);
-            _spriteBatch.DrawString(_assets.Font, $"Worth: {score}", new Vector2(15, 15), Color.Orange);
+            _spriteBatch.DrawString(_assets.Font, $"Worth: {_score}", new Vector2(15, 15), Color.Orange);
             _spriteBatch.End();
 
             base.Draw(gameTime);

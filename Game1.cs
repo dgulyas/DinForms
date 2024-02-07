@@ -1,4 +1,5 @@
 ﻿using HoleGame.Common;
+using HoleGame.State;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -16,10 +17,10 @@ namespace HoleGame
 
         int screenSize = 1200;
 
-        List<Vector2> _circles;
+        List<Child> _children;
         List<Vector2> _mothers;
         Dictionary<string, Button> _buttons;
-        MouseState previousMouseState;
+        MouseState _previousMouseState;
         Vector2 _screenCenter;
         int _score = 0;
         double _birthTimer;
@@ -32,7 +33,7 @@ namespace HoleGame
             _assets = new Assets();
             _graphics = new GraphicsDeviceManager(this);
 
-            _circles = new List<Vector2>();
+            _children = new List<Child>();
             _mothers = new List<Vector2>();
             _buttons = new Dictionary<string, Button>();
             _screenCenter = new Vector2(screenSize / 2, screenSize / 2);
@@ -75,7 +76,7 @@ namespace HoleGame
         public void AddMother(object sender, EventArgs e)
         {
             var cost = MotherCost();
-            if(_score < cost)
+            if (_score < cost)
             {
                 return;
             }
@@ -94,20 +95,20 @@ namespace HoleGame
         protected override void Update(GameTime gameTime)
         {
             _birthTimer -= gameTime.ElapsedGameTime.TotalMilliseconds;
-            if( _birthTimer < 0)
+            if (_birthTimer < 0)
             {
                 foreach (var m in _mothers)
                 {
-                    _circles.Add(new Vector2(m.X, m.Y));
+                    _children.Add(new Child(new Vector2(m.X, m.Y), _screenCenter));
                 }
                 _birthTimer = _birthInterval + _birthTimer;
             }
 
             var mouseState = Mouse.GetState();
 
-            var holeRad = _assets.Circle.Height / 2;
+            var holeRad = 50;
 
-            if (previousMouseState.LeftButton == ButtonState.Released && mouseState.LeftButton == ButtonState.Pressed)
+            if (_previousMouseState.LeftButton == ButtonState.Released && mouseState.LeftButton == ButtonState.Pressed)
             {
                 var clickLocation = new Vector2(mouseState.X, mouseState.Y);
                 foreach (var b in _buttons.Values)
@@ -119,23 +120,18 @@ namespace HoleGame
                 }
                 if (Vector2.Distance(clickLocation, _screenCenter) > holeRad)
                 {
-                    _circles.Add(clickLocation);
+                    _children.Add(new Child(clickLocation, _screenCenter));
                 }
             }
 
-            _score += _circles.Count(c => Vector2.Distance(c, _screenCenter) < holeRad);
-            _circles.RemoveAll(c => Vector2.Distance(c, _screenCenter) < holeRad);
-            for (int i = 0; i < _circles.Count; i++)
+            foreach (var c in _children)
             {
-                var circle = _circles[i];
-
-                var dir = _screenCenter - circle;
-                dir.Normalize();
-
-                _circles[i] += dir * 2;
+                c.Tick(null);
             }
+            _score += _children.Count(c => c.IsDead);
+            _children.RemoveAll(c => c.IsDead);
 
-            previousMouseState = mouseState;
+            _previousMouseState = mouseState;
 
             base.Update(gameTime);
         }
@@ -145,9 +141,9 @@ namespace HoleGame
             GraphicsDevice.Clear(Color.Black);
 
             _spriteBatch.Begin();
-            foreach (var p in _circles)
+            foreach (var c in _children)
             {
-                _spriteBatch.DrawCircle(p, 20, 20, Color.Orange);
+                _spriteBatch.DrawCircle(c.Position, 20, 20, Color.Orange);
             }
             foreach (var b in _buttons.Values)
             {

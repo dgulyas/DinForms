@@ -62,7 +62,7 @@ namespace HoleGame
 
         private void CreateInterface()
         {
-            var button = new Button(_assets.Square, new Rectangle(15, 80, 253, 92), default, _assets.Font, "Buy Mother\n100W");
+            var button = new Button(_assets.Square, new Vector2(15, 80), _assets.Font, "Buy Mother\n100W");
             _buttons.Add("BuyMother", button);
             button.Click += AddMother;
         }

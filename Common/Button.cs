@@ -6,6 +6,9 @@ namespace HoleGame.Common
 {
     internal class Button
     {
+        //The size of the button is set in the constructor.
+        //If the text is changed to be bigger the button won't grow.
+
         private Texture2D _texture;
         private Rectangle _rectangle;
         private Color _color;
@@ -16,19 +19,21 @@ namespace HoleGame.Common
         private Vector2 _textPosition;
         public event EventHandler Click;
 
-        public Button(Texture2D texture, Rectangle rectangle, Color buttonColor = default, SpriteFont font = null, string text = null, Color txtColor = default)
+        private static int textXOffset = 10;
+        private static int textYOffset = 6;
+
+        public Button(Texture2D texture, Vector2 location, SpriteFont font, string text, Color buttonColor = default, Color txtColor = default)
         {
             _texture = texture;
-            _rectangle = rectangle;
             _color = buttonColor == default ? Color.Orange : buttonColor;
 
             _font = font;
             _text = text;
             _textColor = txtColor == default ? Color.Red : buttonColor;
-            if(_text != null)
-            {
-                _textPosition = new Vector2(_rectangle.X + 10, _rectangle.Y + 5);
-            }
+            _textPosition = new Vector2(location.X + textXOffset, location.Y + textYOffset);
+
+            var x = _font.MeasureString(_text);
+            _rectangle = new Rectangle((int)location.X, (int)location.Y, (int)x.X + 2 * textXOffset, (int)x.Y + 2 * textYOffset);
         }
 
         public void ClickButton()

@@ -17,6 +17,7 @@ namespace HoleGame
         int screenSize = 1200;
 
         List<Vector2> _circles;
+        List<Vector2> _mothers;
         Dictionary<string, Button> _buttons;
         MouseState previousMouseState;
         Vector2 _screenCenter;
@@ -30,6 +31,7 @@ namespace HoleGame
             _graphics = new GraphicsDeviceManager(this);
 
             _circles = new List<Vector2>();
+            _mothers = new List<Vector2>();
             _buttons = new Dictionary<string, Button>();
             _screenCenter = new Vector2(screenSize / 2, screenSize / 2);
         }
@@ -62,15 +64,28 @@ namespace HoleGame
 
         private void CreateInterface()
         {
-            var button = new Button(_assets.Square, new Vector2(15, 80), _assets.Font, "Buy Mother\n100W");
+            var button = new Button(_assets.Square, new Vector2(15, 80), _assets.Font, $"Buy Mother\n{MotherCost()}W");
             _buttons.Add("BuyMother", button);
             button.Click += AddMother;
         }
 
         public void AddMother(object sender, EventArgs e)
         {
-            score += 1;
-            //TODO: Add mother logic
+            var cost = MotherCost();
+            if(score < cost)
+            {
+                return;
+            }
+
+            score -= cost;
+            var angle = 29 * _mothers.Count;
+            _mothers.Add(_screenCenter + new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle)) * (screenSize / 3));
+            _buttons["BuyMother"].SetText($"Buy Mother\n{MotherCost()}W");
+        }
+
+        public int MotherCost()
+        {
+            return _mothers.Count * _mothers.Count;
         }
 
         protected override void Update(GameTime gameTime)
@@ -124,6 +139,10 @@ namespace HoleGame
             foreach (var b in _buttons.Values)
             {
                 b.Draw(_spriteBatch);
+            }
+            foreach (var m in _mothers)
+            {
+                _spriteBatch.DrawCircle(m, 20, 20, Color.OrangeRed);
             }
 
             var textureCenter = new Vector2(_assets.Circle.Width / 2, _assets.Circle.Height / 2);

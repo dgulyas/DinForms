@@ -4,10 +4,11 @@
 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MonoTest.Common;
 using System;
 using System.Collections.Generic;
 
-namespace MonoTest.Common
+namespace HoleGame.Common
 {
     public static class Primitives2D
     {

@@ -3,7 +3,6 @@ using HoleGame.State;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using MonoTest.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,7 +17,7 @@ namespace HoleGame
         int screenSize = 1200;
 
         List<Child> _children;
-        List<Vector2> _mothers;
+        List<Mother> _mothers;
         Dictionary<string, Button> _buttons;
         MouseState _previousMouseState;
         Vector2 _screenCenter;
@@ -34,7 +33,7 @@ namespace HoleGame
             _graphics = new GraphicsDeviceManager(this);
 
             _children = new List<Child>();
-            _mothers = new List<Vector2>();
+            _mothers = new List<Mother>();
             _buttons = new Dictionary<string, Button>();
             _screenCenter = new Vector2(screenSize / 2, screenSize / 2);
             _birthTimer = _birthInterval;
@@ -82,8 +81,7 @@ namespace HoleGame
             }
 
             _score -= cost;
-            var angle = 29 * _mothers.Count;
-            _mothers.Add(_screenCenter + new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle)) * (screenSize / 3));
+            _mothers.Add(new Mother(_mothers.Count, _screenCenter));
             _buttons["BuyMother"].SetText($"Buy Mother\n{MotherCost()}W");
         }
 
@@ -99,7 +97,7 @@ namespace HoleGame
             {
                 foreach (var m in _mothers)
                 {
-                    _children.Add(new Child(new Vector2(m.X, m.Y), _screenCenter));
+                    _children.Add(m.Birth(_screenCenter));
                 }
                 _birthTimer = _birthInterval + _birthTimer;
             }
@@ -143,7 +141,7 @@ namespace HoleGame
             _spriteBatch.Begin();
             foreach (var c in _children)
             {
-                _spriteBatch.DrawCircle(c.Position, 20, 20, Color.Orange);
+                c.Draw(_spriteBatch);
             }
             foreach (var b in _buttons.Values)
             {
@@ -151,7 +149,7 @@ namespace HoleGame
             }
             foreach (var m in _mothers)
             {
-                _spriteBatch.DrawCircle(m, 20, 20, Color.OrangeRed);
+                m.Draw(_spriteBatch);
             }
 
             var textureCenter = new Vector2(_assets.Circle.Width / 2, _assets.Circle.Height / 2);

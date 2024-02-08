@@ -1,8 +1,10 @@
-﻿using Microsoft.Xna.Framework;
+﻿using HoleGame.Common;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 
 namespace HoleGame.State
 {
-    internal class Child
+    public class Child
     {
         public Vector2 Position;
         public Vector2 Destination;
@@ -31,6 +33,11 @@ namespace HoleGame.State
             x.Normalize();
 
             Position += x * Speed;// * (int)gt.ElapsedGameTime.TotalMilliseconds;
+        }
+
+        public void Draw(SpriteBatch sb)
+        {
+            sb.DrawCircle(Position, 20, 20, Color.Orange);
         }
     }
 }

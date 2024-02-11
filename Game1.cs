@@ -1,4 +1,5 @@
-﻿using HoleGame.State.Spaces;
+﻿using HoleGame.State;
+using HoleGame.State.Spaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -11,8 +12,9 @@ namespace HoleGame
         private GraphicsDeviceManager _graphics;
         private Assets _assets;
 
-        private int screenSize = 1200;
+        private int screenSize = 1500;
         private ISpace _space;
+        private GlobalState _gState;
 
         private MouseState _previousMouseState;
 
@@ -20,6 +22,7 @@ namespace HoleGame
         {
             _assets = new Assets();
             _graphics = new GraphicsDeviceManager(this);
+            _gState = new GlobalState(new Vector2(screenSize, screenSize));
         }
 
         protected override void Initialize()
@@ -47,13 +50,13 @@ namespace HoleGame
             _assets.LoadAssets(Content);
 
             _space = new BirthRoom();
-            _space.Initialize(_assets, new Vector2(screenSize, screenSize));
+            _space.Initialize(_assets, _gState);
         }
 
         protected override void Update(GameTime gameTime)
         {
             var newSpace = _space.Update(gameTime, GetClickLocation());
-            if (newSpace != _space)
+            if (newSpace != null)
             {
                 _space = newSpace;
             }

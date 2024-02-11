@@ -10,14 +10,15 @@ namespace HoleGame.State.Spaces
 {
     public class BirthRoom : ISpace
     {
+        Assets _assets;
+        GlobalState _globalState;
+
         Vector2 _screenCenter;
         List<Child> _children;
         List<Mother> _mothers;
         Dictionary<string, Button> _buttons;
-        int _worth = 0;
         double _birthTimer;
-        readonly double _birthInterval = 8500; //milliseconds
-        Assets _assets;
+        readonly double _birthInterval = 4000; //milliseconds
 
         public BirthRoom() {
             _children = new List<Child>();
@@ -27,10 +28,12 @@ namespace HoleGame.State.Spaces
             _birthTimer = _birthInterval;
         }
 
-        public void Initialize(Assets assets, Vector2 screensize)
+        public void Initialize(Assets assets, GlobalState gs)
         {
             _assets = assets;
-            _screenCenter = screensize / 2;
+            _globalState = gs;
+
+            _screenCenter = _globalState.ScreenSize / 2;
             CreateInterface();
         }
 
@@ -44,12 +47,12 @@ namespace HoleGame.State.Spaces
         public void AddMother(object sender, EventArgs e)
         {
             var cost = MotherCost();
-            if (_worth < cost)
+            if (_globalState.Worth < cost)
             {
                 return;
             }
 
-            _worth -= cost;
+            _globalState.Worth -= cost;
             _mothers.Add(new Mother(_mothers.Count, _screenCenter));
             _buttons["BuyMother"].SetText($"Buy Mother\n{MotherCost()}W");
         }
@@ -96,7 +99,7 @@ namespace HoleGame.State.Spaces
             {
                 c.Tick(null);
             }
-            _worth += _children.Count(c => c.IsDead);
+            _globalState.Worth += _children.Count(c => c.IsDead);
             _children.RemoveAll(c => c.IsDead);
 
             return null;
@@ -125,7 +128,7 @@ namespace HoleGame.State.Spaces
 
             var textureCenter = new Vector2(_assets.Circle.Width / 2, _assets.Circle.Height / 2);
             sb.Draw(_assets.Circle, _screenCenter, null, Color.Orange, 0f, textureCenter, 1f, SpriteEffects.None, 1f);
-            sb.DrawString(_assets.Font, $"Worth: {_worth}", new Vector2(15, 15), Color.Orange);
+            sb.DrawString(_assets.Font, $"Worth: {_globalState.Worth}", new Vector2(15, 15), Color.Orange);
             sb.End();
         }
     }

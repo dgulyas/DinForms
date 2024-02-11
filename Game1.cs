@@ -1,11 +1,7 @@
-﻿using HoleGame.Common;
-using HoleGame.State;
+﻿using HoleGame.State.Spaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace HoleGame
 {
@@ -13,30 +9,17 @@ namespace HoleGame
     {
         private SpriteBatch _spriteBatch;
         private GraphicsDeviceManager _graphics;
+        private Assets _assets;
 
-        int screenSize = 1200;
+        private int screenSize = 1200;
+        private ISpace _space;
 
-        List<Child> _children;
-        List<Mother> _mothers;
-        Dictionary<string, Button> _buttons;
-        MouseState _previousMouseState;
-        Vector2 _screenCenter;
-        int _score = 0;
-        double _birthTimer;
-        readonly double _birthInterval = 8500; //milliseconds
-
-        Assets _assets;
+        private MouseState _previousMouseState;
 
         public Game1()
         {
             _assets = new Assets();
             _graphics = new GraphicsDeviceManager(this);
-
-            _children = new List<Child>();
-            _mothers = new List<Mother>();
-            _buttons = new Dictionary<string, Button>();
-            _screenCenter = new Vector2(screenSize / 2, screenSize / 2);
-            _birthTimer = _birthInterval;
         }
 
         protected override void Initialize()
@@ -62,101 +45,39 @@ namespace HoleGame
 
             Content.RootDirectory = "Content";
             _assets.LoadAssets(Content);
-            CreateInterface();
-        }
 
-        private void CreateInterface()
-        {
-            var button = new Button(_assets.Square, new Vector2(15, 80), _assets.Font, $"Buy Mother\n{MotherCost()}W");
-            _buttons.Add("BuyMother", button);
-            button.Click += AddMother;
-        }
-
-        public void AddMother(object sender, EventArgs e)
-        {
-            var cost = MotherCost();
-            if (_score < cost)
-            {
-                return;
-            }
-
-            _score -= cost;
-            _mothers.Add(new Mother(_mothers.Count, _screenCenter));
-            _buttons["BuyMother"].SetText($"Buy Mother\n{MotherCost()}W");
-        }
-
-        public int MotherCost()
-        {
-            return _mothers.Count * _mothers.Count;
+            _space = new BirthRoom();
+            _space.Initialize(_assets, new Vector2(screenSize, screenSize));
         }
 
         protected override void Update(GameTime gameTime)
         {
-            _birthTimer -= gameTime.ElapsedGameTime.TotalMilliseconds;
-            if (_birthTimer < 0)
+            var newSpace = _space.Update(gameTime, GetClickLocation());
+            if (newSpace != _space)
             {
-                foreach (var m in _mothers)
-                {
-                    _children.Add(m.Birth(_screenCenter));
-                }
-                _birthTimer = _birthInterval + _birthTimer;
+                _space = newSpace;
             }
+            base.Update(gameTime);
+        }
+
+        private Vector2? GetClickLocation()
+        {
+            Vector2? clickLocation = null;
 
             var mouseState = Mouse.GetState();
-
-            var holeRad = 50;
-
             if (_previousMouseState.LeftButton == ButtonState.Released && mouseState.LeftButton == ButtonState.Pressed)
             {
-                var clickLocation = new Vector2(mouseState.X, mouseState.Y);
-                foreach (var b in _buttons.Values)
-                {
-                    if (b.ContainsPoint(clickLocation))
-                    {
-                        b.ClickButton();
-                    }
-                }
-                if (Vector2.Distance(clickLocation, _screenCenter) > holeRad)
-                {
-                    _children.Add(new Child(clickLocation, _screenCenter));
-                }
+                clickLocation = new Vector2(mouseState.X, mouseState.Y);
             }
-
-            foreach (var c in _children)
-            {
-                c.Tick(null);
-            }
-            _score += _children.Count(c => c.IsDead);
-            _children.RemoveAll(c => c.IsDead);
-
             _previousMouseState = mouseState;
-
-            base.Update(gameTime);
+            return clickLocation;
         }
 
         protected override void Draw(GameTime gameTime)
         {
-            GraphicsDevice.Clear(Color.Black);
+            GraphicsDevice.Clear(_space.GetBackgroundColor());
 
-            _spriteBatch.Begin();
-            foreach (var c in _children)
-            {
-                c.Draw(_spriteBatch);
-            }
-            foreach (var b in _buttons.Values)
-            {
-                b.Draw(_spriteBatch);
-            }
-            foreach (var m in _mothers)
-            {
-                m.Draw(_spriteBatch);
-            }
-
-            var textureCenter = new Vector2(_assets.Circle.Width / 2, _assets.Circle.Height / 2);
-            _spriteBatch.Draw(_assets.Circle, _screenCenter, null, Color.Orange, 0f, textureCenter, 1f, SpriteEffects.None, 1f);
-            _spriteBatch.DrawString(_assets.Font, $"Worth: {_score}", new Vector2(15, 15), Color.Orange);
-            _spriteBatch.End();
-
+            _space.Draw(_spriteBatch);
             base.Draw(gameTime);
         }
     }

@@ -3,6 +3,7 @@ using HoleGame.State.Spaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System.Collections.Generic;
 
 namespace HoleGame
 {
@@ -13,7 +14,8 @@ namespace HoleGame
         private Assets _assets;
 
         private int screenSize = 1500;
-        private ISpace _space;
+        private ISpace _activeSpace;
+        private Dictionary<string, ISpace> _spaces;
         private GlobalState _gState;
 
         private MouseState _previousMouseState;
@@ -49,16 +51,19 @@ namespace HoleGame
             Content.RootDirectory = "Content";
             _assets.LoadAssets(Content);
 
-            _space = new BirthRoom();
-            _space.Initialize(_assets, _gState);
+            var space = new BirthRoom();
+            space.Initialize(_assets, _gState);
+            _spaces.Add(BirthRoom.ID, _activeSpace);
+
+            _activeSpace = space;
         }
 
         protected override void Update(GameTime gameTime)
         {
-            var newSpace = _space.Update(gameTime, GetClickLocation());
+            var newSpace = _activeSpace.Update(gameTime, GetClickLocation());
             if (newSpace != null)
             {
-                _space = newSpace;
+                _activeSpace = newSpace;
             }
             base.Update(gameTime);
         }
@@ -78,9 +83,9 @@ namespace HoleGame
 
         protected override void Draw(GameTime gameTime)
         {
-            GraphicsDevice.Clear(_space.GetBackgroundColor());
+            GraphicsDevice.Clear(_activeSpace.GetBackgroundColor());
 
-            _space.Draw(_spriteBatch);
+            _activeSpace.Draw(_spriteBatch);
             base.Draw(gameTime);
         }
     }

@@ -10,6 +10,8 @@ namespace HoleGame.State.Spaces
 {
     public class BirthRoom : ISpace
     {
+        public static string ID = "BirthRoom";
+
         Assets _assets;
         GlobalState _globalState;
 

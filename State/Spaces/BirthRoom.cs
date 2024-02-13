@@ -114,7 +114,6 @@ namespace HoleGame.State.Spaces
 
         public void Draw(SpriteBatch sb)
         {
-            sb.Begin();
             foreach (var c in _children)
             {
                 c.Draw(sb);
@@ -131,7 +130,6 @@ namespace HoleGame.State.Spaces
             var textureCenter = new Vector2(_assets.Circle.Width / 2, _assets.Circle.Height / 2);
             sb.Draw(_assets.Circle, _screenCenter, null, Color.Orange, 0f, textureCenter, 1f, SpriteEffects.None, 1f);
             sb.DrawString(_assets.Font, $"Worth: {_globalState.Worth}", new Vector2(15, 15), Color.Orange);
-            sb.End();
         }
     }
 }

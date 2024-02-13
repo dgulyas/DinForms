@@ -60,5 +60,14 @@ namespace HoleGame.Common
             }
         }
 
+        public int GetHeight()
+        {
+            return _rectangle.Height;
+        }
+
+        public int GetWidth()
+        {
+            return _rectangle.Width;
+        }
     }
 }

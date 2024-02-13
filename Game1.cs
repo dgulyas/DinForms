@@ -25,6 +25,7 @@ namespace HoleGame
             _assets = new Assets();
             _graphics = new GraphicsDeviceManager(this);
             _gState = new GlobalState(new Vector2(screenSize, screenSize));
+            _spaces = new Dictionary<string, ISpace>();
         }
 
         protected override void Initialize()
@@ -51,9 +52,13 @@ namespace HoleGame
             Content.RootDirectory = "Content";
             _assets.LoadAssets(Content);
 
-            var space = new BirthRoom();
+            ISpace space = new BirthRoom();
             space.Initialize(_assets, _gState);
-            _spaces.Add(BirthRoom.ID, _activeSpace);
+            _spaces.Add(BirthRoom.ID, space);
+
+            space = new StockMarket();
+            space.Initialize(_assets, _gState);
+            _spaces.Add(StockMarket.ID, space);
 
             _activeSpace = space;
         }
@@ -85,7 +90,10 @@ namespace HoleGame
         {
             GraphicsDevice.Clear(_activeSpace.GetBackgroundColor());
 
+            _spriteBatch.Begin();
             _activeSpace.Draw(_spriteBatch);
+            _spriteBatch.End();
+
             base.Draw(gameTime);
         }
     }

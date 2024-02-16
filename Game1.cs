@@ -26,6 +26,8 @@ namespace HoleGame
             _graphics = new GraphicsDeviceManager(this);
             _gState = new GlobalState(new Vector2(screenSize, screenSize));
             _spaces = new Dictionary<string, ISpace>();
+
+            _gState.Worth += 100;
         }
 
         protected override void Initialize()

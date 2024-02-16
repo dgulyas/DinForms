@@ -56,7 +56,7 @@ namespace HoleGame.State.Spaces
 
             _globalState.Worth -= cost;
             _mothers.Add(new Mother(_mothers.Count, _screenCenter));
-            _buttons["BuyMother"].SetText($"Buy Mother\n{MotherCost()}W");
+            _buttons["BuyMother"].Text = $"Buy Mother\n{MotherCost()}W";
         }
 
         public int MotherCost()

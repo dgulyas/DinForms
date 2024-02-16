@@ -10,12 +10,12 @@ namespace HoleGame.State
     {
         public string Name;
         public int Owned;
-        public Func<int, int> Cost;
+        public Func<int, int> CostFunc;
 
         public Stock(string name, Func<int, int> cost)
         {
             Name = name;
-            Cost = cost;
+            CostFunc = cost;
             Owned = 0;
         }
     }

@@ -1,4 +1,6 @@
-﻿using Microsoft.Xna.Framework;
+﻿using HoleGame.State.Spaces;
+using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 
 namespace HoleGame.State
 {
@@ -7,10 +9,18 @@ namespace HoleGame.State
     {
         public int Worth = 0;
         public Vector2 ScreenSize;
+        public Dictionary<SpaceNames, ISpace> Spaces = new Dictionary<SpaceNames, ISpace>();
 
         public GlobalState(Vector2 screenSize)
         {
             ScreenSize = screenSize;
         }
+    }
+
+    public enum SpaceNames
+    {
+        Nexus,
+        BirthRoom,
+        StockMarket
     }
 }

@@ -15,7 +15,7 @@ namespace HoleGame
 
         private int screenSize = 1500;
         private ISpace _activeSpace;
-        private Dictionary<string, ISpace> _spaces;
+        private Dictionary<SpaceNames, ISpace> _spaces;
         private GlobalState _gState;
 
         private MouseState _previousMouseState;
@@ -25,7 +25,7 @@ namespace HoleGame
             _assets = new Assets();
             _graphics = new GraphicsDeviceManager(this);
             _gState = new GlobalState(new Vector2(screenSize, screenSize));
-            _spaces = new Dictionary<string, ISpace>();
+            _gState.Spaces = new Dictionary<SpaceNames, ISpace>();
 
             _gState.Worth += 100;
         }
@@ -54,15 +54,19 @@ namespace HoleGame
             Content.RootDirectory = "Content";
             _assets.LoadAssets(Content);
 
-            ISpace space = new BirthRoom();
+            ISpace space = new Nexus();
             space.Initialize(_assets, _gState);
-            _spaces.Add(BirthRoom.ID, space);
+            _gState.Spaces.Add(SpaceNames.Nexus, space);
+
+            space = new BirthRoom();
+            space.Initialize(_assets, _gState);
+            _gState.Spaces.Add(SpaceNames.BirthRoom, space);
 
             space = new StockMarket();
             space.Initialize(_assets, _gState);
-            _spaces.Add(StockMarket.ID, space);
+            _gState.Spaces.Add(SpaceNames.StockMarket, space);
 
-            _activeSpace = space;
+            _activeSpace = _gState.Spaces[SpaceNames.Nexus];
         }
 
         protected override void Update(GameTime gameTime)

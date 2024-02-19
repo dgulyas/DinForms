@@ -4,7 +4,7 @@ using System;
 
 namespace HoleGame.Common
 {
-    internal class Button
+    public class Button
     {
         //The size of the button is set in the constructor.
         //If the text is changed to be bigger the button won't grow.

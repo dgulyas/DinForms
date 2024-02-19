@@ -45,7 +45,8 @@ namespace HoleGame.State.Spaces
             var button = new Button(_assets.Square, new Vector2(15, 80), _assets.Font, $"Buy Mother\n{MotherCost()}W");
             _buttons.Add("BuyMother", button);
             button.Click += AddMother;
-
+            //TODO: Give each room a title, top center. Make it use a string defined by each space.
+            //TODO: Move nexus button to top right corner so there's a header.
             _nexusButton = new Button(_assets.Square, new Vector2(15, 0), _assets.Font, "Nexus");
             _nexusButton.SetButtonLocation(new Vector2(_nexusButton.Rect.X,
                 _gState.ScreenSize.Y - _nexusButton.Rect.Height - 15));

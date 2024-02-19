@@ -13,12 +13,13 @@ namespace HoleGame.State.Spaces
         public static string ID = "BirthRoom";
 
         Assets _assets;
-        GlobalState _globalState;
+        GlobalState _gState;
 
         Vector2 _screenCenter;
         List<Child> _children;
         List<Mother> _mothers;
         Dictionary<string, Button> _buttons;
+        Button _nexusButton;
         double _birthTimer;
         readonly double _birthInterval = 4000; //milliseconds
 
@@ -33,9 +34,9 @@ namespace HoleGame.State.Spaces
         public void Initialize(Assets assets, GlobalState gs)
         {
             _assets = assets;
-            _globalState = gs;
+            _gState = gs;
 
-            _screenCenter = _globalState.ScreenSize / 2;
+            _screenCenter = _gState.ScreenSize / 2;
             CreateInterface();
         }
 
@@ -44,17 +45,21 @@ namespace HoleGame.State.Spaces
             var button = new Button(_assets.Square, new Vector2(15, 80), _assets.Font, $"Buy Mother\n{MotherCost()}W");
             _buttons.Add("BuyMother", button);
             button.Click += AddMother;
+
+            _nexusButton = new Button(_assets.Square, new Vector2(15, 0), _assets.Font, "Nexus");
+            _nexusButton.SetButtonLocation(new Vector2(_nexusButton.Rect.X,
+                _gState.ScreenSize.Y - _nexusButton.Rect.Height - 15));
         }
 
         public void AddMother(object sender, EventArgs e)
         {
             var cost = MotherCost();
-            if (_globalState.Worth < cost)
+            if (_gState.Worth < cost)
             {
                 return;
             }
 
-            _globalState.Worth -= cost;
+            _gState.Worth -= cost;
             _mothers.Add(new Mother(_mothers.Count, _screenCenter));
             _buttons["BuyMother"].Text = $"Buy Mother\n{MotherCost()}W";
         }
@@ -84,6 +89,12 @@ namespace HoleGame.State.Spaces
             if (clickLocation.HasValue)
             {
                 var cl = clickLocation.Value;
+
+                if (_nexusButton.ContainsPoint(cl))
+                {
+                    return _gState.Spaces[SpaceNames.Nexus];
+                }
+
                 foreach (var b in _buttons.Values)
                 {
                     if (b.ContainsPoint(cl))
@@ -101,7 +112,7 @@ namespace HoleGame.State.Spaces
             {
                 c.Tick(null);
             }
-            _globalState.Worth += _children.Count(c => c.IsDead);
+            _gState.Worth += _children.Count(c => c.IsDead);
             _children.RemoveAll(c => c.IsDead);
 
             return null;
@@ -127,9 +138,11 @@ namespace HoleGame.State.Spaces
                 m.Draw(sb);
             }
 
+            _nexusButton.Draw(sb);
+
             var textureCenter = new Vector2(_assets.Circle.Width / 2, _assets.Circle.Height / 2);
             sb.Draw(_assets.Circle, _screenCenter, null, Color.Orange, 0f, textureCenter, 1f, SpriteEffects.None, 1f);
-            sb.DrawString(_assets.Font, $"Worth: {_globalState.Worth}", new Vector2(15, 15), Color.Orange);
+            sb.DrawString(_assets.Font, $"Worth: {_gState.Worth}", new Vector2(15, 15), Color.Orange);
         }
     }
 }

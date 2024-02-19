@@ -15,6 +15,7 @@ namespace HoleGame.State.Spaces
 
         List<Stock> _stocks;
         List<Button> _buttons;
+        Button _nexusButton;
 
         //All texts go in _texts, but the two kinds that get
         //updated are kept track of separately as well.
@@ -39,6 +40,7 @@ namespace HoleGame.State.Spaces
             }
 
             sb.DrawString(_assets.Font, $"Worth: {_gState.Worth}", new Vector2(15, 15), Color.Orange);
+            _nexusButton.Draw(sb);
         }
 
         public Color GetBackgroundColor()
@@ -72,6 +74,10 @@ namespace HoleGame.State.Spaces
             }
 
             _stockTickTimer = _stockTickInterval;
+
+            _nexusButton = new Button(_assets.Square, new Vector2(15, 0), _assets.Font, "Nexus");
+            _nexusButton.SetButtonLocation(new Vector2(_nexusButton.Rect.X,
+                _gState.ScreenSize.Y - _nexusButton.Rect.Height - 15));
         }
 
         private void MakeAStockUI(int i, Vector2 start)
@@ -124,10 +130,16 @@ namespace HoleGame.State.Spaces
         {
             if(clickLocation.HasValue)
             {
+                var cl = clickLocation.Value;
+                if (_nexusButton.ContainsPoint(cl))
+                {
+                    return _gState.Spaces[SpaceNames.Nexus];
+                }
+
                 for (int i = 0; i < _buttons.Count; i++)
                 {
                     Button b = _buttons[i];
-                    if (b.ContainsPoint(clickLocation.Value))
+                    if (b.ContainsPoint(cl))
                     {
                         b.ClickButton();
                         break;

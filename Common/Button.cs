@@ -38,7 +38,7 @@ namespace HoleGame.Common
             Font = font;
             Text = text;
             TextColor = txtColor == default ? Color.Red : buttonColor;
-            TextPosition = new Vector2(location.X + textXOffset, location.Y + textYOffset);
+            SetTextLocation(location);
 
             var tSize = Font.MeasureString(Text);
             Rect = new Rectangle((int)location.X, (int)location.Y, (int)tSize.X + 2 * textXOffset, (int)tSize.Y + 2 * textYOffset);
@@ -61,6 +61,18 @@ namespace HoleGame.Common
             {
                 sb.DrawString(Font, Text, TextPosition, TextColor);
             }
+        }
+
+        public void SetButtonLocation(Vector2 location)
+        {
+            Rect.X = (int)location.X;
+            Rect.Y = (int)location.Y;
+            SetTextLocation(location);
+        }
+
+        private void SetTextLocation(Vector2 buttonLocation)
+        {
+            TextPosition = new Vector2(buttonLocation.X + textXOffset, buttonLocation.Y + textYOffset);
         }
 
     }

@@ -3,20 +3,18 @@ using HoleGame.State.Spaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using System.Collections.Generic;
 
 namespace HoleGame
 {
     public class Game1 : Game
     {
         private SpriteBatch _spriteBatch;
-        private GraphicsDeviceManager _graphics;
-        private Assets _assets;
+        private readonly GraphicsDeviceManager _graphics;
+        private readonly Assets _assets;
 
-        private int screenSize = 1500;
+        private readonly int screenSize = 1500;
         private ISpace _activeSpace;
-        private Dictionary<SpaceNames, ISpace> _spaces;
-        private GlobalState _gState;
+        private readonly GlobalState _gState;
 
         private MouseState _previousMouseState;
 
@@ -24,8 +22,10 @@ namespace HoleGame
         {
             _assets = new Assets();
             _graphics = new GraphicsDeviceManager(this);
-            _gState = new GlobalState(new Vector2(screenSize, screenSize));
-            _gState.Spaces = new Dictionary<SpaceNames, ISpace>();
+            _gState = new GlobalState(new Vector2(screenSize, screenSize))
+            {
+                Spaces = []
+            };
 
             _gState.Worth += 100;
         }

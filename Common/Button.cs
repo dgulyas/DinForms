@@ -27,8 +27,8 @@ namespace HoleGame.Common
         public Vector2 TextPosition;
         public event EventHandler Click;
 
-        private static int textXOffset = 10;
-        private static int textYOffset = 6;
+        private static readonly int textXOffset = 10;
+        private static readonly int textYOffset = 6;
 
         public Button(Texture2D texture, Vector2 location, SpriteFont font, string text, Color buttonColor = default, Color txtColor = default)
         {

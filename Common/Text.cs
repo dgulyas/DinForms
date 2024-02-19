@@ -10,11 +10,11 @@ namespace HoleGame.Common
         public Vector2 Position;
         public string FormatString;
         public SpriteFont Font;
-        public float Scale; // TODO: Use this to scale text size in DrawString()
+        public float Scale;
 
         public void Draw(SpriteBatch sb)
         {
-            sb.DrawString(Font, TextString, Position, Color);
+            sb.DrawString(Font, TextString, Position, Color, 0, Vector2.Zero, Scale, SpriteEffects.None, 0);
         }
 
         public void FormatUpdate(params string[] values)

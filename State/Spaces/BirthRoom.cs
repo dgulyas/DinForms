@@ -10,23 +10,23 @@ namespace HoleGame.State.Spaces
 {
     public class BirthRoom : ISpace
     {
-        public static string ID = "BirthRoom";
+        public static string SpaceTitle = "Generation";
 
         Assets _assets;
         GlobalState _gState;
 
         Vector2 _screenCenter;
-        List<Child> _children;
-        List<Mother> _mothers;
-        Dictionary<string, Button> _buttons;
+        readonly List<Child> _children;
+        readonly List<Mother> _mothers;
+        readonly Dictionary<string, Button> _buttons;
         Button _nexusButton;
         double _birthTimer;
         readonly double _birthInterval = 4000; //milliseconds
 
         public BirthRoom() {
-            _children = new List<Child>();
-            _mothers = new List<Mother>();
-            _buttons = new Dictionary<string, Button>();
+            _children = [];
+            _mothers = [];
+            _buttons = [];
 
             _birthTimer = _birthInterval;
         }
@@ -145,5 +145,6 @@ namespace HoleGame.State.Spaces
             sb.Draw(_assets.Circle, _screenCenter, null, Color.Orange, 0f, textureCenter, 1f, SpriteEffects.None, 1f);
             sb.DrawString(_assets.Font, $"Worth: {_gState.Worth}", new Vector2(15, 15), Color.Orange);
         }
+
     }
 }

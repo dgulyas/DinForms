@@ -8,7 +8,7 @@ namespace HoleGame.State.Spaces
 {
     public class StockMarket : ISpace
     {
-        public static string ID = "StockMarket";
+        public static string SpaceTitle = "Variance";
 
         GlobalState _gState;
         Assets _assets;
@@ -23,7 +23,7 @@ namespace HoleGame.State.Spaces
         List<Text> _prices;
         List<Text> _numOwned;
 
-        Random _rand = new Random();
+        readonly Random _rand = new();
         byte _tickNumber = 0;
         double _stockTickTimer;
         readonly double _stockTickInterval = 2800; //milliseconds
@@ -53,18 +53,18 @@ namespace HoleGame.State.Spaces
             _gState = gs;
             _assets = assets;
 
-            _stocks = new List<Stock>
-            {
-                new Stock("AAAA", x => x % 20),
-                new Stock("B", x => 300 - x),
-                new Stock("CCCC", x => x / 2),
-                new Stock("DDD", x => _rand.Next(100))
-            };
+            _stocks =
+            [
+                new ("AAAA", x => x % 20),
+                new ("B", x => 300 - x),
+                new ("CCCC", x => x / 2),
+                new ("DDD", x => _rand.Next(100))
+            ];
 
-            _buttons = new List<Button>();
-            _text = new List<Text>();
-            _prices = new List<Text>();
-            _numOwned = new List<Text>();
+            _buttons = [];
+            _text = [];
+            _prices = [];
+            _numOwned = [];
 
             var start = new Vector2(40, 100);
             for(int i = 0; i < _stocks.Count; i++)

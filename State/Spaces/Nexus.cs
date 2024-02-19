@@ -7,8 +7,10 @@ namespace HoleGame.State.Spaces
 {
     public class Nexus : ISpace
     {
-        private List<Text> _text = new List<Text>();
-        private Dictionary<Button, SpaceNames> _buttons = new Dictionary<Button, SpaceNames>();
+        public static string SpaceTitle = "Nexus";
+
+        private readonly List<Text> _text = [];
+        private readonly Dictionary<Button, SpaceNames> _buttons = [];
         private Assets _assets;
         private GlobalState _gState;
 
@@ -35,10 +37,11 @@ namespace HoleGame.State.Spaces
             _gState = gs;
 
             _text.Add(new Text
-                { TextString = "Nexus",
+                { TextString = SpaceTitle,
                     Color = Color.Orange,
                     Font = _assets.Font,
-                    Position = new Vector2(100, 20)
+                    Position = new Vector2(_gState.ScreenSize.X/2 - _assets.Font.MeasureString(SpaceTitle).X/2, 20),
+                    Scale = 1.5f
                 });
 
             var b = new Button(_assets.Square, new Vector2(50, 200), _assets.Font, "Generation");

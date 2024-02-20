@@ -2,7 +2,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
-namespace HoleGame.State
+namespace HoleGame.Spaces.BirthRoom
 {
     public class Child
     {

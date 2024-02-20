@@ -1,9 +1,11 @@
 ﻿using HoleGame.Common;
+using HoleGame.Shared;
+using HoleGame.Spaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 
-namespace HoleGame.State.Spaces
+namespace HoleGame.Spaces.Nexus
 {
     public class Nexus : ISpace
     {
@@ -12,7 +14,7 @@ namespace HoleGame.State.Spaces
         private readonly List<Text> _text = [];
         private readonly Dictionary<Button, SpaceNames> _buttons = [];
         private Assets _assets;
-        private GlobalState _gState;
+        private GameState _gState;
 
         public void Draw(SpriteBatch sb)
         {
@@ -31,18 +33,19 @@ namespace HoleGame.State.Spaces
             return Color.Black;
         }
 
-        public void Initialize(Assets assets, GlobalState gs)
+        public void Initialize(Assets assets, GameState gs)
         { //TODO: The layout here looks pretty bad
             _assets = assets;
             _gState = gs;
 
             _text.Add(new Text
-                { TextString = SpaceTitle,
-                    Color = Color.Orange,
-                    Font = _assets.Font,
-                    Position = new Vector2(_gState.ScreenSize.X/2 - _assets.Font.MeasureString(SpaceTitle).X/2, 20),
-                    Scale = 1.5f
-                });
+            {
+                TextString = SpaceTitle,
+                Color = Color.Orange,
+                Font = _assets.Font,
+                Position = new Vector2(_gState.ScreenSize.X / 2 - _assets.Font.MeasureString(SpaceTitle).X / 2, 20),
+                Scale = 1.5f
+            });
 
             var b = new Button(_assets.Square, new Vector2(50, 200), _assets.Font, "Generation");
             _buttons.Add(b, SpaceNames.BirthRoom);
@@ -58,7 +61,7 @@ namespace HoleGame.State.Spaces
                 return null;
             }
 
-            foreach(Button b in _buttons.Keys)
+            foreach (Button b in _buttons.Keys)
             {
                 if (b.ContainsPoint(clickLocation.Value))
                 {

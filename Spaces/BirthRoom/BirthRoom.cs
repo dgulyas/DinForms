@@ -1,4 +1,6 @@
 ﻿using HoleGame.Common;
+using HoleGame.Shared;
+using HoleGame.Spaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -6,14 +8,14 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace HoleGame.State.Spaces
+namespace HoleGame.Spaces.BirthRoom
 {
     public class BirthRoom : ISpace
     {
         public static string SpaceTitle = "Generation";
 
         Assets _assets;
-        GlobalState _gState;
+        GameState _gState;
 
         Vector2 _screenCenter;
         readonly List<Child> _children;
@@ -23,7 +25,8 @@ namespace HoleGame.State.Spaces
         double _birthTimer;
         readonly double _birthInterval = 4000; //milliseconds
 
-        public BirthRoom() {
+        public BirthRoom()
+        {
             _children = [];
             _mothers = [];
             _buttons = [];
@@ -31,7 +34,7 @@ namespace HoleGame.State.Spaces
             _birthTimer = _birthInterval;
         }
 
-        public void Initialize(Assets assets, GlobalState gs)
+        public void Initialize(Assets assets, GameState gs)
         {
             _assets = assets;
             _gState = gs;

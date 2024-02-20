@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 
-namespace HoleGame.State
+namespace HoleGame.Spaces.BirthRoom
 {
     public class Mother
     {

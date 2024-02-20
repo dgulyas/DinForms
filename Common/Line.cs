@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 
-namespace MonoTest.Common
+namespace HoleGame.Common
 {
     //https://thirdpartyninjas.com/blog/2008/10/07/line-segment-intersection/
     //Line segments intersection math

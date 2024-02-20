@@ -1,14 +1,14 @@
-﻿using HoleGame.State;
-using HoleGame.State.Spaces;
+﻿using HoleGame.Shared;
+using HoleGame.Spaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace HoleGame.Common
 {
     // Contains the UI common to all spaces. At the top of the screen
-    public class HeaderBar(GlobalState gs, Assets a, string st)
+    public class HeaderBar(GameState gs, Assets a, string st)
     {
-        private readonly GlobalState _gState = gs;
+        private readonly GameState _gState = gs;
         private readonly Assets _assets = a;
         private readonly string _spaceTitle = st;
 

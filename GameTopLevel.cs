@@ -1,12 +1,15 @@
-﻿using HoleGame.State;
-using HoleGame.State.Spaces;
+﻿using HoleGame.Shared;
+using HoleGame.Spaces;
+using HoleGame.Spaces.BirthRoom;
+using HoleGame.Spaces.Nexus;
+using HoleGame.Spaces.StockMarket;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
 namespace HoleGame
 {
-    public class Game1 : Game
+    public class GameTopLevel : Game
     {
         private SpriteBatch _spriteBatch;
         private readonly GraphicsDeviceManager _graphics;
@@ -14,15 +17,15 @@ namespace HoleGame
 
         private readonly int screenSize = 1500;
         private ISpace _activeSpace;
-        private readonly GlobalState _gState;
+        private readonly GameState _gState;
 
         private MouseState _previousMouseState;
 
-        public Game1()
+        public GameTopLevel()
         {
             _assets = new Assets();
             _graphics = new GraphicsDeviceManager(this);
-            _gState = new GlobalState(new Vector2(screenSize, screenSize))
+            _gState = new GameState(new Vector2(screenSize, screenSize))
             {
                 Spaces = []
             };

@@ -6,7 +6,7 @@ namespace MonoTest
     {
         private static void Main()
         {
-            var game = new Game1();
+            var game = new GameTopLevel();
             game.Run();
         }
 

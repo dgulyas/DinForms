@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HoleGame.State
+namespace HoleGame.Spaces.StockMarket
 {
     public class Stock
     {

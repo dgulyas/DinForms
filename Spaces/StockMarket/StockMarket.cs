@@ -1,16 +1,18 @@
 ﻿using HoleGame.Common;
+using HoleGame.Shared;
+using HoleGame.Spaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 
-namespace HoleGame.State.Spaces
+namespace HoleGame.Spaces.StockMarket
 {
     public class StockMarket : ISpace
     {
         public static string SpaceTitle = "Variance";
 
-        GlobalState _gState;
+        GameState _gState;
         Assets _assets;
 
         List<Stock> _stocks;
@@ -48,17 +50,17 @@ namespace HoleGame.State.Spaces
             return Color.Black;
         }
 
-        public void Initialize(Assets assets, GlobalState gs)
+        public void Initialize(Assets assets, GameState gs)
         {
             _gState = gs;
             _assets = assets;
 
             _stocks =
             [
-                new ("AAAA", x => x % 20),
-                new ("B", x => 300 - x),
-                new ("CCCC", x => x / 2),
-                new ("DDD", x => _rand.Next(100))
+                new("AAAA", x => x % 20),
+                new("B", x => 300 - x),
+                new("CCCC", x => x / 2),
+                new("DDD", x => _rand.Next(100))
             ];
 
             _buttons = [];
@@ -67,7 +69,7 @@ namespace HoleGame.State.Spaces
             _numOwned = [];
 
             var start = new Vector2(40, 100);
-            for(int i = 0; i < _stocks.Count; i++)
+            for (int i = 0; i < _stocks.Count; i++)
             {
                 MakeAStockUI(i, start);
                 start.X += 300;
@@ -128,7 +130,7 @@ namespace HoleGame.State.Spaces
 
         public ISpace Update(GameTime gameTime, Vector2? clickLocation)
         {
-            if(clickLocation.HasValue)
+            if (clickLocation.HasValue)
             {
                 var cl = clickLocation.Value;
                 if (_nexusButton.ContainsPoint(cl))
@@ -153,7 +155,7 @@ namespace HoleGame.State.Spaces
             }
 
             _stockTickTimer -= gameTime.ElapsedGameTime.TotalMilliseconds;
-            if( _stockTickTimer < 0 )
+            if (_stockTickTimer < 0)
             {
                 _tickNumber++;
                 _tickNumber %= 50;

@@ -10,7 +10,7 @@ namespace HoleGame.Common
         public Vector2 Position;
         public string FormatString;
         public SpriteFont Font;
-        public float Scale;
+        public float Scale = 1;
 
         public void Draw(SpriteBatch sb)
         {

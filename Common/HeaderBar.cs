@@ -36,9 +36,8 @@ namespace HoleGame.Common
                 Scale = 1.5f
             };
 
-            _nexusButton = new Button(_assets.Square, new Vector2(15, 0), _assets.Font, "Nexus");
-            _nexusButton.SetButtonLocation(new Vector2(_nexusButton.Rect.X,
-                _gState.ScreenSize.Y - _nexusButton.Rect.Height - 15));
+            _nexusButton = new Button(_assets.Square, new Vector2(0, 15), _assets.Font, "Nexus");
+            _nexusButton.SetButtonLocation(new Vector2(_gState.ScreenSize.X - _nexusButton.Rect.Width - 15, _nexusButton.Rect.Y));
         }
 
         public ISpace Update(Vector2? clickLocation)

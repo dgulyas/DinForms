@@ -21,7 +21,7 @@ namespace HoleGame.Spaces.BirthRoom
         readonly List<Child> _children;
         readonly List<Mother> _mothers;
         readonly Dictionary<string, Button> _buttons;
-        Button _nexusButton;
+        HeaderBar _headerBar;
         double _birthTimer;
         readonly double _birthInterval = 4000; //milliseconds
 
@@ -45,14 +45,12 @@ namespace HoleGame.Spaces.BirthRoom
 
         private void CreateInterface()
         {
-            var button = new Button(_assets.Square, new Vector2(15, 80), _assets.Font, $"Buy Mother\n{MotherCost()}W");
+            _headerBar = new HeaderBar(_gState, _assets, SpaceTitle);
+            _headerBar.Initialize();
+
+            var button = new Button(_assets.Square, new Vector2(15, 300), _assets.Font, $"Buy Mother\n{MotherCost()}W");
             _buttons.Add("BuyMother", button);
             button.Click += AddMother;
-            //TODO: Give each room a title, top center. Make it use a string defined by each space.
-            //TODO: Move nexus button to top right corner so there's a header.
-            _nexusButton = new Button(_assets.Square, new Vector2(15, 0), _assets.Font, "Nexus");
-            _nexusButton.SetButtonLocation(new Vector2(_nexusButton.Rect.X,
-                _gState.ScreenSize.Y - _nexusButton.Rect.Height - 15));
         }
 
         public void AddMother(object sender, EventArgs e)
@@ -89,15 +87,9 @@ namespace HoleGame.Spaces.BirthRoom
 
             var holeRad = 50;
 
-
             if (clickLocation.HasValue)
             {
                 var cl = clickLocation.Value;
-
-                if (_nexusButton.ContainsPoint(cl))
-                {
-                    return _gState.Spaces[SpaceNames.Nexus];
-                }
 
                 foreach (var b in _buttons.Values)
                 {
@@ -106,6 +98,7 @@ namespace HoleGame.Spaces.BirthRoom
                         b.ClickButton();
                     }
                 }
+
                 if (Vector2.Distance(cl, _screenCenter) > holeRad)
                 {
                     _children.Add(new Child(cl, _screenCenter));
@@ -119,7 +112,7 @@ namespace HoleGame.Spaces.BirthRoom
             _gState.Worth += _children.Count(c => c.IsDead);
             _children.RemoveAll(c => c.IsDead);
 
-            return null;
+            return _headerBar.Update(clickLocation);
         }
 
         public Color GetBackgroundColor()
@@ -142,11 +135,10 @@ namespace HoleGame.Spaces.BirthRoom
                 m.Draw(sb);
             }
 
-            _nexusButton.Draw(sb);
-
             var textureCenter = new Vector2(_assets.Circle.Width / 2, _assets.Circle.Height / 2);
             sb.Draw(_assets.Circle, _screenCenter, null, Color.Orange, 0f, textureCenter, 1f, SpriteEffects.None, 1f);
-            sb.DrawString(_assets.Font, $"Worth: {_gState.Worth}", new Vector2(15, 15), Color.Orange);
+
+            _headerBar.Draw(sb);
         }
 
     }

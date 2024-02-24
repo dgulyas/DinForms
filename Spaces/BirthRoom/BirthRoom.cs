@@ -16,12 +16,12 @@ namespace HoleGame.Spaces.BirthRoom
 
         Assets _assets;
         GameState _gState;
+        HeaderBar _headerBar;
 
         Vector2 _screenCenter;
         readonly List<Child> _children;
         readonly List<Mother> _mothers;
         readonly Dictionary<string, Button> _buttons;
-        HeaderBar _headerBar;
         double _birthTimer;
         readonly double _birthInterval = 4000; //milliseconds
 

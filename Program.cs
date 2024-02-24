@@ -1,5 +1,4 @@
 ﻿using HoleGame;
-using HoleGame.WindowMan;
 
 namespace MonoTest
 {
@@ -7,7 +6,7 @@ namespace MonoTest
     {
         private static void Main()
         {
-            var game = new WinMan();// GameTopLevel();
+            var game = new GameTopLevel();
             game.Run();
         }
 

@@ -73,6 +73,15 @@ namespace HoleGame.Spaces.BirthRoom
 
         public ISpace Update(GameTime gameTime, Vector2? clickLocation)
         {
+            UpdateBirthingTimer(gameTime);
+            UpdateHandleClick(clickLocation);
+            UpdateChildren();
+
+            return _headerBar.Update(clickLocation);
+        }
+
+        private void UpdateBirthingTimer(GameTime gameTime)
+        {
             _birthTimer -= gameTime.ElapsedGameTime.TotalMilliseconds;
             if (_birthTimer < 0)
             {
@@ -82,10 +91,11 @@ namespace HoleGame.Spaces.BirthRoom
                 }
                 _birthTimer = _birthInterval + _birthTimer;
             }
+        }
 
-            var mouseState = Mouse.GetState();
-
-            var holeRad = 50;
+        private void UpdateHandleClick(Vector2? clickLocation)
+        {
+            var holeRad = 50; //TODO: Get this from somewhere better. The size of center hole.
 
             if (clickLocation.HasValue)
             {
@@ -104,15 +114,16 @@ namespace HoleGame.Spaces.BirthRoom
                     _children.Add(new Child(cl, _screenCenter));
                 }
             }
+        }
 
+        private void UpdateChildren()
+        {
             foreach (var c in _children)
             {
                 c.Tick(null);
             }
             _gState.Worth += _children.Count(c => c.IsDead);
             _children.RemoveAll(c => c.IsDead);
-
-            return _headerBar.Update(clickLocation);
         }
 
         public Color GetBackgroundColor()

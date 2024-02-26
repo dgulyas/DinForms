@@ -68,11 +68,14 @@ namespace HoleGame.Spaces.BirthRoom
 
         public int MotherCost()
         {
-            return _mothers.Count * _mothers.Count;
+            return 0;
+            //TODO: Find better cost increase function
+            //return _mothers.Count * _mothers.Count;
         }
 
         public ISpace Update(GameTime gameTime, Vector2? clickLocation)
         {
+            Mother.OffsetAngle += 0.1;
             UpdateBirthingTimer(gameTime);
             UpdateHandleClick(clickLocation);
             UpdateChildren();

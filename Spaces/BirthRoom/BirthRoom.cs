@@ -1,9 +1,7 @@
 ﻿using HoleGame.Common;
-using HoleGame.Shared;
-using HoleGame.Spaces;
+using HoleGame.State;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -91,7 +89,7 @@ namespace HoleGame.Spaces.BirthRoom
         private void UpdateMothers()
         {
             Mother.OffsetAngle += 0.1;
-            if( _mothers.Count >= 8 )
+            if(_mothers.Count >= 8)
             {
                 _buttons["MotherCollapse"].Visible = true;
             }

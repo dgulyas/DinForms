@@ -1,4 +1,4 @@
-﻿using HoleGame.Shared;
+﻿using HoleGame.State;
 using HoleGame.Spaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;

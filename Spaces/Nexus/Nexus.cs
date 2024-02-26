@@ -1,9 +1,10 @@
 ﻿using HoleGame.Common;
-using HoleGame.Shared;
+using HoleGame.State;
 using HoleGame.Spaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
+using System;
 
 namespace HoleGame.Spaces.Nexus
 {
@@ -12,19 +13,19 @@ namespace HoleGame.Spaces.Nexus
         public static string SpaceTitle = "Nexus";
 
         private readonly List<Text> _text = [];
-        private readonly Dictionary<Button, SpaceNames> _buttons = [];
+        private readonly Dictionary<Button, SpaceNames> _spaceButtons = [];
+        private readonly List<Button> _nonSpaceButtons = [];
         private Assets _assets;
         private GameState _gState;
 
         public void Draw(SpriteBatch sb)
         {
-            foreach (Button b in _buttons.Keys)
+            _nonSpaceButtons.ForEach(b => b.Draw(sb));
+            _text.ForEach(t => t.Draw(sb));
+
+            foreach (var b in _spaceButtons.Keys)
             {
                 b.Draw(sb);
-            }
-            foreach (var t in _text)
-            {
-                t.Draw(sb);
             }
         }
 
@@ -47,11 +48,28 @@ namespace HoleGame.Spaces.Nexus
                 Scale = 1.5f
             });
 
-            var b = new Button(_assets.Square, new Vector2(50, 200), _assets.Font, "Generation");
-            _buttons.Add(b, SpaceNames.BirthRoom);
+            var b = new Button(_assets.Square, new Vector2(20, 20), _assets.Font, "Save");
+            b.Click += SaveButtonClick;
+            _nonSpaceButtons.Add(b);
 
-            b = new Button(_assets.Square, new Vector2(b.Rect.X + b.Rect.Width + 20, 200), _assets.Font, "Variance");
-            _buttons.Add(b, SpaceNames.StockMarket);
+            b = new Button(_assets.Square, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y), _assets.Font, "Load");
+            b.Click += LoadButtonClick;
+            _nonSpaceButtons.Add(b);
+
+            _text.Add(new Text
+            {
+                TextString = "Spaces:",
+                Color = Color.Orange,
+                Font = _assets.Font,
+                Position = new Vector2(25, 200)
+            });
+
+            //TODO: Find some way to use the location of the text to position the space buttons.
+            b = new Button(_assets.Square, new Vector2(50, 250), _assets.Font, "Generation");
+            _spaceButtons.Add(b, SpaceNames.BirthRoom);
+
+            b = new Button(_assets.Square, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y), _assets.Font, "Variance");
+            _spaceButtons.Add(b, SpaceNames.StockMarket);
         }
 
         public ISpace Update(GameTime gameTime, Vector2? clickLocation)
@@ -61,15 +79,36 @@ namespace HoleGame.Spaces.Nexus
                 return null;
             }
 
-            foreach (Button b in _buttons.Keys)
+            foreach(var b in _nonSpaceButtons)
             {
                 if (b.ContainsPoint(clickLocation.Value))
                 {
-                    return _gState.Spaces[_buttons[b]];
+                    b.ClickButton();
+                    return null;
+                }
+            }
+
+            foreach (Button b in _spaceButtons.Keys)
+            {
+                if (b.ContainsPoint(clickLocation.Value))
+                {
+                    return _gState.Spaces[_spaceButtons[b]];
                 }
             }
 
             return null;
+        }
+
+        private void SaveButtonClick(object sender, EventArgs e)
+        {
+            var saveManager = new SaveManager();
+            saveManager.Save(_gState);
+        }
+
+        private void LoadButtonClick(object sender, EventArgs e)
+        {
+            var saveManager = new SaveManager();
+            saveManager.Load(_gState);
         }
     }
 }

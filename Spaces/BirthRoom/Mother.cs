@@ -15,7 +15,7 @@ namespace HoleGame.Spaces.BirthRoom
         public Mother(int count, Vector2 screenCenter)
         {
             _screenCenter = screenCenter;
-            _initialAngle = 193 * count;
+            _initialAngle = 227 * count;
         }
 
         public void Draw(SpriteBatch sb)

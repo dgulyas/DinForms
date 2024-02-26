@@ -51,6 +51,10 @@ namespace HoleGame.Spaces.BirthRoom
             var button = new Button(_assets.Square, new Vector2(15, 300), _assets.Font, $"Buy Mother\n{MotherCost()}W");
             _buttons.Add("BuyMother", button);
             button.Click += AddMother;
+
+            button = new Button(_assets.Square, new Vector2(15, button.Rect.Top + button.Rect.Height + 10), _assets.Font, "Mother\nCollapse");
+            _buttons.Add("MotherCollapse", button);
+            button.Visible = false;
         }
 
         public void AddMother(object sender, EventArgs e)
@@ -75,12 +79,22 @@ namespace HoleGame.Spaces.BirthRoom
 
         public ISpace Update(GameTime gameTime, Vector2? clickLocation)
         {
-            Mother.OffsetAngle += 0.1;
+
+            UpdateMothers();
             UpdateBirthingTimer(gameTime);
             UpdateHandleClick(clickLocation);
             UpdateChildren();
 
             return _headerBar.Update(clickLocation);
+        }
+
+        private void UpdateMothers()
+        {
+            Mother.OffsetAngle += 0.1;
+            if( _mothers.Count >= 8 )
+            {
+                _buttons["MotherCollapse"].Visible = true;
+            }
         }
 
         private void UpdateBirthingTimer(GameTime gameTime)

@@ -6,7 +6,7 @@ namespace HoleGame.Common
 {
     public class Button
     {
-        //The size of the button is set in the constructor.
+        //The size of the button is set in the constructor based on the text size.
         //If the text is changed to be bigger the button won't grow.
 
         public Texture2D Texture;
@@ -20,6 +20,8 @@ namespace HoleGame.Common
         /// The color of the button
         /// </summary>
         public Color Color;
+
+        public bool Visible = true;
 
         public string Text;
         public SpriteFont Font;
@@ -46,16 +48,20 @@ namespace HoleGame.Common
 
         public void ClickButton()
         {
+            if (!Visible) return;
+
             Click?.Invoke(null, EventArgs.Empty);
         }
 
         public bool ContainsPoint(Vector2 point)
         {
-            return Rect.Contains(point);
+            return Visible && Rect.Contains(point);
         }
 
         public void Draw(SpriteBatch sb)
         {
+            if (!Visible) return;
+
             sb.Draw(Texture, Rect, Color);
             if(Text != null && Font != null)
             {

@@ -22,7 +22,11 @@ namespace HoleGame.Common
             TextString = string.Format(FormatString, values);
         }
 
-        public Vector2 TextSize => Font.MeasureString(TextString);
+        public Vector2 TextSize => Font.MeasureString(TextString) * Scale;
 
+        public void CenterHorizontally(int xCoord)
+        {
+            Position.X = xCoord - TextSize.X / 2;
+        }
     }
 }

@@ -8,25 +8,19 @@ namespace HoleGame.Common
     {
         //The size of the button is set in the constructor based on the text size.
         //If the text is changed to be bigger the button won't grow.
+        //TODO: Use a Text class here instead of storing a string.
 
         public Texture2D Texture;
 
-        /// <summary>
-        /// The bounds of the button
-        /// </summary>
         public Rectangle Rect;
-
-        /// <summary>
-        /// The color of the button
-        /// </summary>
         public Color Color;
-
         public bool Visible = true;
 
         public string Text;
         public SpriteFont Font;
         public Color TextColor;
         public Vector2 TextPosition;
+
         public event EventHandler Click;
 
         private static readonly int textXOffset = 10;

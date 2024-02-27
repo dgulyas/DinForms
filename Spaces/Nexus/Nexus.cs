@@ -39,14 +39,16 @@ namespace HoleGame.Spaces.Nexus
             _assets = assets;
             _gState = gs;
 
-            _text.Add(new Text
+            var t = new Text
             {
                 TextString = SpaceTitle,
                 Color = Color.Orange,
                 Font = _assets.Font,
-                Position = new Vector2(_gState.ScreenSize.X / 2 - _assets.Font.MeasureString(SpaceTitle).X / 2, 20),
+                Position = new Vector2(0, 20),
                 Scale = 1.5f
-            });
+            };
+            t.CenterHorizontally((int)_gState.ScreenSize.X / 2);
+            _text.Add(t);
 
             var b = new Button(_assets.Square, new Vector2(20, 20), _assets.Font, "Save");
             b.Click += SaveButtonClick;
@@ -64,7 +66,7 @@ namespace HoleGame.Spaces.Nexus
                 Position = new Vector2(25, 200)
             });
 
-            //TODO: Find some way to use the location of the text to position the space buttons.
+            //TODO: Find some way to use the location of the text to position the Space buttons.
             b = new Button(_assets.Square, new Vector2(50, 250), _assets.Font, "Generation");
             _spaceButtons.Add(b, SpaceNames.BirthRoom);
 

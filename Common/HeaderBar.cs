@@ -32,9 +32,10 @@ namespace HoleGame.Common
                 TextString = _spaceTitle,
                 Color = Color.Orange,
                 Font = _assets.Font,
-                Position = new Vector2(_gState.ScreenSize.X / 2 - _assets.Font.MeasureString(_spaceTitle).X / 2, 20),
+                Position = new Vector2(0, 20),
                 Scale = 1.5f
             };
+            _titleText.CenterHorizontally((int)_gState.ScreenSize.X / 2);
 
             _nexusButton = new Button(_assets.Square, new Vector2(0, 15), _assets.Font, "Nexus");
             _nexusButton.SetButtonLocation(new Vector2(_gState.ScreenSize.X - _nexusButton.Rect.Width - 15, _nexusButton.Rect.Y));

@@ -12,7 +12,7 @@ namespace HoleGame.Spaces.StockMarket
         public static string SpaceTitle = "Variance";
 
         GameState _gState;
-        Assets _assets;
+        Resources _assets;
         HeaderBar _headerBar;
 
         List<Stock> _stocks;
@@ -48,7 +48,7 @@ namespace HoleGame.Spaces.StockMarket
             return Color.Black;
         }
 
-        public void Initialize(Assets assets, GameState gs)
+        public void Initialize(Resources assets, GameState gs)
         {
             _gState = gs;
             _assets = assets;

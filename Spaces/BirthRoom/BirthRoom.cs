@@ -12,7 +12,7 @@ namespace HoleGame.Spaces.BirthRoom
     {
         public static string SpaceTitle = "Generation";
 
-        Assets _assets;
+        Resources _assets;
         GameState _gState;
         HeaderBar _headerBar;
 
@@ -32,7 +32,7 @@ namespace HoleGame.Spaces.BirthRoom
             _birthTimer = _birthInterval;
         }
 
-        public void Initialize(Assets assets, GameState gs)
+        public void Initialize(Resources assets, GameState gs)
         {
             _assets = assets;
             _gState = gs;

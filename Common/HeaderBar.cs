@@ -6,10 +6,10 @@ using Microsoft.Xna.Framework.Graphics;
 namespace HoleGame.Common
 {
     // Contains the UI common to all spaces. At the top of the screen.
-    public class HeaderBar(GameState gs, Assets a, string st)
+    public class HeaderBar(GameState gs, Resources a, string st)
     {
         private readonly GameState _gState = gs;
-        private readonly Assets _assets = a;
+        private readonly Resources _assets = a;
         private readonly string _spaceTitle = st;
 
         private Text _worthText;

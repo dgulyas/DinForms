@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.Xna.Framework;
 
 namespace HoleGame.Spaces.Garden
 {
@@ -12,8 +8,11 @@ namespace HoleGame.Spaces.Garden
         //After a while it'll be grown and they get a return on what they spent.
         //Like a GIC!
 
-        public int Progress; //How much it has grown
+        public float Progress; //How much it has grown
         public int Goal; //How much it needs to grow
         public int Worth; //How much was spent
+
+        public Vector2 Position;
+        public Color Color;
     }
 }

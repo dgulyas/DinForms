@@ -9,12 +9,12 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
 namespace HoleGame
-{
+{ //TODO: Maybe I want to have a menu implemented here, where it's drawn over the current space?
     public class GameTopLevel : Game
     {
         private SpriteBatch _spriteBatch;
         private readonly GraphicsDeviceManager _graphics;
-        private readonly Assets _assets;
+        private readonly Resources _assets;
 
         private readonly int screenSize = 1500;
         private ISpace _activeSpace;
@@ -24,7 +24,7 @@ namespace HoleGame
 
         public GameTopLevel()
         {
-            _assets = new Assets();
+            _assets = new Resources();
             _graphics = new GraphicsDeviceManager(this);
             _gState = new GameState(new Vector2(screenSize, screenSize))
             {

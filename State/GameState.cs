@@ -9,7 +9,7 @@ namespace HoleGame.State
     public class GameState
     {
         public int Worth { get; set; }
-        public Vector2 ScreenSize;
+        public Vector2 ScreenSize; //TODO: Move to Resources class
         public Dictionary<SpaceNames, ISpace> Spaces = [];
 
         public GameState(Vector2 screenSize)

@@ -14,7 +14,7 @@ namespace HoleGame.Spaces.Nexus
         private readonly List<Text> _text = [];
         private readonly Dictionary<Button, SpaceNames> _spaceButtons = [];
         private readonly List<Button> _nonSpaceButtons = [];
-        private Assets _assets;
+        private Resources _assets;
         private GameState _gState;
 
         public void Draw(SpriteBatch sb)
@@ -33,7 +33,7 @@ namespace HoleGame.Spaces.Nexus
             return Color.Black;
         }
 
-        public void Initialize(Assets assets, GameState gs)
+        public void Initialize(Resources assets, GameState gs)
         { //TODO: The layout here looks pretty bad
             _assets = assets;
             _gState = gs;

@@ -14,7 +14,7 @@ namespace HoleGame.Spaces.Nexus
         private readonly List<Text> _text = [];
         private readonly Dictionary<Button, SpaceNames> _spaceButtons = [];
         private readonly List<Button> _nonSpaceButtons = [];
-        private Resources _assets;
+        private Resources _resources;
         private GameState _gState;
 
         public void Draw(SpriteBatch sb)
@@ -33,27 +33,27 @@ namespace HoleGame.Spaces.Nexus
             return Color.Black;
         }
 
-        public void Initialize(Resources assets, GameState gs)
+        public void Initialize(Resources r, GameState gs)
         { //TODO: The layout here looks pretty bad
-            _assets = assets;
+            _resources = r;
             _gState = gs;
 
             var t = new Text
             {
                 TextString = SpaceTitle,
                 Color = Color.Orange,
-                Font = _assets.Font,
+                Font = _resources.Font,
                 Position = new Vector2(0, 20),
                 Scale = 1.5f
             };
             t.CenterHorizontally((int)_gState.ScreenSize.X / 2);
             _text.Add(t);
 
-            var b = new Button(_assets.Square, new Vector2(20, 20), _assets.Font, "Save");
+            var b = new Button(_resources.Square, new Vector2(20, 20), _resources.Font, "Save");
             b.Click += SaveButtonClick;
             _nonSpaceButtons.Add(b);
 
-            b = new Button(_assets.Square, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y), _assets.Font, "Load");
+            b = new Button(_resources.Square, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y), _resources.Font, "Load");
             b.Click += LoadButtonClick;
             _nonSpaceButtons.Add(b);
 
@@ -61,18 +61,18 @@ namespace HoleGame.Spaces.Nexus
             {
                 TextString = "Spaces:",
                 Color = Color.Orange,
-                Font = _assets.Font,
+                Font = _resources.Font,
                 Position = new Vector2(25, 200)
             });
 
             //TODO: Find some way to use the location of the text to position the Space buttons.
-            b = new Button(_assets.Square, new Vector2(50, 250), _assets.Font, BirthRoom.BirthRoom.SpaceTitle);
+            b = new Button(_resources.Square, new Vector2(50, 250), _resources.Font, BirthRoom.BirthRoom.SpaceTitle);
             _spaceButtons.Add(b, SpaceNames.BirthRoom);
 
-            b = new Button(_assets.Square, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y), _assets.Font, StockMarket.StockMarket.SpaceTitle);
+            b = new Button(_resources.Square, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y), _resources.Font, StockMarket.StockMarket.SpaceTitle);
             _spaceButtons.Add(b, SpaceNames.StockMarket);
 
-            b = new Button(_assets.Square, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y), _assets.Font, Garden.Garden.SpaceTitle);
+            b = new Button(_resources.Square, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y), _resources.Font, Garden.Garden.SpaceTitle);
             _spaceButtons.Add(b, SpaceNames.Garden);
 
 

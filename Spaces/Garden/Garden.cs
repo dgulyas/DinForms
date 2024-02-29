@@ -11,7 +11,7 @@ namespace HoleGame.Spaces.Garden
     {
         public static string SpaceTitle = "Growth";
 
-        private Resources _assets;
+        private Resources _resources;
         private GameState _gState;
         private HeaderBar _headerBar;
 
@@ -33,7 +33,7 @@ namespace HoleGame.Spaces.Garden
         {
             foreach (var p in _pots)
             {
-                sb.DrawCircle(p, 100, 30, _assets.DefaultColor);
+                sb.DrawCircle(p, 100, 30, _resources.DefaultColor);
             }
 
             //draw plants after pots so they're on top
@@ -50,12 +50,12 @@ namespace HoleGame.Spaces.Garden
             return Color.Black;
         }
 
-        public void Initialize(Resources assets, GameState gs)
+        public void Initialize(Resources r, GameState gs)
         {
-            _assets = assets;
+            _resources = r;
             _gState = gs;
 
-            _headerBar = new HeaderBar(_gState, _assets, SpaceTitle);
+            _headerBar = new HeaderBar(_gState, _resources, SpaceTitle);
             _headerBar.Initialize();
 
             _plants = new List<Plant>();

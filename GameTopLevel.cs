@@ -14,7 +14,7 @@ namespace HoleGame
     {
         private SpriteBatch _spriteBatch;
         private readonly GraphicsDeviceManager _graphics;
-        private readonly Resources _assets;
+        private readonly Resources _resources;
 
         private readonly int screenSize = 1500;
         private ISpace _activeSpace;
@@ -24,7 +24,7 @@ namespace HoleGame
 
         public GameTopLevel()
         {
-            _assets = new Resources();
+            _resources = new Resources();
             _graphics = new GraphicsDeviceManager(this);
             _gState = new GameState(new Vector2(screenSize, screenSize))
             {
@@ -56,22 +56,22 @@ namespace HoleGame
             _spriteBatch = new SpriteBatch(GraphicsDevice);
 
             Content.RootDirectory = "Content";
-            _assets.LoadAssets(Content);
+            _resources.LoadAssets(Content);
 
             ISpace space = new Nexus();
-            space.Initialize(_assets, _gState);
+            space.Initialize(_resources, _gState);
             _gState.Spaces.Add(SpaceNames.Nexus, space);
 
             space = new BirthRoom();
-            space.Initialize(_assets, _gState);
+            space.Initialize(_resources, _gState);
             _gState.Spaces.Add(SpaceNames.BirthRoom, space);
 
             space = new StockMarket();
-            space.Initialize(_assets, _gState);
+            space.Initialize(_resources, _gState);
             _gState.Spaces.Add(SpaceNames.StockMarket, space);
 
             space = new Garden();
-            space.Initialize(_assets, _gState);
+            space.Initialize(_resources, _gState);
             _gState.Spaces.Add(SpaceNames.Garden, space);
 
             _activeSpace = _gState.Spaces[SpaceNames.Nexus];

@@ -6,10 +6,10 @@ using Microsoft.Xna.Framework.Graphics;
 namespace HoleGame.Common
 {
     // Contains the UI common to all spaces. At the top of the screen.
-    public class HeaderBar(GameState gs, Resources a, string st)
+    public class HeaderBar(GameState gs, Resources r, string st)
     {
         private readonly GameState _gState = gs;
-        private readonly Resources _assets = a;
+        private readonly Resources _resources = r;
         private readonly string _spaceTitle = st;
 
         private Text _worthText;
@@ -22,7 +22,7 @@ namespace HoleGame.Common
             {
                 FormatString = "Worth: {0}",
                 Color = Color.Orange,
-                Font = _assets.Font,
+                Font = _resources.Font,
                 Position = new Vector2(15, 15),
             };
             _worthText.FormatUpdate(_gState.Worth.ToString());
@@ -31,13 +31,13 @@ namespace HoleGame.Common
             {
                 TextString = _spaceTitle,
                 Color = Color.Orange,
-                Font = _assets.Font,
+                Font = _resources.Font,
                 Position = new Vector2(0, 20),
                 Scale = 1.5f
             };
             _titleText.CenterHorizontally((int)_gState.ScreenSize.X / 2);
 
-            _nexusButton = new Button(_assets.Square, new Vector2(0, 15), _assets.Font, "Nexus");
+            _nexusButton = new Button(_resources.Square, new Vector2(0, 15), _resources.Font, "Nexus");
             _nexusButton.SetButtonLocation(new Vector2(_gState.ScreenSize.X - _nexusButton.Rect.Width - 15, _nexusButton.Rect.Y));
         }
 

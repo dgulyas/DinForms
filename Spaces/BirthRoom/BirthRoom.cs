@@ -12,7 +12,7 @@ namespace HoleGame.Spaces.BirthRoom
     {
         public static string SpaceTitle = "Generation";
 
-        Resources _assets;
+        Resources _resources;
         GameState _gState;
         HeaderBar _headerBar;
 
@@ -32,9 +32,9 @@ namespace HoleGame.Spaces.BirthRoom
             _birthTimer = _birthInterval;
         }
 
-        public void Initialize(Resources assets, GameState gs)
+        public void Initialize(Resources r, GameState gs)
         {
-            _assets = assets;
+            _resources = r;
             _gState = gs;
 
             _screenCenter = _gState.ScreenSize / 2;
@@ -43,14 +43,14 @@ namespace HoleGame.Spaces.BirthRoom
 
         private void CreateInterface()
         {
-            _headerBar = new HeaderBar(_gState, _assets, SpaceTitle);
+            _headerBar = new HeaderBar(_gState, _resources, SpaceTitle);
             _headerBar.Initialize();
 
-            var button = new Button(_assets.Square, new Vector2(15, 300), _assets.Font, $"Buy Mother\n{MotherCost()}W");
+            var button = new Button(_resources.Square, new Vector2(15, 300), _resources.Font, $"Buy Mother\n{MotherCost()}W");
             _buttons.Add("BuyMother", button);
             button.Click += AddMother;
 
-            button = new Button(_assets.Square, new Vector2(15, button.Rect.Top + button.Rect.Height + 10), _assets.Font, "Mother\nCollapse");
+            button = new Button(_resources.Square, new Vector2(15, button.Rect.Top + button.Rect.Height + 10), _resources.Font, "Mother\nCollapse");
             _buttons.Add("MotherCollapse", button);
             button.Visible = false;
         }
@@ -161,8 +161,8 @@ namespace HoleGame.Spaces.BirthRoom
                 m.Draw(sb);
             }
 
-            var textureCenter = new Vector2(_assets.Circle.Width / 2, _assets.Circle.Height / 2);
-            sb.Draw(_assets.Circle, _screenCenter, null, Color.Orange, 0f, textureCenter, 1f, SpriteEffects.None, 1f);
+            var textureCenter = new Vector2(_resources.Circle.Width / 2, _resources.Circle.Height / 2);
+            sb.Draw(_resources.Circle, _screenCenter, null, Color.Orange, 0f, textureCenter, 1f, SpriteEffects.None, 1f);
 
             _headerBar.Draw(sb);
         }

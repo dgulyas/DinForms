@@ -12,7 +12,7 @@ namespace HoleGame.Spaces.StockMarket
         public static string SpaceTitle = "Variance";
 
         GameState _gState;
-        Resources _assets;
+        Resources _resources;
         HeaderBar _headerBar;
 
         List<Stock> _stocks;
@@ -48,10 +48,10 @@ namespace HoleGame.Spaces.StockMarket
             return Color.Black;
         }
 
-        public void Initialize(Resources assets, GameState gs)
+        public void Initialize(Resources r, GameState gs)
         {
             _gState = gs;
-            _assets = assets;
+            _resources = r;
 
             _stocks =
             [
@@ -75,7 +75,7 @@ namespace HoleGame.Spaces.StockMarket
 
             _stockTickTimer = _stockTickInterval;
 
-            _headerBar = new HeaderBar(_gState, _assets, SpaceTitle);
+            _headerBar = new HeaderBar(_gState, _resources, SpaceTitle);
             _headerBar.Initialize();
         }
 
@@ -102,13 +102,13 @@ namespace HoleGame.Spaces.StockMarket
 
             current.Y += stockAmount.TextSize.Y + borderThickness;
 
-            var buyButton = new Button(_assets.Square, current, _assets.Font, "Buy");
+            var buyButton = new Button(_resources.Square, current, _resources.Font, "Buy");
             buyButton.Click += (sender, args) => BuySellStock(i, true);
             _buttons.Add(buyButton);
 
             current.X += buyButton.Rect.Width + borderThickness;
 
-            var sellButton = new Button(_assets.Square, current, _assets.Font, "Sell");
+            var sellButton = new Button(_resources.Square, current, _resources.Font, "Sell");
             sellButton.Click += (sender, args) => BuySellStock(i, false);
             _buttons.Add(sellButton);
         }
@@ -117,7 +117,7 @@ namespace HoleGame.Spaces.StockMarket
         {
             return new Text
             {
-                Font = _assets.Font,
+                Font = _resources.Font,
                 Position = pos,
                 TextString = tString,
                 FormatString = fString,

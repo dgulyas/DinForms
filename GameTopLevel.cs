@@ -1,8 +1,9 @@
-﻿using HoleGame.State;
-using HoleGame.Spaces;
+﻿using HoleGame.Spaces;
 using HoleGame.Spaces.BirthRoom;
+using HoleGame.Spaces.Garden;
 using HoleGame.Spaces.Nexus;
 using HoleGame.Spaces.StockMarket;
+using HoleGame.State;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -68,6 +69,10 @@ namespace HoleGame
             space = new StockMarket();
             space.Initialize(_assets, _gState);
             _gState.Spaces.Add(SpaceNames.StockMarket, space);
+
+            space = new Garden();
+            space.Initialize(_assets, _gState);
+            _gState.Spaces.Add(SpaceNames.Garden, space);
 
             _activeSpace = _gState.Spaces[SpaceNames.Nexus];
         }

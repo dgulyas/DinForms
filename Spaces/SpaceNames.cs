@@ -1,4 +1,4 @@
-﻿namespace HoleGame.Spaces
+﻿ namespace HoleGame.Spaces
 {
     public enum SpaceNames
     {
@@ -6,5 +6,6 @@
         Menu,
         BirthRoom,
         StockMarket,
+        Garden
     }
 }

@@ -161,7 +161,7 @@ namespace HoleGame.Spaces.StockMarket
                 _stockTickTimer = _stockTickInterval + _stockTickTimer;
             }
 
-            return _headerBar.Update(clickLocation); ;
+            return _headerBar.Update(clickLocation);
         }
 
         private int GetPrice(int i)

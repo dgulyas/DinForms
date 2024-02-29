@@ -1,10 +1,9 @@
 ﻿using HoleGame.Common;
 using HoleGame.State;
-using HoleGame.Spaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.Collections.Generic;
 using System;
+using System.Collections.Generic;
 
 namespace HoleGame.Spaces.Nexus
 {
@@ -67,11 +66,16 @@ namespace HoleGame.Spaces.Nexus
             });
 
             //TODO: Find some way to use the location of the text to position the Space buttons.
-            b = new Button(_assets.Square, new Vector2(50, 250), _assets.Font, "Generation");
+            b = new Button(_assets.Square, new Vector2(50, 250), _assets.Font, BirthRoom.BirthRoom.SpaceTitle);
             _spaceButtons.Add(b, SpaceNames.BirthRoom);
 
-            b = new Button(_assets.Square, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y), _assets.Font, "Variance");
+            b = new Button(_assets.Square, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y), _assets.Font, StockMarket.StockMarket.SpaceTitle);
             _spaceButtons.Add(b, SpaceNames.StockMarket);
+
+            b = new Button(_assets.Square, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y), _assets.Font, Garden.Garden.SpaceTitle);
+            _spaceButtons.Add(b, SpaceNames.Garden);
+
+
         }
 
         public ISpace Update(GameTime gameTime, Vector2? clickLocation)

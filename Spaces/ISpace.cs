@@ -6,7 +6,7 @@ namespace HoleGame.Spaces
 {
     public interface ISpace
     {
-        void Initialize(Resources r, GameState gs);
+        void Initialize(GameState gs);
 
         ISpace Update(GameTime gameTime, Vector2? clickLocation);
 

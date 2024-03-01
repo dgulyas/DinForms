@@ -14,7 +14,6 @@ namespace HoleGame
     {
         private SpriteBatch _spriteBatch;
         private readonly GraphicsDeviceManager _graphics;
-        private readonly Resources _resources;
 
         private readonly int screenSize = 1500;
         private ISpace _activeSpace;
@@ -24,7 +23,6 @@ namespace HoleGame
 
         public GameTopLevel()
         {
-            _resources = new Resources();
             _graphics = new GraphicsDeviceManager(this);
             _gState = new GameState(new Vector2(screenSize, screenSize))
             {
@@ -59,19 +57,19 @@ namespace HoleGame
             Resources.LoadAssets(Content);
 
             ISpace space = new Nexus();
-            space.Initialize(_resources, _gState);
+            space.Initialize(_gState);
             _gState.Spaces.Add(SpaceNames.Nexus, space);
 
             space = new BirthRoom();
-            space.Initialize(_resources, _gState);
+            space.Initialize(_gState);
             _gState.Spaces.Add(SpaceNames.BirthRoom, space);
 
             space = new StockMarket();
-            space.Initialize(_resources, _gState);
+            space.Initialize(_gState);
             _gState.Spaces.Add(SpaceNames.StockMarket, space);
 
             space = new Garden();
-            space.Initialize(_resources, _gState);
+            space.Initialize(_gState);
             _gState.Spaces.Add(SpaceNames.Garden, space);
 
             _activeSpace = _gState.Spaces[SpaceNames.Nexus];
@@ -102,7 +100,7 @@ namespace HoleGame
 
         protected override void Draw(GameTime gameTime)
         {
-            GraphicsDevice.Clear(_activeSpace.GetBackgroundColor());
+            GraphicsDevice.Clear(Resources.DefaultBackgroundColor);
 
             _spriteBatch.Begin();
             _activeSpace.Draw(_spriteBatch);

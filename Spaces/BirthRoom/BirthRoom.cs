@@ -12,7 +12,6 @@ namespace HoleGame.Spaces.BirthRoom
     {
         public static string SpaceTitle = "Generation";
 
-        Resources _resources;
         GameState _gState;
         HeaderBar _headerBar;
 
@@ -32,9 +31,8 @@ namespace HoleGame.Spaces.BirthRoom
             _birthTimer = _birthInterval;
         }
 
-        public void Initialize(Resources r, GameState gs)
+        public void Initialize(GameState gs)
         {
-            _resources = r;
             _gState = gs;
 
             _screenCenter = _gState.ScreenSize / 2;
@@ -43,7 +41,7 @@ namespace HoleGame.Spaces.BirthRoom
 
         private void CreateInterface()
         {
-            _headerBar = new HeaderBar(_gState, _resources, SpaceTitle);
+            _headerBar = new HeaderBar(_gState, SpaceTitle);
             _headerBar.Initialize();
 
             var button = new Button($"Buy Mother\n{MotherCost()}W", new Vector2(15, 300));
@@ -65,12 +63,12 @@ namespace HoleGame.Spaces.BirthRoom
 
             _gState.Worth -= cost;
             _mothers.Add(new Mother(_mothers.Count, _screenCenter));
-            _buttons["BuyMother"].Text = $"Buy Mother\n{MotherCost()}W";
+            _buttons["BuyMother"].TextString = $"Buy Mother\n{MotherCost()}W";
         }
 
         public int MotherCost()
         {
-            return 0;
+            return _mothers.Count;
             //TODO: Find better cost increase function
             //return _mothers.Count * _mothers.Count;
         }

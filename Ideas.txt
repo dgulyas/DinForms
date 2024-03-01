@@ -1,3 +1,14 @@
 ﻿Generation:
 	After there are a full ring of mothers, have a "mother crunch" button appear that will make a new mother at a higher level "orbit" at a different color.
 	Have the mothers and children be different. Maybe just size? Have the circles filled in?
+
+Nexus:
+	Add button "Extrapolate Wisdom: {cost}W" that opens up another space.
+
+General:
+	Have the spaces update even when they're not the active space.
+	Remove GetBackgroundColor from ISpace.
+
+Growth:
+	Have the flowers take variable time to grow based on how much they cost
+

@@ -16,28 +16,30 @@ namespace HoleGame.Common
         public Color Color;
         public bool Visible = true;
 
-        public string Text;
-        public SpriteFont Font;
-        public Color TextColor;
-        public Vector2 TextPosition;
-
         public event EventHandler Click;
 
         private static readonly int textXOffset = 10;
         private static readonly int textYOffset = 6;
+
+        private Text _text;
 
         public Button(string text, Vector2 location, Texture2D texture = default, SpriteFont font = default, Color buttonColor = default, Color txtColor = default)
         {
             Texture = texture == default ? Resources.Square : texture;
             Color = buttonColor == default ? Resources.DefaultColor : buttonColor;
 
-            Font = font == default ? Resources.Font : font;
-            Text = text;
-            TextColor = txtColor == default ? Resources.DefaultBackgroundColor : buttonColor;
-            SetTextLocation(location);
-
-            var tSize = Font.MeasureString(Text);
-            Rect = new Rectangle((int)location.X, (int)location.Y, (int)tSize.X + 2 * textXOffset, (int)tSize.Y + 2 * textYOffset);
+            if (text != null)
+            {
+                _text = new Text
+                {
+                    Font = font == default ? Resources.Font : font,
+                    Color = txtColor == default ? Resources.DefaultBackgroundColor : buttonColor,
+                    TextString = text,
+                    Position = GetTextLocation(location),
+                };
+                var tSize = _text.TextSize;
+                Rect = new Rectangle((int)location.X, (int)location.Y, (int)tSize.X + 2 * textXOffset, (int)tSize.Y + 2 * textYOffset);
+            }
         }
 
         public void ClickButton()
@@ -57,22 +59,27 @@ namespace HoleGame.Common
             if (!Visible) return;
 
             sb.Draw(Texture, Rect, Color);
-            if(Text != null && Font != null)
-            {
-                sb.DrawString(Font, Text, TextPosition, TextColor);
-            }
+            _text?.Draw(sb);
         }
 
         public void SetButtonLocation(Vector2 location)
         {
             Rect.X = (int)location.X;
             Rect.Y = (int)location.Y;
-            SetTextLocation(location);
+            if(_text != null)
+            {
+                _text.Position = GetTextLocation(location);
+            }
         }
 
-        private void SetTextLocation(Vector2 buttonLocation)
+        public string TextString {
+            get { return _text.TextString; }
+            set { _text.TextString = value; }
+        }
+
+        private Vector2 GetTextLocation(Vector2 buttonLocation)
         {
-            TextPosition = new Vector2(buttonLocation.X + textXOffset, buttonLocation.Y + textYOffset);
+            return new Vector2(buttonLocation.X + textXOffset, buttonLocation.Y + textYOffset);
         }
 
     }

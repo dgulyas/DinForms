@@ -12,7 +12,6 @@ namespace HoleGame.Spaces.StockMarket
         public static string SpaceTitle = "Variance";
 
         GameState _gState;
-        Resources _resources;
         HeaderBar _headerBar;
 
         List<Stock> _stocks;
@@ -48,10 +47,9 @@ namespace HoleGame.Spaces.StockMarket
             return Color.Black;
         }
 
-        public void Initialize(Resources r, GameState gs)
+        public void Initialize(GameState gs)
         {
             _gState = gs;
-            _resources = r;
 
             _stocks =
             [
@@ -75,7 +73,7 @@ namespace HoleGame.Spaces.StockMarket
 
             _stockTickTimer = _stockTickInterval;
 
-            _headerBar = new HeaderBar(_gState, _resources, SpaceTitle);
+            _headerBar = new HeaderBar(_gState, SpaceTitle);
             _headerBar.Initialize();
         }
 

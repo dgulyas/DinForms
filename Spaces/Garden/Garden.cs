@@ -11,7 +11,6 @@ namespace HoleGame.Spaces.Garden
     {
         public static string SpaceTitle = "Growth";
 
-        private Resources _resources;
         private GameState _gState;
         private HeaderBar _headerBar;
 
@@ -48,12 +47,11 @@ namespace HoleGame.Spaces.Garden
             return Color.Black;
         }
 
-        public void Initialize(Resources r, GameState gs)
+        public void Initialize(GameState gs)
         {
-            _resources = r;
             _gState = gs;
 
-            _headerBar = new HeaderBar(_gState, _resources, SpaceTitle);
+            _headerBar = new HeaderBar(_gState, SpaceTitle);
             _headerBar.Initialize();
 
             _plants = new List<Plant>();

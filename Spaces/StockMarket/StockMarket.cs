@@ -117,11 +117,9 @@ namespace HoleGame.Spaces.StockMarket
         {
             return new Text
             {
-                Font = Resources.Font,
                 Position = pos,
                 TextString = tString,
                 FormatString = fString,
-                Color = Color.Orange
             };
         }
 

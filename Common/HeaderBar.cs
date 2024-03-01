@@ -21,8 +21,6 @@ namespace HoleGame.Common
             _worthText = new Text
             {
                 FormatString = "Worth: {0}",
-                Color = Color.Orange,
-                Font = Resources.Font,
                 Position = new Vector2(15, 15),
             };
             _worthText.FormatUpdate(_gState.Worth.ToString());
@@ -30,8 +28,6 @@ namespace HoleGame.Common
             _titleText = new Text
             {
                 TextString = _spaceTitle,
-                Color = Color.Orange,
-                Font = Resources.Font,
                 Position = new Vector2(0, 20),
                 Scale = 1.5f
             };

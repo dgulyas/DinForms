@@ -41,8 +41,6 @@ namespace HoleGame.Spaces.Nexus
             var t = new Text
             {
                 TextString = SpaceTitle,
-                Color = Color.Orange,
-                Font = Resources.Font,
                 Position = new Vector2(0, 20),
                 Scale = 1.5f
             };
@@ -60,8 +58,6 @@ namespace HoleGame.Spaces.Nexus
             _text.Add(new Text
             {
                 TextString = "Spaces:",
-                Color = Color.Orange,
-                Font = Resources.Font,
                 Position = new Vector2(25, 200)
             });
 

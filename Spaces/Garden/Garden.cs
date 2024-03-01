@@ -70,8 +70,6 @@ namespace HoleGame.Spaces.Garden
 
             var t = new Text
             {
-                Font = Resources.Font,
-                Color = Color.Orange,
                 FormatString = "Seed Cost: {0}W",
                 Position = new Vector2(400, 200)
             };

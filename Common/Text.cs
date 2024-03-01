@@ -6,10 +6,10 @@ namespace HoleGame.Common
     public class Text
     {
         public string TextString;
-        public Color Color;
+        public Color Color = Resources.DefaultColor;
         public Vector2 Position;
         public string FormatString;
-        public SpriteFont Font;
+        public SpriteFont Font = Resources.Font;
         public float Scale = 1;
 
         public void Draw(SpriteBatch sb)

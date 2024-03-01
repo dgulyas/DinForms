@@ -22,9 +22,7 @@ namespace HoleGame.Spaces.Garden
         //The centers of the locations a plant can grow
         private List<Vector2> _pots;
         private int _potRadius = 100;
-        private int _defaultPlantCost = 1;
         private int _currPlantCost = 10;
-        //TODO: Add value selector user interface for plant cost
         //TODO: Ideally there should be a curve where the larger the price
         //the longer it takes to grow and the more you gain. Maybe 2x time
         //and 3x gain?

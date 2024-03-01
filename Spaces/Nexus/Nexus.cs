@@ -42,7 +42,7 @@ namespace HoleGame.Spaces.Nexus
                 Position = new Vector2(0, 20),
                 Scale = 1.5f
             };
-            t.CenterHorizontally((int)_gState.ScreenSize.X / 2);
+            t.CenterHorizontally((int)Resources.ScreenSize.X / 2);
             _text.Add(t);
 
             var b = new Button("Save", new Vector2(20, 20));

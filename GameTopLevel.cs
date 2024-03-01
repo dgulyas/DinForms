@@ -15,7 +15,6 @@ namespace HoleGame
         private SpriteBatch _spriteBatch;
         private readonly GraphicsDeviceManager _graphics;
 
-        private readonly int screenSize = 1500;
         private ISpace _activeSpace;
         private readonly GameState _gState;
 
@@ -24,10 +23,7 @@ namespace HoleGame
         public GameTopLevel()
         {
             _graphics = new GraphicsDeviceManager(this);
-            _gState = new GameState(new Vector2(screenSize, screenSize))
-            {
-                Spaces = []
-            };
+            _gState = new GameState();
 
             _gState.Worth += 100;
         }
@@ -44,8 +40,8 @@ namespace HoleGame
             IsMouseVisible = true;
 
             _graphics.IsFullScreen = false;
-            _graphics.PreferredBackBufferWidth = screenSize;
-            _graphics.PreferredBackBufferHeight = screenSize;
+            _graphics.PreferredBackBufferWidth = (int)Resources.ScreenSize.X;
+            _graphics.PreferredBackBufferHeight = (int)Resources.ScreenSize.Y;
             _graphics.ApplyChanges();
         }
 
@@ -56,22 +52,7 @@ namespace HoleGame
             Content.RootDirectory = "Content";
             Resources.LoadAssets(Content);
 
-            ISpace space = new Nexus();
-            space.Initialize(_gState);
-            _gState.Spaces.Add(SpaceNames.Nexus, space);
-
-            space = new BirthRoom();
-            space.Initialize(_gState);
-            _gState.Spaces.Add(SpaceNames.BirthRoom, space);
-
-            space = new StockMarket();
-            space.Initialize(_gState);
-            _gState.Spaces.Add(SpaceNames.StockMarket, space);
-
-            space = new Garden();
-            space.Initialize(_gState);
-            _gState.Spaces.Add(SpaceNames.Garden, space);
-
+            CreateSpaces();
             _activeSpace = _gState.Spaces[SpaceNames.Nexus];
         }
 
@@ -107,6 +88,25 @@ namespace HoleGame
             _spriteBatch.End();
 
             base.Draw(gameTime);
+        }
+
+        private void CreateSpaces()
+        {
+            ISpace space = new Nexus();
+            space.Initialize(_gState);
+            _gState.Spaces.Add(SpaceNames.Nexus, space);
+
+            space = new BirthRoom();
+            space.Initialize(_gState);
+            _gState.Spaces.Add(SpaceNames.BirthRoom, space);
+
+            space = new StockMarket();
+            space.Initialize(_gState);
+            _gState.Spaces.Add(SpaceNames.StockMarket, space);
+
+            space = new Garden();
+            space.Initialize(_gState);
+            _gState.Spaces.Add(SpaceNames.Garden, space);
         }
     }
 }

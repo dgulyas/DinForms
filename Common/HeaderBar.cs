@@ -30,10 +30,10 @@ namespace HoleGame.Common
                 Position = new Vector2(0, 20),
                 Scale = 1.5f
             };
-            _titleText.CenterHorizontally((int)_gState.ScreenSize.X / 2);
+            _titleText.CenterHorizontally((int)Resources.ScreenSize.X / 2);
 
             _nexusButton = new Button("Nexus", new Vector2(0, 15), Resources.Square, Resources.Font);
-            _nexusButton.SetButtonLocation(new Vector2(_gState.ScreenSize.X - _nexusButton.Rect.Width - 15, _nexusButton.Rect.Y));
+            _nexusButton.SetButtonLocation(new Vector2(Resources.ScreenSize.X - _nexusButton.Rect.Width - 15, _nexusButton.Rect.Y));
         }
 
         public ISpace Update(Vector2? clickLocation)

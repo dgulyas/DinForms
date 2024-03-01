@@ -35,7 +35,7 @@ namespace HoleGame.Spaces.BirthRoom
         {
             _gState = gs;
 
-            _screenCenter = _gState.ScreenSize / 2;
+            _screenCenter = Resources.ScreenSize / 2;
             CreateInterface();
         }
 

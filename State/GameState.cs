@@ -1,5 +1,4 @@
 ﻿using HoleGame.Spaces;
-using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 
 namespace HoleGame.State
@@ -9,12 +8,10 @@ namespace HoleGame.State
     public class GameState
     {
         public int Worth { get; set; }
-        public Vector2 ScreenSize; //TODO: Move to Resources class
         public Dictionary<SpaceNames, ISpace> Spaces = [];
 
-        public GameState(Vector2 screenSize)
+        public GameState()
         {
-            ScreenSize = screenSize;
             Worth = 0;
         }
     }

@@ -6,14 +6,14 @@ namespace HoleGame
 {
     public class Resources
     {
-        public SpriteFont Font;
-        public Texture2D Circle;
-        public Texture2D Square;
+        public static SpriteFont Font;
+        public static Texture2D Circle;
+        public static Texture2D Square;
 
-        public Color DefaultBackgroundColor = Color.Black;
-        public Color DefaultColor = Color.Orange;
+        public static Color DefaultBackgroundColor = Color.Black;
+        public static Color DefaultColor = Color.Orange;
 
-        public void LoadAssets(ContentManager CM)
+        public static void LoadAssets(ContentManager CM)
         {
             Font = CM.Load<SpriteFont>("Font1");
             Circle = CM.Load<Texture2D>("Circle");

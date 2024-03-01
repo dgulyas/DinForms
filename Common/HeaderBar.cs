@@ -22,7 +22,7 @@ namespace HoleGame.Common
             {
                 FormatString = "Worth: {0}",
                 Color = Color.Orange,
-                Font = _resources.Font,
+                Font = Resources.Font,
                 Position = new Vector2(15, 15),
             };
             _worthText.FormatUpdate(_gState.Worth.ToString());
@@ -31,13 +31,13 @@ namespace HoleGame.Common
             {
                 TextString = _spaceTitle,
                 Color = Color.Orange,
-                Font = _resources.Font,
+                Font = Resources.Font,
                 Position = new Vector2(0, 20),
                 Scale = 1.5f
             };
             _titleText.CenterHorizontally((int)_gState.ScreenSize.X / 2);
 
-            _nexusButton = new Button(_resources.Square, new Vector2(0, 15), _resources.Font, "Nexus");
+            _nexusButton = new Button("Nexus", new Vector2(0, 15), Resources.Square, Resources.Font);
             _nexusButton.SetButtonLocation(new Vector2(_gState.ScreenSize.X - _nexusButton.Rect.Width - 15, _nexusButton.Rect.Y));
         }
 

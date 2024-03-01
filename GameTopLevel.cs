@@ -56,7 +56,7 @@ namespace HoleGame
             _spriteBatch = new SpriteBatch(GraphicsDevice);
 
             Content.RootDirectory = "Content";
-            _resources.LoadAssets(Content);
+            Resources.LoadAssets(Content);
 
             ISpace space = new Nexus();
             space.Initialize(_resources, _gState);

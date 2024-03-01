@@ -102,13 +102,13 @@ namespace HoleGame.Spaces.StockMarket
 
             current.Y += stockAmount.TextSize.Y + borderThickness;
 
-            var buyButton = new Button(_resources.Square, current, _resources.Font, "Buy");
+            var buyButton = new Button("Buy", current);
             buyButton.Click += (sender, args) => BuySellStock(i, true);
             _buttons.Add(buyButton);
 
             current.X += buyButton.Rect.Width + borderThickness;
 
-            var sellButton = new Button(_resources.Square, current, _resources.Font, "Sell");
+            var sellButton = new Button("Sell", current);
             sellButton.Click += (sender, args) => BuySellStock(i, false);
             _buttons.Add(sellButton);
         }
@@ -117,7 +117,7 @@ namespace HoleGame.Spaces.StockMarket
         {
             return new Text
             {
-                Font = _resources.Font,
+                Font = Resources.Font,
                 Position = pos,
                 TextString = tString,
                 FormatString = fString,

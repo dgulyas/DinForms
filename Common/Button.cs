@@ -26,14 +26,14 @@ namespace HoleGame.Common
         private static readonly int textXOffset = 10;
         private static readonly int textYOffset = 6;
 
-        public Button(Texture2D texture, Vector2 location, SpriteFont font, string text, Color buttonColor = default, Color txtColor = default)
+        public Button(string text, Vector2 location, Texture2D texture = default, SpriteFont font = default, Color buttonColor = default, Color txtColor = default)
         {
-            Texture = texture;
-            Color = buttonColor == default ? Color.Orange : buttonColor;
+            Texture = texture == default ? Resources.Square : texture;
+            Color = buttonColor == default ? Resources.DefaultColor : buttonColor;
 
-            Font = font;
+            Font = font == default ? Resources.Font : font;
             Text = text;
-            TextColor = txtColor == default ? Color.Red : buttonColor;
+            TextColor = txtColor == default ? Resources.DefaultBackgroundColor : buttonColor;
             SetTextLocation(location);
 
             var tSize = Font.MeasureString(Text);

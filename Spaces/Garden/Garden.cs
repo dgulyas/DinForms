@@ -32,7 +32,7 @@ namespace HoleGame.Spaces.Garden
 
         public void Draw(SpriteBatch sb)
         {
-            _pots.ForEach(p => sb.DrawCircle(p, 100, 30, _resources.DefaultColor));
+            _pots.ForEach(p => sb.DrawCircle(p, 100, 30, Resources.DefaultColor));
 
             //draw plants after pots so they're on top
             _plants.ForEach(p => sb.DrawCircle(p.Position, p.Progress, 30, p.Color));
@@ -70,7 +70,7 @@ namespace HoleGame.Spaces.Garden
 
             var t = new Text
             {
-                Font = _resources.Font,
+                Font = Resources.Font,
                 Color = Color.Orange,
                 FormatString = "Seed Cost: {0}W",
                 Position = new Vector2(400, 200)
@@ -80,19 +80,19 @@ namespace HoleGame.Spaces.Garden
 
             _buttons = new List<Button>();
 
-            var b = new Button(_resources.Square, new Vector2(400, t.Position.Y + t.TextSize.Y + 20), _resources.Font, "+10");
+            var b = new Button("+10", new Vector2(400, t.Position.Y + t.TextSize.Y + 20));
             b.Click += (sender, args) => ChangePlantCost(10);
             _buttons.Add(b);
 
-            b = new Button(_resources.Square, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y), _resources.Font, "+1");
+            b = new Button("+1", new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y));
             b.Click += (sender, args) => ChangePlantCost(1);
             _buttons.Add(b);
 
-            b = new Button(_resources.Square, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y), _resources.Font, "-1");
+            b = new Button("-1", new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y));
             b.Click += (sender, args) => ChangePlantCost(-1);
             _buttons.Add(b);
 
-            b = new Button(_resources.Square, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y), _resources.Font, "-10");
+            b = new Button("-10", new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y));
             b.Click += (sender, args) => ChangePlantCost(-10);
             _buttons.Add(b);
 

@@ -1,16 +1,12 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
 using System.Text.Json;
-using System.Threading.Tasks;
 
 namespace HoleGame.State
 {
     public class SaveManager
     {
-        string SaveFolderPath = "";
+        //string SaveFolderPath = "";
 
         public void Save(GameState gs)
         {

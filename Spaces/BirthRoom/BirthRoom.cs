@@ -46,11 +46,11 @@ namespace HoleGame.Spaces.BirthRoom
             _headerBar = new HeaderBar(_gState, _resources, SpaceTitle);
             _headerBar.Initialize();
 
-            var button = new Button(_resources.Square, new Vector2(15, 300), _resources.Font, $"Buy Mother\n{MotherCost()}W");
+            var button = new Button($"Buy Mother\n{MotherCost()}W", new Vector2(15, 300));
             _buttons.Add("BuyMother", button);
             button.Click += AddMother;
 
-            button = new Button(_resources.Square, new Vector2(15, button.Rect.Top + button.Rect.Height + 10), _resources.Font, "Mother\nCollapse");
+            button = new Button("Mother\nCollapse", new Vector2(15, button.Rect.Top + button.Rect.Height + 10));
             _buttons.Add("MotherCollapse", button);
             button.Visible = false;
         }
@@ -161,8 +161,8 @@ namespace HoleGame.Spaces.BirthRoom
                 m.Draw(sb);
             }
 
-            var textureCenter = new Vector2(_resources.Circle.Width / 2, _resources.Circle.Height / 2);
-            sb.Draw(_resources.Circle, _screenCenter, null, Color.Orange, 0f, textureCenter, 1f, SpriteEffects.None, 1f);
+            var textureCenter = new Vector2(Resources.Circle.Width / 2, Resources.Circle.Height / 2);
+            sb.Draw(Resources.Circle, _screenCenter, null, Color.Orange, 0f, textureCenter, 1f, SpriteEffects.None, 1f);
 
             _headerBar.Draw(sb);
         }

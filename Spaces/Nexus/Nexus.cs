@@ -12,7 +12,7 @@ namespace HoleGame.Spaces.Nexus
         public string SpaceTitle => "Nexus";
 
         private readonly List<Text> _text = [];
-        private readonly Dictionary<Button, string> _spaceButtons = [];
+        private readonly Dictionary<Button, ISpace> _spaceButtons = [];
         private readonly List<Button> _nonSpaceButtons = [];
         private GameState _gState;
 
@@ -61,7 +61,7 @@ namespace HoleGame.Spaces.Nexus
                     //TODO: Find some way to use the location of the text to position the Space buttons.
                     new Button(space.SpaceTitle, new Vector2(50, 250))
                     : new Button(space.SpaceTitle, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y));
-                _spaceButtons.Add(b, space.SpaceTitle);
+                _spaceButtons.Add(b, space);
 
             }
         }
@@ -86,7 +86,7 @@ namespace HoleGame.Spaces.Nexus
             {
                 if (b.ContainsPoint(clickLocation.Value))
                 {
-                    return _gState.Spaces[_spaceButtons[b]];
+                    return _spaceButtons[b];
                 }
             }
 

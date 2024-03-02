@@ -51,6 +51,7 @@ namespace HoleGame.Spaces.StockMarket
                 new("AAAA", x => x % 20),
                 new("B", x => 300 - x),
                 new("CCCC", x => x / 2),
+                //TODO: Rand here breaks buying and selling because it's a new random, not tied to x like the others.
                 new("DDD", x => _rand.Next(100))
             ];
 
@@ -78,42 +79,28 @@ namespace HoleGame.Spaces.StockMarket
             var stock = _stocks[i];
             var current = new Vector2(start.X, start.Y);
 
-            var stockName = MakeText(current, stock.Name, null);
+            var stockName = new Text(current, stock.Name);
             _text.Add(stockName);
             current.Y += stockName.TextSize.Y + borderThickness;
 
-            var stockPrice = MakeText(current, null, "Price:{0}W");
-            stockPrice.FormatUpdate("0");
+            var stockPrice = new Text(current, null, "Price:{0}W", GetPrice(i).ToString());
             _priceTxts.Add(stockPrice);
             _text.Add(stockPrice);
             current.Y += stockPrice.TextSize.Y + borderThickness;
 
-            var stockAmount = MakeText(current, null, "Owned:{0}");
-            stockAmount.FormatUpdate("0");
+            var stockAmount = new Text(current, null, "Owned:{0}", stock.Owned.ToString());
             _numOwnedTxts.Add(stockAmount);
             _text.Add(stockAmount);
-
             current.Y += stockAmount.TextSize.Y + borderThickness;
 
             var buyButton = new Button("Buy", current);
             buyButton.Click += (sender, args) => BuySellStock(i, true);
             _buttons.Add(buyButton);
-
             current.X += buyButton.Rect.Width + borderThickness;
 
             var sellButton = new Button("Sell", current);
             sellButton.Click += (sender, args) => BuySellStock(i, false);
             _buttons.Add(sellButton);
-        }
-
-        private static Text MakeText(Vector2 pos, string tString, string fString)
-        {
-            return new Text
-            {
-                Position = pos,
-                TextString = tString,
-                FormatString = fString,
-            };
         }
 
         public ISpace Update(GameTime gameTime, Vector2? clickLocation)

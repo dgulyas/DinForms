@@ -6,11 +6,28 @@ namespace HoleGame.Common
     public class Text
     {
         public string TextString;
-        public Color Color = Resources.DefaultColor;
-        public Vector2 Position;
         public string FormatString;
         public SpriteFont Font = Resources.Font;
         public float Scale = 1;
+        public Color Color = Resources.DefaultColor;
+
+        public Vector2 Position;
+        public Vector2 TextSize => Font.MeasureString(TextString) * Scale;
+        public float Right => Position.X + TextSize.X;
+        public float Bottom => Position.Y + TextSize.Y;
+
+        public Text() { }
+
+        public Text(Vector2 pos, string tString, string fString = null, string formatValues = null)
+        {
+            Position = pos;
+            TextString = tString;
+            FormatString = fString;
+            if (FormatString != null && formatValues != null)
+            {
+                FormatUpdate(formatValues);
+            }
+        }
 
         public void Draw(SpriteBatch sb)
         {
@@ -21,8 +38,6 @@ namespace HoleGame.Common
         {
             TextString = string.Format(FormatString, values);
         }
-
-        public Vector2 TextSize => Font.MeasureString(TextString) * Scale;
 
         public void CenterHorizontally(int xCoord)
         {

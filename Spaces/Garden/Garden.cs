@@ -65,7 +65,7 @@ namespace HoleGame.Spaces.Garden
 
             _buttons = new List<Button>();
 
-            var b = new Button("+10", new Vector2(400, t.Position.Y + t.TextSize.Y + 20));
+            var b = new Button("+10", new Vector2(400, t.Bottom + 20));
             b.Click += (sender, args) => ChangePlantCost(10);
             _buttons.Add(b);
 

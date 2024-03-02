@@ -40,6 +40,8 @@ namespace HoleGame.Spaces.Nexus
             t.CenterHorizontally((int)Resources.ScreenSize.X / 2);
             _text.Add(t);
 
+            //TODO: Move save/load button and display worth like other spaces.
+            //TODO: Maybe have button in Nexus button spot open up menu?
             var b = new Button("Save", new Vector2(20, 20));
             b.Click += SaveButtonClick;
             _nonSpaceButtons.Add(b);
@@ -48,21 +50,20 @@ namespace HoleGame.Spaces.Nexus
             b.Click += LoadButtonClick;
             _nonSpaceButtons.Add(b);
 
-            _text.Add(new Text
+            var text = new Text
             {
                 TextString = "Spaces:",
                 Position = new Vector2(25, 200)
-            });
+            };
+            _text.Add(text);
 
             b = null;
             foreach(var space in _gState.Spaces.Values)
             {
                 b = b == null ?
-                    //TODO: Find some way to use the location of the text to position the Space buttons.
-                    new Button(space.SpaceTitle, new Vector2(50, 250))
+                    new Button(space.SpaceTitle, new Vector2(text.Position.X + 25, text.Bottom + 25))
                     : new Button(space.SpaceTitle, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y));
                 _spaceButtons.Add(b, space);
-
             }
         }
 

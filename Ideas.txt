@@ -7,6 +7,7 @@ Nexus:
 
 General:
 	Have the spaces update even when they're not the active space.
+	Change Content folder name to Assets
 
 Growth:
 	Have the flowers take variable time to grow based on how much they cost

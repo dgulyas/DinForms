@@ -1,5 +1,6 @@
 ﻿using HoleGame.Common;
 using HoleGame.State;
+using Microsoft.VisualBasic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
@@ -65,22 +66,26 @@ namespace HoleGame.Spaces.Garden
 
             _buttons = new List<Button>();
 
-            var b = new Button("+10", new Vector2(400, t.Bottom + 20));
-            b.Click += (sender, args) => ChangePlantCost(10);
-            _buttons.Add(b);
+            var buttonValues = new int[] {-1000, -10, 10, 1000};
+            var position = new Vector2(400, t.Bottom + 20);
+            foreach (int buttonValue in buttonValues)
+            {
+                var rect = AddPriceChangeButton(buttonValue, position);
+                position = new Vector2(rect.Right + 20, rect.Y);
+            }
+        }
 
-            b = new Button("+1", new Vector2(b.Rect.Right + 20, b.Rect.Y));
-            b.Click += (sender, args) => ChangePlantCost(1);
+        private Rectangle AddPriceChangeButton(int amount, Vector2 position)
+        {
+            var text = amount.ToString();
+            if(amount > 0)
+            {
+                text.Prepend('+');
+            }
+            var b = new Button(text, position);
+            b.Click += (sender, args) => ChangePlantCost(amount);
             _buttons.Add(b);
-
-            b = new Button("-1", new Vector2(b.Rect.Right + 20, b.Rect.Y));
-            b.Click += (sender, args) => ChangePlantCost(-1);
-            _buttons.Add(b);
-
-            b = new Button("-10", new Vector2(b.Rect.Right + 20, b.Rect.Y));
-            b.Click += (sender, args) => ChangePlantCost(-10);
-            _buttons.Add(b);
-
+            return b.Rect;
         }
 
         public ISpace Update(GameTime gameTime, Vector2? clickLocation)
@@ -119,8 +124,8 @@ namespace HoleGame.Spaces.Garden
                         else //Pot contains plant
                         {
                             if(plant.Progress >= plant.Goal) //Plant is finished growing
-                            { //TODO: This probably isn't the best return function
-                                _gState.Worth += plant.Worth * 2;
+                            {
+                                _gState.Worth += (int)(plant.Worth * 2.5);
                                 _plants.Remove(plant);
                             }
                         }
@@ -132,9 +137,13 @@ namespace HoleGame.Spaces.Garden
             {
                 if (p.Progress < p.Goal)
                 {
-                    p.Progress += 0.4f;
+                    p.Progress += 4f / p.Worth;
                 }
             }
+            //The above code makes the plant take longer to grow the more it costs but makes
+            //the grown plant worth more. If you double the cost of the plant it takes
+            //2x to grow but returns 2.5x the cost. The Worth/second is better the more
+            //expensive the plant was.
 
             _text[0].FormatUpdate(_currPlantCost.ToString());
 

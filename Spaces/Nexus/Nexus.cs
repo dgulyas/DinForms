@@ -46,7 +46,7 @@ namespace HoleGame.Spaces.Nexus
             b.Click += SaveButtonClick;
             _nonSpaceButtons.Add(b);
 
-            b = new Button("Load", new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y));
+            b = new Button("Load", new Vector2(b.Rect.Right + 20, b.Rect.Y));
             b.Click += LoadButtonClick;
             _nonSpaceButtons.Add(b);
 
@@ -62,7 +62,7 @@ namespace HoleGame.Spaces.Nexus
             {
                 b = b == null ?
                     new Button(space.SpaceTitle, new Vector2(text.Position.X + 25, text.Bottom + 25))
-                    : new Button(space.SpaceTitle, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y));
+                    : new Button(space.SpaceTitle, new Vector2(b.Rect.Right + 20, b.Rect.Y));
                 _spaceButtons.Add(b, space);
             }
         }

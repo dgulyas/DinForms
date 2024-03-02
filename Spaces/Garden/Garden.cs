@@ -69,15 +69,15 @@ namespace HoleGame.Spaces.Garden
             b.Click += (sender, args) => ChangePlantCost(10);
             _buttons.Add(b);
 
-            b = new Button("+1", new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y));
+            b = new Button("+1", new Vector2(b.Rect.Right + 20, b.Rect.Y));
             b.Click += (sender, args) => ChangePlantCost(1);
             _buttons.Add(b);
 
-            b = new Button("-1", new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y));
+            b = new Button("-1", new Vector2(b.Rect.Right + 20, b.Rect.Y));
             b.Click += (sender, args) => ChangePlantCost(-1);
             _buttons.Add(b);
 
-            b = new Button("-10", new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y));
+            b = new Button("-10", new Vector2(b.Rect.Right + 20, b.Rect.Y));
             b.Click += (sender, args) => ChangePlantCost(-10);
             _buttons.Add(b);
 

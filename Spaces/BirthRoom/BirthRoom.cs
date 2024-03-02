@@ -48,7 +48,7 @@ namespace HoleGame.Spaces.BirthRoom
             _buttons.Add("BuyMother", button);
             button.Click += AddMother;
 
-            button = new Button("Mother\nCollapse", new Vector2(15, button.Rect.Top + button.Rect.Height + 10));
+            button = new Button("Mother\nCollapse", new Vector2(15, button.Rect.Bottom + 10));
             _buttons.Add("MotherCollapse", button);
             button.Visible = false;
         }

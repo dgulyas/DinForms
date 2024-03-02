@@ -56,6 +56,7 @@ namespace HoleGame.Spaces.Garden
                 }
             }
 
+            //TODO: Extract this number selector into it's own class for reuse
             var t = new Text
             {
                 FormatString = "Seed Cost: {0}W",

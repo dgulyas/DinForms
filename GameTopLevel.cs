@@ -49,7 +49,7 @@ namespace HoleGame
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
 
-            Content.RootDirectory = "Content";
+            Content.RootDirectory = "GameAssets";
             Resources.LoadAssets(Content);
 
             CreateSpaces();

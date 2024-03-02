@@ -7,7 +7,6 @@ Nexus:
 
 General:
 	Have the spaces update even when they're not the active space.
-	Remove GetBackgroundColor from ISpace.
 
 Growth:
 	Have the flowers take variable time to grow based on how much they cost

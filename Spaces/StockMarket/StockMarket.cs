@@ -42,11 +42,6 @@ namespace HoleGame.Spaces.StockMarket
             _headerBar.Draw(sb);
         }
 
-        public Color GetBackgroundColor()
-        {
-            return Color.Black;
-        }
-
         public void Initialize(GameState gs)
         {
             _gState = gs;

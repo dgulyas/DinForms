@@ -139,11 +139,6 @@ namespace HoleGame.Spaces.BirthRoom
             _children.RemoveAll(c => c.IsDead);
         }
 
-        public Color GetBackgroundColor()
-        {
-            return Color.Black;
-        }
-
         public void Draw(SpriteBatch sb)
         {
             foreach (var c in _children)

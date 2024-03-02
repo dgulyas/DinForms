@@ -10,8 +10,6 @@ namespace HoleGame.Spaces
 
         ISpace Update(GameTime gameTime, Vector2? clickLocation);
 
-        Color GetBackgroundColor();
-
         void Draw(SpriteBatch sb);
     }
 }

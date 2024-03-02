@@ -27,11 +27,6 @@ namespace HoleGame.Spaces.Nexus
             }
         }
 
-        public Color GetBackgroundColor()
-        {
-            return Color.Black;
-        }
-
         public void Initialize(GameState gs)
         { //TODO: The layout here looks pretty bad
             _gState = gs;

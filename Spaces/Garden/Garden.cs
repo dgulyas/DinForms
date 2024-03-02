@@ -40,11 +40,6 @@ namespace HoleGame.Spaces.Garden
             _headerBar.Draw(sb);
         }
 
-        public Color GetBackgroundColor()
-        {
-            return Color.Black;
-        }
-
         public void Initialize(GameState gs)
         {
             _gState = gs;

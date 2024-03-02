@@ -9,18 +9,18 @@ namespace HoleGame.Spaces.Garden
 {
     internal class Garden : ISpace
     {
-        public static string SpaceTitle = "Growth";
+        public string SpaceTitle => "Growth";
 
         private GameState _gState;
         private HeaderBar _headerBar;
 
         private List<Button> _buttons;
-        private List<Text> _text;
+        private readonly List<Text> _text = [];
 
-        private List<Plant> _plants;
+        private readonly List<Plant> _plants = [];
 
         //The centers of the locations a plant can grow
-        private List<Vector2> _pots;
+        private readonly List<Vector2> _pots = [];
         private int _potRadius = 100;
         private int _currPlantCost = 10;
         //TODO: Ideally there should be a curve where the larger the price
@@ -47,8 +47,6 @@ namespace HoleGame.Spaces.Garden
             _headerBar = new HeaderBar(_gState, SpaceTitle);
             _headerBar.Initialize();
 
-            _plants = new List<Plant>();
-            _pots = new List<Vector2>();
             for(int i = 0; i < 5; i++)
             {
                 for(int j = 0; j < 4; j++)
@@ -56,8 +54,6 @@ namespace HoleGame.Spaces.Garden
                     _pots.Add(new Vector2(250 + i * 250, 500 + j * 250));
                 }
             }
-
-            _text = new List<Text>();
 
             var t = new Text
             {

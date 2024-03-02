@@ -9,10 +9,10 @@ namespace HoleGame.Spaces.Nexus
 {
     public class Nexus : ISpace
     {
-        public static string SpaceTitle = "Nexus";
+        public string SpaceTitle => "Nexus";
 
         private readonly List<Text> _text = [];
-        private readonly Dictionary<Button, SpaceNames> _spaceButtons = [];
+        private readonly Dictionary<Button, string> _spaceButtons = [];
         private readonly List<Button> _nonSpaceButtons = [];
         private GameState _gState;
 
@@ -54,17 +54,16 @@ namespace HoleGame.Spaces.Nexus
                 Position = new Vector2(25, 200)
             });
 
-            //TODO: Find some way to use the location of the text to position the Space buttons.
-            b = new Button(BirthRoom.BirthRoom.SpaceTitle, new Vector2(50, 250));
-            _spaceButtons.Add(b, SpaceNames.BirthRoom);
+            b = null;
+            foreach(var space in _gState.Spaces.Values)
+            {
+                b = b == null ?
+                    //TODO: Find some way to use the location of the text to position the Space buttons.
+                    new Button(space.SpaceTitle, new Vector2(50, 250))
+                    : new Button(space.SpaceTitle, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y));
+                _spaceButtons.Add(b, space.SpaceTitle);
 
-            b = new Button(StockMarket.StockMarket.SpaceTitle, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y));
-            _spaceButtons.Add(b, SpaceNames.StockMarket);
-
-            b = new Button(Garden.Garden.SpaceTitle, new Vector2(b.Rect.X + b.Rect.Width + 20, b.Rect.Y));
-            _spaceButtons.Add(b, SpaceNames.Garden);
-
-
+            }
         }
 
         public ISpace Update(GameTime gameTime, Vector2? clickLocation)

@@ -4,16 +4,16 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace HoleGame
 {
-    public class Resources
+    public static class Resources
     {
-        public static SpriteFont Font;
-        public static Texture2D Circle;
-        public static Texture2D Square;
+        public static SpriteFont Font { get; private set; }
+        public static Texture2D Circle { get; private set; }
+        public static Texture2D Square { get; private set; }
 
-        public static Color DefaultBackgroundColor = Color.Black;
-        public static Color DefaultColor = Color.Orange;
+        public static readonly Color DefaultBackgroundColor = Color.Black;
+        public static readonly Color DefaultColor = Color.Orange;
 
-        public static Vector2 ScreenSize = new Vector2(1500, 1500);
+        public static readonly Vector2 ScreenSize = new Vector2(1500, 1500);
 
         public static void LoadAssets(ContentManager CM)
         {

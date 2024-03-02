@@ -25,7 +25,7 @@ namespace HoleGame.State
             }
 
             var file = File.OpenWrite(filePath);
-            using StreamWriter fileStream = new StreamWriter(file);
+            using StreamWriter fileStream = new(file);
             fileStream.Write(jsonSave);
         }
 
@@ -34,7 +34,7 @@ namespace HoleGame.State
             //TODO: Write load function
         }
 
-        private string GetSaveFolderPath()
+        private static string GetSaveFolderPath()
         {
             var path = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
             return Path.Combine(path, "HoleGame");

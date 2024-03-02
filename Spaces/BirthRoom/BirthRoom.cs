@@ -10,7 +10,7 @@ namespace HoleGame.Spaces.BirthRoom
 {
     public class BirthRoom : ISpace
     {
-        public static string SpaceTitle = "Generation";
+        public string SpaceTitle => "Generation";
 
         GameState _gState;
         HeaderBar _headerBar;

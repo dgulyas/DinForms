@@ -8,7 +8,7 @@ namespace HoleGame.State
     public class GameState
     {
         public int Worth { get; set; }
-        public Dictionary<SpaceNames, ISpace> Spaces = [];
+        public Dictionary<string, ISpace> Spaces = [];
 
         public GameState()
         {

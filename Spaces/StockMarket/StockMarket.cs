@@ -9,7 +9,7 @@ namespace HoleGame.Spaces.StockMarket
 {
     public class StockMarket : ISpace
     {
-        public static string SpaceTitle = "Variance";
+        public string SpaceTitle => "Variance";
 
         GameState _gState;
         HeaderBar _headerBar;
@@ -106,7 +106,7 @@ namespace HoleGame.Spaces.StockMarket
             _buttons.Add(sellButton);
         }
 
-        private Text MakeText(Vector2 pos, string tString, string fString)
+        private static Text MakeText(Vector2 pos, string tString, string fString)
         {
             return new Text
             {

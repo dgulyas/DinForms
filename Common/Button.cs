@@ -21,7 +21,7 @@ namespace HoleGame.Common
         private static readonly int textXOffset = 10;
         private static readonly int textYOffset = 6;
 
-        private Text _text;
+        private readonly Text _text;
 
         public Button(string text, Vector2 location, Texture2D texture = default, SpriteFont font = default, Color buttonColor = default, Color txtColor = default)
         {
@@ -77,7 +77,7 @@ namespace HoleGame.Common
             set { _text.TextString = value; }
         }
 
-        private Vector2 GetTextLocation(Vector2 buttonLocation)
+        private static Vector2 GetTextLocation(Vector2 buttonLocation)
         {
             return new Vector2(buttonLocation.X + textXOffset, buttonLocation.Y + textYOffset);
         }

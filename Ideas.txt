@@ -10,4 +10,3 @@ General:
 
 Growth:
 	Have the flowers take variable time to grow based on how much they cost
-

@@ -53,7 +53,7 @@ namespace HoleGame
             Resources.LoadAssets(Content);
 
             CreateSpaces();
-            _activeSpace = _gState.Spaces[SpaceNames.Nexus];
+            _activeSpace = _gState.Spaces["Nexus"];
         }
 
         protected override void Update(GameTime gameTime)
@@ -92,21 +92,18 @@ namespace HoleGame
 
         private void CreateSpaces()
         {
-            ISpace space = new Nexus();
-            space.Initialize(_gState);
-            _gState.Spaces.Add(SpaceNames.Nexus, space);
+            CreateSpace(new BirthRoom());
+            CreateSpace(new StockMarket());
+            CreateSpace(new Garden());
 
-            space = new BirthRoom();
-            space.Initialize(_gState);
-            _gState.Spaces.Add(SpaceNames.BirthRoom, space);
+            //Must be last, or else nexus won't have all the space buttons
+            CreateSpace(new Nexus());
+        }
 
-            space = new StockMarket();
+        private void CreateSpace(ISpace space)
+        {
             space.Initialize(_gState);
-            _gState.Spaces.Add(SpaceNames.StockMarket, space);
-
-            space = new Garden();
-            space.Initialize(_gState);
-            _gState.Spaces.Add(SpaceNames.Garden, space);
+            _gState.Spaces.Add(space.SpaceTitle, space);
         }
     }
 }

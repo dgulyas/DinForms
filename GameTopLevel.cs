@@ -95,6 +95,7 @@ namespace HoleGame
             CreateSpace(new BirthRoom());
             CreateSpace(new StockMarket());
             CreateSpace(new Garden());
+            CreateSpace(new Flip());
 
             //Must be last, or else nexus won't have all the space buttons
             CreateSpace(new Nexus());

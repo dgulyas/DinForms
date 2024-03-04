@@ -66,7 +66,7 @@ namespace HoleGame.Spaces.BirthRoom
             return (int)(Math.Pow(1.07, _mothers.Count));
         }
 
-        public ISpace Update(GameTime gameTime, Vector2? clickLocation)
+        public void Update(GameTime gameTime, Vector2? clickLocation)
         {
 
             UpdateMothers();
@@ -74,7 +74,7 @@ namespace HoleGame.Spaces.BirthRoom
             UpdateHandleClick(clickLocation);
             UpdateChildren();
 
-            return _headerBar.Update(clickLocation);
+            _headerBar.Update(clickLocation);
         }
 
         private void UpdateMothers()

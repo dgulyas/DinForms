@@ -68,11 +68,11 @@ namespace HoleGame.Spaces.Nexus
             }
         }
 
-        public ISpace Update(GameTime gameTime, Vector2? clickLocation)
+        public void Update(GameTime gameTime, Vector2? clickLocation)
         {
             if (!clickLocation.HasValue)
             {
-                return null;
+                return;
             }
 
             foreach(var b in _nonSpaceButtons)
@@ -80,7 +80,7 @@ namespace HoleGame.Spaces.Nexus
                 if (b.ContainsPoint(clickLocation.Value))
                 {
                     b.ClickButton();
-                    return null;
+                    return;
                 }
             }
 
@@ -88,11 +88,9 @@ namespace HoleGame.Spaces.Nexus
             {
                 if (b.ContainsPoint(clickLocation.Value))
                 {
-                    return _spaceButtons[b];
+                    _gState.NextActiveSpace = _spaceButtons[b].ID;
                 }
             }
-
-            return null;
         }
 
         private void SaveButtonClick(object sender, EventArgs e)

@@ -53,7 +53,7 @@ namespace HoleGame.Spaces.Garden
             _costPicker = new NumberPicker(new Vector2(500, 200), 10, buttonValues, "Seed Cost: {0}W", 1);
         }
 
-        public ISpace Update(GameTime gameTime, Vector2? clickLocation)
+        public void Update(GameTime gameTime, Vector2? clickLocation)
         {
             if (clickLocation != null)
             {
@@ -107,7 +107,7 @@ namespace HoleGame.Spaces.Garden
             //2x to grow but returns 2.5x the cost. The Worth/second is better the more
             //expensive the plant was.
 
-            return _headerBar.Update(clickLocation);
+            _headerBar.Update(clickLocation);
         }
 
     }

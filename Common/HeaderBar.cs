@@ -45,7 +45,7 @@ namespace HoleGame.Common
             {
                 if(_nexusButton.ContainsPoint(clickLocation.Value))
                 {
-                    return _gState.Spaces[Resources.SpaceID.Nexus];
+                    _gState.NextActiveSpace = Resources.SpaceID.Nexus;
                 }
             }
 

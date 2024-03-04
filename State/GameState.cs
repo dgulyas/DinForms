@@ -10,6 +10,7 @@ namespace HoleGame.State
         public int Worth { get; set; }
         public Dictionary<Resources.SpaceID, ISpace> Spaces = [];
         public Resources.SpaceID ActiveSpace = Resources.SpaceID.Nexus;
+        public Resources.SpaceID? NextActiveSpace = null;
 
         public GameState()
         {

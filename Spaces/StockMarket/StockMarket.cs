@@ -104,7 +104,7 @@ namespace HoleGame.Spaces.StockMarket
             _buttons.Add(sellButton);
         }
 
-        public ISpace Update(GameTime gameTime, Vector2? clickLocation)
+        public void Update(GameTime gameTime, Vector2? clickLocation)
         {
             if (clickLocation.HasValue)
             {
@@ -140,7 +140,7 @@ namespace HoleGame.Spaces.StockMarket
                 _stockTickTimer = _stockTickInterval + _stockTickTimer;
             }
 
-            return _headerBar.Update(clickLocation);
+            _headerBar.Update(clickLocation);
         }
 
         private int GetPrice(int i)

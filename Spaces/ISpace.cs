@@ -12,7 +12,7 @@ namespace HoleGame.Spaces
 
         void Initialize(GameState gs);
 
-        ISpace Update(GameTime gameTime, Vector2? clickLocation);
+        void Update(GameTime gameTime, Vector2? clickLocation);
 
         void Draw(SpriteBatch sb);
     }

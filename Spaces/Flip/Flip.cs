@@ -47,7 +47,7 @@ namespace HoleGame.Spaces.Garden
             _startButton.CenterHorizontally((int)Resources.ScreenSize.X / 2);
         }
 
-        public ISpace Update(GameTime gameTime, Vector2? clickLocation)
+        public void Update(GameTime gameTime, Vector2? clickLocation)
         {
             if (clickLocation != null)
             {
@@ -69,7 +69,7 @@ namespace HoleGame.Spaces.Garden
 
             }
 
-            return _headerBar.Update(clickLocation);
+            _headerBar.Update(clickLocation);
         }
 
     }

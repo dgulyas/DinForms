@@ -1,8 +1,7 @@
-﻿using HoleGame.State;
-using HoleGame.Spaces;
+﻿using HoleGame.Spaces;
+using HoleGame.State;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.Linq;
 
 namespace HoleGame.Common
 {
@@ -41,9 +40,9 @@ namespace HoleGame.Common
         {
             _worthText.FormatUpdate(_gState.Worth.ToString());
 
-            if(clickLocation.HasValue)
+            if (clickLocation.HasValue)
             {
-                if(_nexusButton.ContainsPoint(clickLocation.Value))
+                if (_nexusButton.ContainsPoint(clickLocation.Value))
                 {
                     _gState.NextActiveSpace = Resources.SpaceID.Nexus;
                 }

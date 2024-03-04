@@ -41,9 +41,9 @@ namespace HoleGame.Spaces.Garden
             _headerBar = new HeaderBar(_gState, SpaceTitle);
             _headerBar.Initialize();
 
-            for(int i = 0; i < 5; i++)
+            for (int i = 0; i < 5; i++)
             {
-                for(int j = 0; j < 4; j++)
+                for (int j = 0; j < 4; j++)
                 {
                     _pots.Add(new Vector2(250 + i * 250, 500 + j * 250));
                 }
@@ -85,7 +85,7 @@ namespace HoleGame.Spaces.Garden
                         }
                         else //Pot contains plant
                         {
-                            if(plant.Progress >= plant.Goal) //Plant is finished growing
+                            if (plant.Progress >= plant.Goal) //Plant is finished growing
                             {
                                 _gState.Worth += (int)(plant.Worth * 2.5);
                                 _plants.Remove(plant);

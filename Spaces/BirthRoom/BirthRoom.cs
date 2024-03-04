@@ -80,7 +80,7 @@ namespace HoleGame.Spaces.BirthRoom
         private void UpdateMothers()
         {
             Mother.OffsetAngle += 0.1;
-            if(_mothers.Count >= 8)
+            if (_mothers.Count >= 8)
             {
                 _buttons["MotherCollapse"].Visible = true;
             }
@@ -108,7 +108,7 @@ namespace HoleGame.Spaces.BirthRoom
                     }
                 }
 
-                if (Vector2.Distance(cl, _screenCenter) > Resources.Circle.Bounds.Width/2)
+                if (Vector2.Distance(cl, _screenCenter) > Resources.Circle.Bounds.Width / 2)
                 {
                     _children.Add(new Child(cl, _screenCenter));
                 }

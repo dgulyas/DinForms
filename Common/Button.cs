@@ -66,7 +66,7 @@ namespace HoleGame.Common
         {
             Rect.X = (int)location.X;
             Rect.Y = (int)location.Y;
-            if(_text != null)
+            if (_text != null)
             {
                 _text.Position = GetTextLocation(location);
             }
@@ -77,7 +77,8 @@ namespace HoleGame.Common
             SetButtonLocation(new Vector2(xCoord - Rect.Width / 2, Rect.Y));
         }
 
-        public string TextString {
+        public string TextString
+        {
             get { return _text.TextString; }
             set { _text.TextString = value; }
         }

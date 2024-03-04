@@ -85,11 +85,11 @@ namespace HoleGame.Common
         {
             var newNumber = Number + diff;
 
-            if(MaxNumber.HasValue && newNumber > MaxNumber.Value)
+            if (MaxNumber.HasValue && newNumber > MaxNumber.Value)
             {
                 return;
             }
-            if(MinNumber.HasValue && newNumber < MinNumber.Value)
+            if (MinNumber.HasValue && newNumber < MinNumber.Value)
             {
                 return;
             }

@@ -56,9 +56,9 @@ namespace HoleGame
 
         protected override void Update(GameTime gameTime)
         {
-            foreach(var space in _gState.Spaces.Values)
+            foreach (var space in _gState.Spaces.Values)
             {
-                if(space.ID == _gState.ActiveSpace)
+                if (space.ID == _gState.ActiveSpace)
                 {
                     space.Update(gameTime, GetClickLocation());
                 }

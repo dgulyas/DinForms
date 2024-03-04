@@ -31,7 +31,7 @@ namespace HoleGame.Common
         public void Update(GameTime gameTime)
         {
             _currentElapsed -= gameTime.ElapsedGameTime.TotalMilliseconds;
-            if(_currentElapsed < 0)
+            if (_currentElapsed < 0)
             {
                 TriggerTimer();
                 _currentElapsed = _triggerIntervalMilliseconds + _currentElapsed;

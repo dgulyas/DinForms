@@ -28,7 +28,7 @@ namespace HoleGame.Spaces.Garden
 
             var color = _flipResult ? Color.Green : Color.Red;
             var textureCenter = new Vector2(Resources.Circle.Width / 2, Resources.Circle.Height / 2);
-            sb.Draw(Resources.Circle, Resources.ScreenSize / 2 + Vector2.UnitY*150, null, color,
+            sb.Draw(Resources.Circle, Resources.ScreenSize / 2 + Vector2.UnitY * 150, null, color,
                 0f, textureCenter, 1f, SpriteEffects.None, 1f);
         }
 
@@ -57,7 +57,7 @@ namespace HoleGame.Spaces.Garden
                 if (_startButton.ContainsPoint(cl) && _gState.Worth >= _costPicker.Number)
                 {
                     _flipResult = _rand.NextDouble() >= 0.5;
-                    if(_flipResult)
+                    if (_flipResult)
                     {
                         _gState.Worth += _costPicker.Number;
                     }

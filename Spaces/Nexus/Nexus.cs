@@ -59,7 +59,7 @@ namespace HoleGame.Spaces.Nexus
             _text.Add(text);
 
             b = null;
-            foreach(var space in _gState.Spaces.Values)
+            foreach (var space in _gState.Spaces.Values)
             {
                 b = b == null ?
                     new Button(space.SpaceTitle, new Vector2(text.Position.X + 25, text.Bottom + 25))
@@ -75,7 +75,7 @@ namespace HoleGame.Spaces.Nexus
                 return;
             }
 
-            foreach(var b in _nonSpaceButtons)
+            foreach (var b in _nonSpaceButtons)
             {
                 if (b.ContainsPoint(clickLocation.Value))
                 {

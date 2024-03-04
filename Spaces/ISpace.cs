@@ -6,7 +6,7 @@ namespace HoleGame.Spaces
 {
     public interface ISpace
     {
-        string SpaceTitle {  get; }
+        string SpaceTitle { get; }
 
         Resources.SpaceID ID { get; }
 

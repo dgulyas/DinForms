@@ -15,7 +15,6 @@ namespace HoleGame
         private SpriteBatch _spriteBatch;
         private readonly GraphicsDeviceManager _graphics;
 
-        private ISpace _activeSpace;
         private readonly GameState _gState;
 
         private MouseState _previousMouseState;
@@ -53,18 +52,28 @@ namespace HoleGame
             Resources.LoadAssets(Content);
 
             CreateSpaces();
-            _activeSpace = _gState.Spaces["Nexus"];
         }
 
         protected override void Update(GameTime gameTime)
         {
             //TODO: have the individual spaces set the active space if
             //they want to navigate to a different one.
-            var newSpace = _activeSpace.Update(gameTime, GetClickLocation());
-            if (newSpace != null)
+            foreach(var space in _gState.Spaces.Values)
             {
-                _activeSpace = newSpace;
+                if(space.ID == _gState.ActiveSpace)
+                {
+                    var newSpaceID = space.Update(gameTime, GetClickLocation());
+                    if (newSpaceID != null)
+                    {
+                        _gState.ActiveSpace = newSpaceID.ID;
+                    }
+                }
+                else
+                {
+                    space.Update(gameTime, null);
+                }
             }
+
             base.Update(gameTime);
         }
 
@@ -86,7 +95,7 @@ namespace HoleGame
             GraphicsDevice.Clear(Resources.DefaultBackgroundColor);
 
             _spriteBatch.Begin();
-            _activeSpace.Draw(_spriteBatch);
+            _gState.Spaces[_gState.ActiveSpace].Draw(_spriteBatch);
             _spriteBatch.End();
 
             base.Draw(gameTime);
@@ -106,7 +115,7 @@ namespace HoleGame
         private void CreateSpace(ISpace space)
         {
             space.Initialize(_gState);
-            _gState.Spaces.Add(space.SpaceTitle, space);
+            _gState.Spaces.Add(space.ID, space);
         }
     }
 }

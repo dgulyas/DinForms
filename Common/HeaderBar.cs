@@ -2,6 +2,7 @@
 using HoleGame.Spaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System.Linq;
 
 namespace HoleGame.Common
 {
@@ -44,7 +45,7 @@ namespace HoleGame.Common
             {
                 if(_nexusButton.ContainsPoint(clickLocation.Value))
                 {
-                    return _gState.Spaces["Nexus"];
+                    return _gState.Spaces[Resources.SpaceID.Nexus];
                 }
             }
 

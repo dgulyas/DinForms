@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 
 namespace HoleGame
 {
@@ -15,6 +16,15 @@ namespace HoleGame
 
         public static readonly Vector2 ScreenSize = new Vector2(1500, 1500);
 
+        public enum SpaceID
+        {
+            Nexus,
+            BirthRoom,
+            StockMarket,
+            Garden,
+            Flip
+        }
+
         public static void LoadAssets(ContentManager CM)
         {
             Font = CM.Load<SpriteFont>("Font1");
@@ -22,4 +32,5 @@ namespace HoleGame
             Square = CM.Load<Texture2D>("Square");
         }
     }
+
 }

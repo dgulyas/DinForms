@@ -8,6 +8,8 @@ namespace HoleGame.Spaces
     {
         string SpaceTitle {  get; }
 
+        Resources.SpaceID ID { get; }
+
         void Initialize(GameState gs);
 
         ISpace Update(GameTime gameTime, Vector2? clickLocation);

@@ -10,6 +10,7 @@ namespace HoleGame.Spaces.Garden
     internal class Garden : ISpace
     {
         public string SpaceTitle => "Growth";
+        public Resources.SpaceID ID => Resources.SpaceID.Garden;
 
         private GameState _gState;
         private HeaderBar _headerBar;

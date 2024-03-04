@@ -9,6 +9,7 @@ namespace HoleGame.Spaces.Garden
     internal class Flip : ISpace
     {
         public string SpaceTitle => "Chance";
+        public Resources.SpaceID ID => Resources.SpaceID.Flip;
 
         private GameState _gState;
         private HeaderBar _headerBar;

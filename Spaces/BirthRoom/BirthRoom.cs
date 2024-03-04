@@ -11,6 +11,7 @@ namespace HoleGame.Spaces.BirthRoom
     public class BirthRoom : ISpace
     {
         public string SpaceTitle => "Generation";
+        public Resources.SpaceID ID => Resources.SpaceID.BirthRoom;
 
         GameState _gState;
         HeaderBar _headerBar;

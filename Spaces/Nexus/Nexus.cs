@@ -10,6 +10,7 @@ namespace HoleGame.Spaces.Nexus
     public class Nexus : ISpace
     {
         public string SpaceTitle => "Nexus";
+        public Resources.SpaceID ID => Resources.SpaceID.Nexus;
 
         private readonly List<Text> _text = [];
         private readonly Dictionary<Button, ISpace> _spaceButtons = [];

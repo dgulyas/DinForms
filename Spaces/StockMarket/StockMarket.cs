@@ -10,6 +10,7 @@ namespace HoleGame.Spaces.StockMarket
     public class StockMarket : ISpace
     {
         public string SpaceTitle => "Variance";
+        public Resources.SpaceID ID => Resources.SpaceID.StockMarket;
 
         GameState _gState;
         HeaderBar _headerBar;

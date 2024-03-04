@@ -58,6 +58,8 @@ namespace HoleGame
 
         protected override void Update(GameTime gameTime)
         {
+            //TODO: have the individual spaces set the active space if
+            //they want to navigate to a different one.
             var newSpace = _activeSpace.Update(gameTime, GetClickLocation());
             if (newSpace != null)
             {

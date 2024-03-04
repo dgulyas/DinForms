@@ -16,20 +16,11 @@ namespace HoleGame.Spaces.BirthRoom
         HeaderBar _headerBar;
 
         Vector2 _screenCenter;
-        readonly List<Child> _children;
-        readonly List<Mother> _mothers;
-        readonly Dictionary<string, Button> _buttons;
-        double _birthTimer;
-        readonly double _birthInterval = 4000; //milliseconds
+        readonly List<Child> _children = [];
+        readonly List<Mother> _mothers = [];
+        readonly Dictionary<string, Button> _buttons = [];
 
-        public BirthRoom()
-        {
-            _children = [];
-            _mothers = [];
-            _buttons = [];
-
-            _birthTimer = _birthInterval;
-        }
+        private Timer _birthTimer;
 
         public void Initialize(GameState gs)
         {
@@ -37,6 +28,9 @@ namespace HoleGame.Spaces.BirthRoom
 
             _screenCenter = Resources.ScreenSize / 2;
             CreateInterface();
+
+            _birthTimer = new Timer(4000);
+            _birthTimer.Trigger += (sender, args) => BirthChildren();
         }
 
         private void CreateInterface()
@@ -75,7 +69,7 @@ namespace HoleGame.Spaces.BirthRoom
         {
 
             UpdateMothers();
-            UpdateBirthingTimer(gameTime);
+            _birthTimer.Update(gameTime);
             UpdateHandleClick(clickLocation);
             UpdateChildren();
 
@@ -91,16 +85,11 @@ namespace HoleGame.Spaces.BirthRoom
             }
         }
 
-        private void UpdateBirthingTimer(GameTime gameTime)
+        private void BirthChildren()
         {
-            _birthTimer -= gameTime.ElapsedGameTime.TotalMilliseconds;
-            if (_birthTimer < 0)
+            foreach (var m in _mothers)
             {
-                foreach (var m in _mothers)
-                {
-                    _children.Add(m.Birth(_screenCenter));
-                }
-                _birthTimer = _birthInterval + _birthTimer;
+                _children.Add(m.Birth(_screenCenter));
             }
         }
 

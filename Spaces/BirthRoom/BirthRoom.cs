@@ -95,8 +95,6 @@ namespace HoleGame.Spaces.BirthRoom
 
         private void UpdateHandleClick(Vector2? clickLocation)
         {
-            var holeRad = 50; //TODO: Get this from somewhere better. The size of center hole.
-
             if (clickLocation.HasValue)
             {
                 var cl = clickLocation.Value;
@@ -109,7 +107,7 @@ namespace HoleGame.Spaces.BirthRoom
                     }
                 }
 
-                if (Vector2.Distance(cl, _screenCenter) > holeRad)
+                if (Vector2.Distance(cl, _screenCenter) > Resources.Circle.Bounds.Width/2)
                 {
                     _children.Add(new Child(cl, _screenCenter));
                 }
@@ -122,8 +120,8 @@ namespace HoleGame.Spaces.BirthRoom
             {
                 c.Tick(null);
             }
-            _gState.Worth += _children.Count(c => c.IsDead);
-            _children.RemoveAll(c => c.IsDead);
+            _gState.Worth += _children.Count(c => c.HasReachedDestination);
+            _children.RemoveAll(c => c.HasReachedDestination);
         }
 
         public void Draw(SpriteBatch sb)

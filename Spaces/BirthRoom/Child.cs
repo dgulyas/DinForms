@@ -8,11 +8,11 @@ namespace HoleGame.Spaces.BirthRoom
     {
         public Vector2 Position;
         public Vector2 Destination;
-        public int KillDistance = 50;
-        public bool IsDead = false;
-        public int Level = 1;
+        public int KillDistance = 25;
+        public bool HasReachedDestination = false;
+        public int Level = 0;
         public int Speed = 2;
-        public int Value => (int)(Level * 2.5);
+        public int Value => Level * 2 + 1;
 
         public Child(Vector2 position, Vector2 destination)
         {
@@ -22,11 +22,13 @@ namespace HoleGame.Spaces.BirthRoom
 
         public void Tick(GameTime gt)
         {
-            //Check if is dead first, becuase it should be drawn in it's dead state.
+            //Check if it's dead first, before moving it forward.
+            //So it will reach it's destination (and maybe overshoot), and be drawn.
+            //Then the next frame it's marked as dead and removed.
             //So loop looks like: Move, draw, die
             if (Vector2.Distance(Position, Destination) < KillDistance)
             {
-                IsDead = true;
+                HasReachedDestination = true;
             }
 
             var x = Destination - Position;

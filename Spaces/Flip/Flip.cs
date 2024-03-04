@@ -3,8 +3,6 @@ using HoleGame.State;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace HoleGame.Spaces.Garden
 {
@@ -16,11 +14,10 @@ namespace HoleGame.Spaces.Garden
         private HeaderBar _headerBar;
 
         private NumberPicker _costPicker;
+        private Button _startButton;
 
         private Random _rand = new Random();
         private bool _flipResult = true;
-
-        private Button _startButton;
 
         public void Draw(SpriteBatch sb)
         {

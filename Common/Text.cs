@@ -43,5 +43,10 @@ namespace HoleGame.Common
         {
             Position.X = xCoord - TextSize.X / 2;
         }
+
+        public void CenterVertically(int yCoord)
+        {
+            Position.Y = yCoord - TextSize.Y / 2;
+        }
     }
 }

@@ -61,7 +61,7 @@ namespace HoleGame.Spaces.StockMarket
             _priceTxts = [];
             _numOwnedTxts = [];
 
-            var start = new Vector2(40, 100);
+            var start = new Vector2(40, 150);
             for (int i = 0; i < _stocks.Count; i++)
             {
                 MakeAStockUI(i, start);

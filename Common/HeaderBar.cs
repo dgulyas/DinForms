@@ -23,6 +23,7 @@ namespace HoleGame.Common
                 Position = new Vector2(15, 15),
             };
             _worthText.FormatUpdate(_gState.Worth.ToString());
+            _worthText.CenterVertically(50);
 
             _titleText = new Text
             {
@@ -34,6 +35,7 @@ namespace HoleGame.Common
 
             _nexusButton = new Button("Nexus", new Vector2(0, 15), Resources.Square, Resources.Font);
             _nexusButton.SetButtonLocation(new Vector2(Resources.ScreenSize.X - _nexusButton.Rect.Width - 15, _nexusButton.Rect.Y));
+            _nexusButton.CenterVertically(50);
         }
 
         public ISpace Update(Vector2? clickLocation)
@@ -56,6 +58,8 @@ namespace HoleGame.Common
             _worthText.Draw(sb);
             _titleText.Draw(sb);
             _nexusButton.Draw(sb);
+
+            sb.DrawLine(0, 100, Resources.ScreenSize.X, 100, Resources.DefaultColor);
         }
     }
 }

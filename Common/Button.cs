@@ -77,6 +77,11 @@ namespace HoleGame.Common
             SetButtonLocation(new Vector2(xCoord - Rect.Width / 2, Rect.Y));
         }
 
+        public void CenterVertically(int yCoord)
+        {
+            SetButtonLocation(new Vector2(Rect.X, yCoord - Rect.Height / 2));
+        }
+
         public string TextString
         {
             get { return _text.TextString; }

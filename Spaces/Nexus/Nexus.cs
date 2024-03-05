@@ -25,13 +25,13 @@ namespace HoleGame.Spaces.Nexus
         }
 
         public void Initialize(GameState gs)
-        { //TODO: The layout here looks pretty bad
+        {
             _gState = gs;
 
             _headerBar = new HeaderBar(_gState, SpaceTitle);
             _headerBar.Initialize();
 
-            //TODO: Move save/load button and display worth like other spaces.
+            //TODO: Move save/load buttons into Menu popup
             //TODO: Maybe have button in Nexus button spot open up menu?
             var b = new Button("Save", new Vector2(20, 20));
             b.Click += (a, b) =>  SaveButtonClick();
@@ -46,7 +46,7 @@ namespace HoleGame.Spaces.Nexus
             var text = new Text
             {
                 TextString = "Spaces:",
-                Position = new Vector2(25, 200)
+                Position = new Vector2(25, 150)
             };
             _text.Add(text);
 

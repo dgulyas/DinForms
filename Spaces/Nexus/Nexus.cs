@@ -11,6 +11,8 @@ namespace HoleGame.Spaces.Nexus
         public string SpaceTitle => "Nexus";
         public Resources.SpaceID ID => Resources.SpaceID.Nexus;
 
+        private HeaderBar _headerBar;
+
         private readonly List<Text> _text = [];
         private readonly List<Button> _buttons = [];
         private GameState _gState;
@@ -19,20 +21,15 @@ namespace HoleGame.Spaces.Nexus
         {
             _buttons.ForEach(b => b.Draw(sb));
             _text.ForEach(t => t.Draw(sb));
+            _headerBar.Draw(sb);
         }
 
         public void Initialize(GameState gs)
         { //TODO: The layout here looks pretty bad
             _gState = gs;
 
-            var t = new Text
-            {
-                TextString = SpaceTitle,
-                Position = new Vector2(0, 20),
-                Scale = 1.5f
-            };
-            t.CenterHorizontally((int)Resources.ScreenSize.X / 2);
-            _text.Add(t);
+            _headerBar = new HeaderBar(_gState, SpaceTitle);
+            _headerBar.Initialize();
 
             //TODO: Move save/load button and display worth like other spaces.
             //TODO: Maybe have button in Nexus button spot open up menu?
@@ -66,17 +63,17 @@ namespace HoleGame.Spaces.Nexus
 
         public void Update(GameTime gameTime, Vector2? clickLocation)
         {
-            if (!clickLocation.HasValue)
-            {
-                return;
-            }
+            _headerBar.Update(clickLocation);
 
-            foreach (var b in _buttons)
+            if (clickLocation.HasValue)
             {
-                if (b.ContainsPoint(clickLocation.Value))
+                foreach (var b in _buttons)
                 {
-                    b.ClickButton();
-                    return;
+                    if (b.ContainsPoint(clickLocation.Value))
+                    {
+                        b.ClickButton();
+                        return;
+                    }
                 }
             }
         }

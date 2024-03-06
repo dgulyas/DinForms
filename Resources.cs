@@ -21,7 +21,8 @@ namespace HoleGame
             BirthRoom,
             StockMarket,
             Garden,
-            Flip
+            Flip,
+            EndScreen
         }
 
         public static void LoadAssets(ContentManager CM)

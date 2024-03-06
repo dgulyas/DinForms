@@ -20,7 +20,7 @@ namespace HoleGame.Spaces.BirthRoom
             Destination = destination;
         }
 
-        public void Tick(GameTime gt)
+        public void Update()
         {
             //Check if it's dead first, before moving it forward.
             //So it will reach it's destination (and maybe overshoot), and be drawn.
@@ -39,7 +39,7 @@ namespace HoleGame.Spaces.BirthRoom
 
         public void Draw(SpriteBatch sb)
         {
-            sb.DrawCircle(Position, 20, 20, Color.Orange);
+            sb.DrawCircle(Position, 12, 14, Color.Orange);
         }
     }
 }

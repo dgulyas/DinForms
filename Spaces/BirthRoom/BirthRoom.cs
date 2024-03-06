@@ -117,10 +117,8 @@ namespace HoleGame.Spaces.BirthRoom
 
         private void UpdateChildren()
         {
-            foreach (var c in _children)
-            {
-                c.Tick(null);
-            }
+            _children.ForEach(c => c.Update());
+
             _gState.Worth += _children.Count(c => c.HasReachedDestination);
             _children.RemoveAll(c => c.HasReachedDestination);
         }

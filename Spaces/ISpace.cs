@@ -14,6 +14,8 @@ namespace HoleGame.Spaces
 
         void Update(GameTime gameTime, Vector2? clickLocation);
 
+        //spriteBatch.Begin() will already have been called
+        //when it's passed into Draw.
         void Draw(SpriteBatch sb);
     }
 }

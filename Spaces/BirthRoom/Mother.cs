@@ -20,7 +20,7 @@ namespace HoleGame.Spaces.BirthRoom
 
         public void Draw(SpriteBatch sb)
         {
-            sb.DrawCircle(CalcPosition(), 20, 20, Color.OrangeRed);
+            sb.DrawCircle(CalcPosition(), 25, 20, Color.OrangeRed);
         }
 
         public Child Birth(Vector2 destination)

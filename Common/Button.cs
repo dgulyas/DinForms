@@ -23,10 +23,11 @@ namespace HoleGame.Common
 
         private readonly Text _text;
 
-        public Button(string text, Vector2 location, Texture2D texture = default, SpriteFont font = default, Color buttonColor = default, Color txtColor = default)
+        public Button(string text, Vector2 location = default, Texture2D texture = default, SpriteFont font = default, Color buttonColor = default, Color txtColor = default)
         {
             Texture = texture == default ? Resources.Square : texture;
             Color = buttonColor == default ? Resources.DefaultColor : buttonColor;
+            location = location == default ? Vector2.One : location;
 
             if (text != null)
             {

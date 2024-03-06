@@ -43,6 +43,10 @@ namespace HoleGame.Spaces.Nexus
             b.Visible = false;
             _buttons.Add(b);
 
+            b = new Button("Father's Approval\nCost: 1000000W", new Vector2(0, 1000));
+            b.CenterHorizontally((int)Resources.ScreenSize.X / 2);
+            _buttons.Add(b);
+
             var text = new Text
             {
                 TextString = "Spaces:",

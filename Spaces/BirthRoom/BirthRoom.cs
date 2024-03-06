@@ -39,7 +39,7 @@ namespace HoleGame.Spaces.BirthRoom
             _headerBar = new HeaderBar(_gState, SpaceTitle);
             _headerBar.Initialize();
 
-            var button = new Button($"Buy Mother\n{MotherCost()}W", new Vector2(15, 300));
+            var button = new Button($"Buy Mother\n{MotherCost()}W", new Vector2(25, 150));
             _buttons.Add("BuyMother", button);
             button.Click += AddMother;
 

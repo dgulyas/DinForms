@@ -96,17 +96,17 @@ namespace HoleGame.Spaces.BirthRoom
 
         private void UpdateHandleClick(Vector2? clickLocation)
         {
+            foreach (var b in _buttons.Values)
+            {
+                if (b.TestAndClickButton(clickLocation))
+                {
+                    return;
+                }
+            }
+
             if (clickLocation.HasValue)
             {
                 var cl = clickLocation.Value;
-
-                foreach (var b in _buttons.Values)
-                {
-                    if (b.ContainsPoint(cl))
-                    {
-                        b.ClickButton();
-                    }
-                }
 
                 if (Vector2.Distance(cl, _screenCenter) > Resources.Circle.Bounds.Width / 2)
                 {

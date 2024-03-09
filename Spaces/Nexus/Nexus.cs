@@ -92,16 +92,9 @@ namespace HoleGame.Spaces.Nexus
         {
             _headerBar.Update(clickLocation);
 
-            if (clickLocation.HasValue)
+            foreach (var b in _buttons)
             {
-                foreach (var b in _buttons)
-                {
-                    if (b.ContainsPoint(clickLocation.Value))
-                    {
-                        b.ClickButton();
-                        return;
-                    }
-                }
+                b.TestAndClickButton(clickLocation);
             }
         }
 

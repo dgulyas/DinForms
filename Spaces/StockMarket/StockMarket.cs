@@ -106,20 +106,7 @@ namespace HoleGame.Spaces.StockMarket
 
         public void Update(GameTime gameTime, Vector2? clickLocation)
         {
-            if (clickLocation.HasValue)
-            {
-                var cl = clickLocation.Value;
-
-                for (int i = 0; i < _buttons.Count; i++)
-                {
-                    Button b = _buttons[i];
-                    if (b.ContainsPoint(cl))
-                    {
-                        b.ClickButton();
-                        break;
-                    }
-                }
-            }
+            _buttons.ForEach(b => b.TestAndClickButton(clickLocation));
 
             for (int i = 0; i < _stocks.Count; i++)
             {

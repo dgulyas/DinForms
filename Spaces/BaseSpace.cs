@@ -20,17 +20,7 @@ namespace HoleGame.Spaces
 
         public void Update(Vector2? clickLocation)
         {
-            if (clickLocation.HasValue)
-            {
-                foreach (var b in _buttons)
-                {
-                    if (b.ContainsPoint(clickLocation.Value))
-                    {
-                        b.ClickButton();
-                        return;
-                    }
-                }
-            }
+            _buttons.ForEach(button => button.TestAndClickButton(clickLocation));
         }
 
         public void Draw(SpriteBatch sb)

@@ -55,17 +55,7 @@ namespace HoleGame.Common
 
         public void Update(Vector2? clickLocation)
         {
-            if (clickLocation.HasValue)
-            {
-                foreach (var button in _buttons)
-                {
-                    if (button.ContainsPoint(clickLocation.Value))
-                    {
-                        button.ClickButton();
-                        return;
-                    }
-                }
-            }
+            _buttons.ForEach(b => b.TestAndClickButton(clickLocation));
         }
 
         private Rectangle AddPriceChangeButton(int amount, Vector2 position)

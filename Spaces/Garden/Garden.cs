@@ -7,12 +7,11 @@ using System.Linq;
 
 namespace HoleGame.Spaces.Garden
 {
-    internal class Garden : ISpace
+    internal class Garden : BaseSpace, ISpace
     {
         public string SpaceTitle => "Growth";
         public Resources.SpaceID ID => Resources.SpaceID.Garden;
 
-        private GameState _gState;
         private HeaderBar _headerBar;
 
         private NumberPicker _costPicker;
@@ -23,8 +22,10 @@ namespace HoleGame.Spaces.Garden
         private readonly List<Vector2> _pots = [];
         private int _potRadius = 100;
 
-        public void Draw(SpriteBatch sb)
+        public new void Draw(SpriteBatch sb)
         {
+            base.Draw(sb);
+
             _pots.ForEach(p => sb.DrawCircle(p, 100, 30, Resources.DefaultColor));
 
             //draw plants after pots so they're on top
@@ -34,8 +35,10 @@ namespace HoleGame.Spaces.Garden
             _headerBar.Draw(sb);
         }
 
-        public void Initialize(GameState gs)
+        public new void Initialize(GameState gs)
         {
+            base.Initialize(gs);
+
             _gState = gs;
 
             _headerBar = new HeaderBar(_gState, SpaceTitle);
@@ -55,6 +58,8 @@ namespace HoleGame.Spaces.Garden
 
         public void Update(GameTime gameTime, Vector2? clickLocation)
         {
+            base.Update(clickLocation);
+
             if (clickLocation != null)
             {
                 var cl = clickLocation.Value;

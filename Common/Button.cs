@@ -43,11 +43,14 @@ namespace HoleGame.Common
             }
         }
 
-        public void ClickButton()
+        public bool TestAndClickButton(Vector2? clickLocation)
         {
-            if (!Visible) return;
-
-            Click?.Invoke(null, EventArgs.Empty);
+            if (Visible && clickLocation.HasValue && ContainsPoint(clickLocation.Value))
+            {
+                Click?.Invoke(null, EventArgs.Empty);
+                return true;
+            }
+            return false;
         }
 
         public bool ContainsPoint(Vector2 point)

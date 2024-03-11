@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace HoleGame.Common
 {
-    public class Text
+    public class Text : IViewable
     {
         public string TextString;
         public string FormatString;

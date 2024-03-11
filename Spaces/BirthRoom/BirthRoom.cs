@@ -8,57 +8,57 @@ using System.Linq;
 
 namespace HoleGame.Spaces.BirthRoom
 {
-    public class BirthRoom : ISpace
+    public class BirthRoom : BaseSpace, ISpace
     {
         public string SpaceTitle => "Generation";
         public Resources.SpaceID ID => Resources.SpaceID.BirthRoom;
 
-        GameState _gState;
         HeaderBar _headerBar;
 
         Vector2 _screenCenter;
-        readonly List<Child> _children = [];
+        //readonly List<Child> _children = [];
         readonly List<Mother> _mothers = [];
-        readonly Dictionary<string, Button> _buttons = [];
+
+        private Button _buyMotherButton;
 
         private Timer _birthTimer;
 
-        public void Initialize(GameState gs)
+        public void Initialize()
         {
-            _gState = gs;
-
             _screenCenter = Resources.ScreenSize / 2;
             CreateInterface();
 
             _birthTimer = new Timer(4000);
             _birthTimer.Trigger += (sender, args) => BirthChildren();
+            AddControl(_birthTimer);
         }
 
         private void CreateInterface()
         {
-            _headerBar = new HeaderBar(_gState, SpaceTitle);
+            _headerBar = new HeaderBar(SpaceTitle);
             _headerBar.Initialize();
+            AddControl(_headerBar);
 
-            var button = new Button($"Buy Mother\n{MotherCost()}W", new Vector2(25, 150));
-            _buttons.Add("BuyMother", button);
-            button.Click += AddMother;
+            _buyMotherButton = new Button($"Buy Mother\n{MotherCost()}W", new Vector2(25, 150));
+            _buyMotherButton.Click += AddMother;
+            AddControl(_buyMotherButton);
 
-            button = new Button("Mother\nCollapse", new Vector2(15, button.Rect.Bottom + 10));
-            _buttons.Add("MotherCollapse", button);
+            var button = new Button("Mother\nCollapse", new Vector2(15, _buyMotherButton.Rect.Bottom + 10));
             button.Visible = false;
+            AddControl(button);
         }
 
         public void AddMother(object sender, EventArgs e)
         {
             var cost = MotherCost();
-            if (_gState.Worth < cost)
+            if (Resources.GState.Worth < cost)
             {
                 return;
             }
 
-            _gState.Worth -= cost;
-            _mothers.Add(new Mother(_mothers.Count, _screenCenter));
-            _buttons["BuyMother"].TextString = $"Buy Mother\n{MotherCost()}W";
+            Resources.GState.Worth -= cost;
+            _mothers.Add(new Mother(this, _mothers.Count, _screenCenter));
+            _buyMotherButton.TextString = $"Buy Mother\n{MotherCost()}W";
         }
 
         public int MotherCost()
@@ -66,13 +66,11 @@ namespace HoleGame.Spaces.BirthRoom
             return (int)(Math.Pow(1.07, _mothers.Count));
         }
 
-        public void Update(GameTime gameTime, Vector2? clickLocation)
+        public new void Update(GameTime gameTime, Vector2? clickLocation)
         {
-
+            base.Update(gameTime, clickLocation);
             UpdateMothers();
-            _birthTimer.Update(gameTime);
             UpdateHandleClick(clickLocation);
-            UpdateChildren();
 
             _headerBar.Update(clickLocation);
         }
@@ -90,49 +88,28 @@ namespace HoleGame.Spaces.BirthRoom
         {
             foreach (var m in _mothers)
             {
-                _children.Add(m.Birth(_screenCenter));
+                var child = m.Birth(_screenCenter);
+                AddControl(child);
             }
         }
 
         private void UpdateHandleClick(Vector2? clickLocation)
         {
-            foreach (var b in _buttons.Values)
-            {
-                if (b.TestAndClickButton(clickLocation))
-                {
-                    return;
-                }
-            }
-
             if (clickLocation.HasValue)
             {
                 var cl = clickLocation.Value;
 
                 if (Vector2.Distance(cl, _screenCenter) > Resources.Circle.Bounds.Width / 2)
                 {
-                    _children.Add(new Child(cl, _screenCenter));
+                    AddControl(new Child(this, cl, _screenCenter));
                 }
             }
         }
 
-        private void UpdateChildren()
+        public new void Draw(SpriteBatch sb)
         {
-            _children.ForEach(c => c.Update());
+            base.Draw(sb);
 
-            _gState.Worth += _children.Count(c => c.HasReachedDestination);
-            _children.RemoveAll(c => c.HasReachedDestination);
-        }
-
-        public void Draw(SpriteBatch sb)
-        {
-            foreach (var c in _children)
-            {
-                c.Draw(sb);
-            }
-            foreach (var b in _buttons.Values)
-            {
-                b.Draw(sb);
-            }
             foreach (var m in _mothers)
             {
                 m.Draw(sb);

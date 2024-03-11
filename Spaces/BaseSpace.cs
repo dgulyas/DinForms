@@ -6,27 +6,66 @@ using System.Collections.Generic;
 
 namespace HoleGame.Spaces
 {
-    internal class BaseSpace
+    public class BaseSpace
     {
-        protected List<Text> _texts = [];
-        protected List<Button> _buttons = [];
+        protected List<IUpdatable> _updatables = [];
+        protected List<IViewable> _drawables = [];
 
-        protected GameState _gState;
+        private List<object> _toRemove = [];
+        private List<object> _toAdd = [];
 
-        public void Initialize(GameState gs)
+        public void Update(GameTime gameTime, Vector2? clickLocation)
         {
-            _gState = gs;
-        }
-
-        public void Update(Vector2? clickLocation)
-        {
-            _buttons.ForEach(button => button.TestAndClickButton(clickLocation));
+            UpdateLists();
+            _updatables.ForEach(u => u.Update(gameTime, clickLocation));
+            UpdateLists();
         }
 
         public void Draw(SpriteBatch sb)
         {
-            _texts.ForEach(t => t.Draw(sb));
-            _buttons.ForEach(b => b.Draw(sb));
+            _drawables.ForEach(d => d.Draw(sb));
         }
+
+        public void AddControl(object control)
+        {
+            _toAdd.Add(control);
+        }
+
+        public void RemoveControl(object control)
+        {
+            _toRemove.Add(control);
+        }
+
+        private void UpdateLists()
+        {
+            foreach(var control in _toRemove)
+            {
+                if (control is IUpdatable)
+                {
+                    _updatables.Remove(control as IUpdatable);
+                }
+
+                if (control is IViewable)
+                {
+                    _drawables.Remove(control as IViewable);
+                }
+            }
+            _toRemove.Clear();
+
+            foreach (var control in _toAdd)
+            {
+                if (control is IUpdatable)
+                {
+                    _updatables.Add(control as IUpdatable);
+                }
+
+                if (control is IViewable)
+                {
+                    _drawables.Add(control as IViewable);
+                }
+            }
+            _toAdd.Clear();
+        }
+
     }
 }

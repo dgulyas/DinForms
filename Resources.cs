@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using HoleGame.State;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -14,6 +15,8 @@ namespace HoleGame
         public static readonly Color DefaultColor = Color.Orange;
 
         public static readonly Vector2 ScreenSize = new Vector2(1500, 1500);
+
+        public static GameState GState;
 
         public enum SpaceID
         {

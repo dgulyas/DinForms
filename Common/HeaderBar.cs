@@ -6,9 +6,8 @@ using Microsoft.Xna.Framework.Graphics;
 namespace HoleGame.Common
 {
     // Contains the UI common to all spaces. At the top of the screen.
-    public class HeaderBar(GameState gs, string spaceTitle)
+    public class HeaderBar(string spaceTitle)
     {
-        private readonly GameState _gState = gs;
         private readonly string _spaceTitle = spaceTitle;
 
         private Text _worthText;
@@ -22,7 +21,7 @@ namespace HoleGame.Common
                 FormatString = "Worth: {0}",
                 Position = new Vector2(15, 15),
             };
-            _worthText.FormatUpdate(_gState.Worth.ToString());
+            _worthText.FormatUpdate(Resources.GState.Worth.ToString());
             _worthText.CenterVertically(50);
 
             _titleText = new Text
@@ -40,13 +39,13 @@ namespace HoleGame.Common
 
         public ISpace Update(Vector2? clickLocation)
         {
-            _worthText.FormatUpdate(_gState.Worth.ToString());
+            _worthText.FormatUpdate(Resources.GState.Worth.ToString());
 
             if (clickLocation.HasValue)
             {
                 if (_nexusButton.ContainsPoint(clickLocation.Value))
                 {
-                    _gState.NextActiveSpace = Resources.SpaceID.Nexus;
+                    Resources.GState.NextActiveSpace = Resources.SpaceID.Nexus;
                 }
             }
 

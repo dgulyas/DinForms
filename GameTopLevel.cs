@@ -16,16 +16,14 @@ namespace HoleGame
         private SpriteBatch _spriteBatch;
         private readonly GraphicsDeviceManager _graphics;
 
-        private readonly GameState _gState;
-
         private MouseState _previousMouseState;
 
         public GameTopLevel()
         {
             _graphics = new GraphicsDeviceManager(this);
-            _gState = new GameState();
+            Resources.GState = new GameState();
 
-            _gState.Worth += 100;
+            Resources.GState.Worth += 100;
         }
 
         protected override void Initialize()
@@ -57,9 +55,9 @@ namespace HoleGame
 
         protected override void Update(GameTime gameTime)
         {
-            foreach (var space in _gState.Spaces.Values)
+            foreach (var space in Resources.GState.Spaces.Values)
             {
-                if (space.ID == _gState.ActiveSpace)
+                if (space.ID == Resources.GState.ActiveSpace)
                 {
                     space.Update(gameTime, GetClickLocation());
                 }
@@ -68,10 +66,10 @@ namespace HoleGame
                     space.Update(gameTime, null);
                 }
             }
-            if (_gState.NextActiveSpace.HasValue)
+            if (Resources.GState.NextActiveSpace.HasValue)
             {
-                _gState.ActiveSpace = _gState.NextActiveSpace.Value;
-                _gState.NextActiveSpace = null;
+                Resources.GState.ActiveSpace = Resources.GState.NextActiveSpace.Value;
+                Resources.GState.NextActiveSpace = null;
             }
 
             base.Update(gameTime);
@@ -95,7 +93,7 @@ namespace HoleGame
             GraphicsDevice.Clear(Resources.DefaultBackgroundColor);
 
             _spriteBatch.Begin();
-            _gState.Spaces[_gState.ActiveSpace].Draw(_spriteBatch);
+            Resources.GState.Spaces[Resources.GState.ActiveSpace].Draw(_spriteBatch);
             _spriteBatch.End();
 
             base.Draw(gameTime);
@@ -115,8 +113,8 @@ namespace HoleGame
 
         private void CreateSpace(ISpace space)
         {
-            space.Initialize(_gState);
-            _gState.Spaces.Add(space.ID, space);
+            space.Initialize();
+            Resources.GState.Spaces.Add(space.ID, space);
         }
     }
 }

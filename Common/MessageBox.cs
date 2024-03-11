@@ -1,12 +1,10 @@
-﻿using HoleGame.State;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace HoleGame.Common
 {
     internal class MessageBox
     {
-        //private GameState _gState;
         private Button _okButton;
         private Text _text;
         private Rectangle _box;

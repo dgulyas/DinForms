@@ -55,7 +55,7 @@ namespace HoleGame.Common
 
         public void Update(Vector2? clickLocation)
         {
-            _buttons.ForEach(b => b.TestAndClickButton(clickLocation));
+            _buttons.ForEach(b => b.Update(null, clickLocation));
         }
 
         private Rectangle AddPriceChangeButton(int amount, Vector2 position)

@@ -4,7 +4,7 @@ using System;
 
 namespace HoleGame.Common
 {
-    public class Button
+    public class Button : IViewable, IUpdatable
     {
         //The size of the button is set in the constructor based on the text size.
         //If the text is changed to be bigger the button won't grow.
@@ -43,14 +43,12 @@ namespace HoleGame.Common
             }
         }
 
-        public bool TestAndClickButton(Vector2? clickLocation)
+        public void Update(GameTime gameTime, Vector2? clickLocation)
         {
             if (Visible && clickLocation.HasValue && ContainsPoint(clickLocation.Value))
             {
                 Click?.Invoke(null, EventArgs.Empty);
-                return true;
             }
-            return false;
         }
 
         public bool ContainsPoint(Vector2 point)

@@ -1,21 +1,13 @@
-﻿using HoleGame.State;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using HoleGame.Common;
 
 namespace HoleGame.Spaces
 {
-    public interface ISpace
+    public interface ISpace : IViewable, IUpdatable
     {
         string SpaceTitle { get; }
 
         Resources.SpaceID ID { get; }
 
-        void Initialize(GameState gs);
-
-        void Update(GameTime gameTime, Vector2? clickLocation);
-
-        //spriteBatch.Begin() will already have been called
-        //when it's passed into Draw.
-        void Draw(SpriteBatch sb);
+        void Initialize();
     }
 }

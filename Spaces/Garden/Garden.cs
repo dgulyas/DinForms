@@ -35,13 +35,9 @@ namespace HoleGame.Spaces.Garden
             _headerBar.Draw(sb);
         }
 
-        public new void Initialize(GameState gs)
+        public new void Initialize()
         {
-            base.Initialize(gs);
-
-            _gState = gs;
-
-            _headerBar = new HeaderBar(_gState, SpaceTitle);
+            _headerBar = new HeaderBar(SpaceTitle);
             _headerBar.Initialize();
 
             for (int i = 0; i < 5; i++)
@@ -56,9 +52,9 @@ namespace HoleGame.Spaces.Garden
             _costPicker = new NumberPicker(new Vector2(500, 200), 10, buttonValues, "Seed Cost: {0}W", 1);
         }
 
-        public void Update(GameTime gameTime, Vector2? clickLocation)
+        public new void Update(GameTime gameTime, Vector2? clickLocation)
         {
-            base.Update(clickLocation);
+            base.Update(gameTime, clickLocation);
 
             if (clickLocation != null)
             {
@@ -75,9 +71,9 @@ namespace HoleGame.Spaces.Garden
                         if (plant == null) //pot is empty
                         {
                             var currPlantCost = _costPicker.Number;
-                            if (_gState.Worth >= currPlantCost) //there's enough money
+                            if (Resources.GState.Worth >= currPlantCost) //there's enough money
                             {
-                                _gState.Worth -= currPlantCost;
+                                Resources.GState.Worth -= currPlantCost;
                                 _plants.Add(new Plant
                                 {
                                     Position = pot,
@@ -92,7 +88,7 @@ namespace HoleGame.Spaces.Garden
                         {
                             if (plant.Progress >= plant.Goal) //Plant is finished growing
                             {
-                                _gState.Worth += (int)(plant.Worth * 2.5);
+                                Resources.GState.Worth += (int)(plant.Worth * 2.5);
                                 _plants.Remove(plant);
                             }
                         }

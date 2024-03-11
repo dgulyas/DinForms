@@ -12,7 +12,6 @@ namespace HoleGame.Spaces.StockMarket
         public string SpaceTitle => "Variance";
         public Resources.SpaceID ID => Resources.SpaceID.StockMarket;
 
-        GameState _gState;
         HeaderBar _headerBar;
 
         List<Stock> _stocks;
@@ -43,10 +42,8 @@ namespace HoleGame.Spaces.StockMarket
             _headerBar.Draw(sb);
         }
 
-        public void Initialize(GameState gs)
+        public void Initialize()
         {
-            _gState = gs;
-
             _stocks =
             [
                 new("AAAA", x => x % 20),
@@ -70,7 +67,7 @@ namespace HoleGame.Spaces.StockMarket
 
             _stockTickTimer = _stockTickInterval;
 
-            _headerBar = new HeaderBar(_gState, SpaceTitle);
+            _headerBar = new HeaderBar(SpaceTitle);
             _headerBar.Initialize();
         }
 
@@ -106,7 +103,7 @@ namespace HoleGame.Spaces.StockMarket
 
         public void Update(GameTime gameTime, Vector2? clickLocation)
         {
-            _buttons.ForEach(b => b.TestAndClickButton(clickLocation));
+            _buttons.ForEach(b => b.Update(null, clickLocation));
 
             for (int i = 0; i < _stocks.Count; i++)
             {
@@ -142,9 +139,9 @@ namespace HoleGame.Spaces.StockMarket
 
             if (buying)
             {
-                if (_gState.Worth >= price)
+                if (Resources.GState.Worth >= price)
                 {
-                    _gState.Worth -= price;
+                    Resources.GState.Worth -= price;
                     stock.Owned++;
                 }
             }
@@ -152,7 +149,7 @@ namespace HoleGame.Spaces.StockMarket
             {
                 if (stock.Owned > 0)
                 {
-                    _gState.Worth += price;
+                    Resources.GState.Worth += price;
                     stock.Owned--;
                 }
             }

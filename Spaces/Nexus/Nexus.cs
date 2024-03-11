@@ -15,7 +15,6 @@ namespace HoleGame.Spaces.Nexus
 
         private readonly List<Text> _text = [];
         private readonly List<Button> _buttons = [];
-        private GameState _gState;
 
         private MessageBox _mb;
 
@@ -28,11 +27,9 @@ namespace HoleGame.Spaces.Nexus
             //_mb.Draw(sb);
         }
 
-        public void Initialize(GameState gs)
+        public void Initialize()
         {
-            _gState = gs;
-
-            _headerBar = new HeaderBar(_gState, SpaceTitle);
+            _headerBar = new HeaderBar(SpaceTitle);
             _headerBar.Initialize();
 
             //TODO: Move save/load buttons into Menu popup
@@ -52,8 +49,8 @@ namespace HoleGame.Spaces.Nexus
             b.CenterHorizontally((int)Resources.ScreenSize.X / 2);
             b.Click += (a, b) =>
             {
-                if (_gState.Worth > price) {
-                    _gState.Worth -= price;
+                if (Resources.GState.Worth > price) {
+                    Resources.GState.Worth -= price;
                     SetActiveSpace(Resources.SpaceID.EndScreen);
                 }
             };
@@ -77,7 +74,7 @@ namespace HoleGame.Spaces.Nexus
             b = null;
             foreach (var spaceID in spacesWithButtons)
             {
-                var space = _gState.Spaces[spaceID];
+                var space = Resources.GState.Spaces[spaceID];
                 b = b == null ?
                     new Button(space.SpaceTitle, new Vector2(text.Position.X + 25, text.Bottom + 25))
                     : new Button(space.SpaceTitle, new Vector2(b.Rect.Right + 20, b.Rect.Y));
@@ -94,7 +91,7 @@ namespace HoleGame.Spaces.Nexus
 
             foreach (var b in _buttons)
             {
-                b.TestAndClickButton(clickLocation);
+                b.Update(null, clickLocation);
             }
         }
 
@@ -112,7 +109,7 @@ namespace HoleGame.Spaces.Nexus
 
         private void SetActiveSpace(Resources.SpaceID spaceID)
         {
-            _gState.NextActiveSpace = spaceID;
+            Resources.GState.NextActiveSpace = spaceID;
         }
     }
 }

@@ -4,7 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace HoleGame.Spaces.BirthRoom
 {
-    public class Child
+    public class Child : IUpdatable, IViewable
     {
         public Vector2 Position;
         public Vector2 Destination;
@@ -14,13 +14,21 @@ namespace HoleGame.Spaces.BirthRoom
         public int Speed = 2;
         public int Value => Level * 2 + 1;
 
-        public Child(Vector2 position, Vector2 destination)
+        private BirthRoom _parentRoom;
+
+        public Child(BirthRoom birthRoom, Vector2 position, Vector2 destination)
         {
+            _parentRoom = birthRoom;
             Position = position;
             Destination = destination;
         }
 
-        public void Update()
+        public void Draw(SpriteBatch sb)
+        {
+            sb.DrawCircle(Position, 12, 14, Color.Orange);
+        }
+
+        public void Update(GameTime gameTime, Vector2? clickLocation)
         {
             //Check if it's dead first, before moving it forward.
             //So it will reach it's destination (and maybe overshoot), and be drawn.
@@ -29,17 +37,14 @@ namespace HoleGame.Spaces.BirthRoom
             if (Vector2.Distance(Position, Destination) < KillDistance)
             {
                 HasReachedDestination = true;
+                Resources.GState.Worth += 1;
+                _parentRoom.RemoveControl(this);
             }
 
             var x = Destination - Position;
             x.Normalize();
 
             Position += x * Speed;// * (int)gt.ElapsedGameTime.TotalMilliseconds;
-        }
-
-        public void Draw(SpriteBatch sb)
-        {
-            sb.DrawCircle(Position, 12, 14, Color.Orange);
         }
     }
 }

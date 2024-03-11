@@ -3,7 +3,7 @@ using System;
 
 namespace HoleGame.Common
 {
-    public class Timer
+    public class Timer : IUpdatable
     {
         private double _currentElapsed;
         public double _triggerIntervalMilliseconds;
@@ -28,7 +28,7 @@ namespace HoleGame.Common
             Trigger?.Invoke(null, EventArgs.Empty);
         }
 
-        public void Update(GameTime gameTime)
+        public void Update(GameTime gameTime, Vector2? clickLocation)
         {
             _currentElapsed -= gameTime.ElapsedGameTime.TotalMilliseconds;
             if (_currentElapsed < 0)
@@ -37,6 +37,5 @@ namespace HoleGame.Common
                 _currentElapsed = _triggerIntervalMilliseconds + _currentElapsed;
             }
         }
-
     }
 }

@@ -1,5 +1,4 @@
 ﻿using HoleGame.Common;
-using HoleGame.State;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -30,11 +29,9 @@ namespace HoleGame.Spaces.Garden
                 0f, textureCenter, 1f, SpriteEffects.None, 1f);
         }
 
-        public new void Initialize(GameState gs)
+        public void Initialize()
         {
-            _gState = gs;
-
-            _headerBar = new HeaderBar(_gState, SpaceTitle);
+            _headerBar = new HeaderBar(SpaceTitle);
             _headerBar.Initialize();
 
             var buttonValues = new int[] { -1000, -10, 10, 1000 };
@@ -43,28 +40,28 @@ namespace HoleGame.Spaces.Garden
             var b = new Button("Flip Coin", new Vector2(0, Resources.ScreenSize.Y / 2));
             b.CenterHorizontally((int)Resources.ScreenSize.X / 2);
             b.Click += (a, b) => ClickFlipButton();
-            _buttons.Add(b);
+            AddControl(b);
         }
 
-        public void Update(GameTime gameTime, Vector2? clickLocation)
+        public new void Update(GameTime gameTime, Vector2? clickLocation)
         {
-            base.Update(clickLocation);
+            base.Update(gameTime,clickLocation);
             _costPicker.Update(clickLocation);
             _headerBar.Update(clickLocation);
         }
 
         private void ClickFlipButton()
         {
-            if (_gState.Worth >= _costPicker.Number)
+            if (Resources.GState.Worth >= _costPicker.Number)
             {
                 _flipResult = _rand.NextDouble() >= 0.5;
                 if (_flipResult)
                 {
-                    _gState.Worth += _costPicker.Number;
+                    Resources.GState.Worth += _costPicker.Number;
                 }
                 else
                 {
-                    _gState.Worth -= _costPicker.Number;
+                    Resources.GState.Worth -= _costPicker.Number;
                 }
             }
         }

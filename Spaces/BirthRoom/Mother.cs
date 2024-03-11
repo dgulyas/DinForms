@@ -11,9 +11,11 @@ namespace HoleGame.Spaces.BirthRoom
         private double _initialAngle;
         public static double OffsetAngle = 0; //Used for rotation
         private Vector2 _screenCenter;
+        private BirthRoom _parentSpace;
 
-        public Mother(int count, Vector2 screenCenter)
+        public Mother(BirthRoom birthRoom, int count, Vector2 screenCenter)
         {
+            _parentSpace = birthRoom;
             _screenCenter = screenCenter;
             _initialAngle = 227 * count;
         }
@@ -25,7 +27,7 @@ namespace HoleGame.Spaces.BirthRoom
 
         public Child Birth(Vector2 destination)
         {
-            return new Child(CalcPosition(), destination);
+            return new Child(_parentSpace, CalcPosition(), destination);
         }
 
         private Vector2 CalcPosition()

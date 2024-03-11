@@ -7,8 +7,8 @@ namespace HoleGame.Spaces
 {
     public class BaseSpace
     {
-        protected List<IUpdatable> _updatables = [];
-        protected List<IViewable> _drawables = [];
+        public List<IUpdatable> Updatables = [];
+        public List<IViewable> Drawables = [];
 
         private List<object> _toRemove = [];
         private List<object> _toAdd = [];
@@ -16,13 +16,13 @@ namespace HoleGame.Spaces
         public void Update(GameTime gameTime, Vector2? clickLocation)
         {
             UpdateLists();
-            _updatables.ForEach(u => u.Update(gameTime, clickLocation));
+            Updatables.ForEach(u => u.Update(gameTime, clickLocation));
             UpdateLists();
         }
 
         public void Draw(SpriteBatch sb)
         {
-            _drawables.ForEach(d => d.Draw(sb));
+            Drawables.ForEach(d => d.Draw(sb));
         }
 
         public void AddControl(object control)
@@ -41,12 +41,12 @@ namespace HoleGame.Spaces
             {
                 if (control is IUpdatable)
                 {
-                    _updatables.Remove(control as IUpdatable);
+                    Updatables.Remove(control as IUpdatable);
                 }
 
                 if (control is IViewable)
                 {
-                    _drawables.Remove(control as IViewable);
+                    Drawables.Remove(control as IViewable);
                 }
             }
             _toRemove.Clear();
@@ -55,12 +55,12 @@ namespace HoleGame.Spaces
             {
                 if (control is IUpdatable)
                 {
-                    _updatables.Add(control as IUpdatable);
+                    Updatables.Add(control as IUpdatable);
                 }
 
                 if (control is IViewable)
                 {
-                    _drawables.Add(control as IViewable);
+                    Drawables.Add(control as IViewable);
                 }
             }
             _toAdd.Clear();

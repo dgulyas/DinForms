@@ -67,7 +67,6 @@ namespace HoleGame.Spaces.StockMarket
             _stockTickTimer = _stockTickInterval;
 
             _headerBar = new HeaderBar(SpaceTitle);
-            _headerBar.Initialize();
         }
 
         private void MakeAStockUI(int i, Vector2 start)
@@ -123,7 +122,7 @@ namespace HoleGame.Spaces.StockMarket
                 _stockTickTimer = _stockTickInterval + _stockTickTimer;
             }
 
-            _headerBar.Update(clickLocation);
+            _headerBar.Update(null, clickLocation);
         }
 
         private int GetPrice(int i)

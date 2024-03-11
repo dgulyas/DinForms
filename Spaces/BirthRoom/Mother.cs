@@ -2,10 +2,11 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Linq;
 
 namespace HoleGame.Spaces.BirthRoom
 {
-    public class Mother
+    public class Mother : IViewable, IUpdatable
     {
         //private int _level; //Used for crunching
         private double _initialAngle;
@@ -13,11 +14,13 @@ namespace HoleGame.Spaces.BirthRoom
         private Vector2 _screenCenter;
         private BirthRoom _parentSpace;
 
-        public Mother(BirthRoom birthRoom, int count, Vector2 screenCenter)
+        public Mother(BirthRoom birthRoom, Vector2 screenCenter)
         {
             _parentSpace = birthRoom;
             _screenCenter = screenCenter;
-            _initialAngle = 227 * count;
+
+            var numMothers = _parentSpace.Updatables.Count(u => u is Mother);
+            _initialAngle = 227 * numMothers;
         }
 
         public void Draw(SpriteBatch sb)
@@ -25,9 +28,9 @@ namespace HoleGame.Spaces.BirthRoom
             sb.DrawCircle(CalcPosition(), 25, 20, Color.OrangeRed);
         }
 
-        public Child Birth(Vector2 destination)
+        public void Birth()
         {
-            return new Child(_parentSpace, CalcPosition(), destination);
+            _parentSpace.AddControl(new Child(_parentSpace, CalcPosition(), _screenCenter));
         }
 
         private Vector2 CalcPosition()
@@ -39,6 +42,11 @@ namespace HoleGame.Spaces.BirthRoom
         private double DegreesToRadians(double degrees)
         {
             return degrees * Math.PI / 180.0;
+        }
+
+        public void Update(GameTime gameTime, Vector2? clickLocation)
+        {
+            Mother.OffsetAngle += 0.1;
         }
     }
 }

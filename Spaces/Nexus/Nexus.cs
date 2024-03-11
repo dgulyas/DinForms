@@ -29,7 +29,6 @@ namespace HoleGame.Spaces.Nexus
         public void Initialize()
         {
             _headerBar = new HeaderBar(SpaceTitle);
-            _headerBar.Initialize();
 
             //TODO: Move save/load buttons into Menu popup
             //TODO: Maybe have button in Nexus button spot open up menu?
@@ -87,7 +86,7 @@ namespace HoleGame.Spaces.Nexus
 
         public void Update(GameTime gameTime, Vector2? clickLocation)
         {
-            _headerBar.Update(clickLocation);
+            _headerBar.Update(null, clickLocation);
 
             foreach (var b in _buttons)
             {

@@ -10,7 +10,6 @@ namespace HoleGame.Spaces.Garden
         public string SpaceTitle => "Chance";
         public Resources.SpaceID ID => Resources.SpaceID.Flip;
 
-        private HeaderBar _headerBar;
         private NumberPicker _costPicker;
 
         private Random _rand = new Random();
@@ -21,7 +20,6 @@ namespace HoleGame.Spaces.Garden
             base.Draw(sb);
 
             _costPicker.Draw(sb);
-            _headerBar.Draw(sb);
 
             var color = _flipResult ? Color.Green : Color.Red;
             var textureCenter = new Vector2(Resources.Circle.Width / 2, Resources.Circle.Height / 2);
@@ -31,8 +29,8 @@ namespace HoleGame.Spaces.Garden
 
         public void Initialize()
         {
-            _headerBar = new HeaderBar(SpaceTitle);
-            _headerBar.Initialize();
+            var hBar = new HeaderBar(SpaceTitle);
+            AddControl(hBar);
 
             var buttonValues = new int[] { -1000, -10, 10, 1000 };
             _costPicker = new NumberPicker(new Vector2(500, 500), 10, buttonValues, "Flip Cost: {0}W", 1);
@@ -47,7 +45,6 @@ namespace HoleGame.Spaces.Garden
         {
             base.Update(gameTime, clickLocation);
             _costPicker.Update(clickLocation);
-            _headerBar.Update(clickLocation);
         }
 
         private void ClickFlipButton()

@@ -11,8 +11,6 @@ namespace HoleGame.Spaces.Garden
         public string SpaceTitle => "Growth";
         public Resources.SpaceID ID => Resources.SpaceID.Garden;
 
-        private HeaderBar _headerBar;
-
         private NumberPicker _costPicker;
 
         private readonly List<Plant> _plants = [];
@@ -31,13 +29,11 @@ namespace HoleGame.Spaces.Garden
             _plants.ForEach(p => sb.DrawCircle(p.Position, p.Progress, 30, p.Color));
 
             _costPicker.Draw(sb);
-            _headerBar.Draw(sb);
         }
 
-        public new void Initialize()
+        public void Initialize()
         {
-            _headerBar = new HeaderBar(SpaceTitle);
-            _headerBar.Initialize();
+            AddControl(new HeaderBar(SpaceTitle));
 
             for (int i = 0; i < 5; i++)
             {
@@ -106,8 +102,6 @@ namespace HoleGame.Spaces.Garden
             //the grown plant worth more. If you double the cost of the plant it takes
             //2x to grow but returns 2.5x the cost. The Worth/second is better the more
             //expensive the plant was.
-
-            _headerBar.Update(clickLocation);
         }
 
     }

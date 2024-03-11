@@ -1,20 +1,21 @@
-﻿using HoleGame.Spaces;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace HoleGame.Common
 {
     // Contains the UI common to all spaces. At the top of the screen.
-    public class HeaderBar(string spaceTitle)
+    public class HeaderBar : IUpdatable, IViewable
     {
-        private readonly string _spaceTitle = spaceTitle;
+        private readonly string _spaceTitle;
 
         private Text _worthText;
         private Button _nexusButton;
         private Text _titleText;
 
-        public void Initialize()
+        public HeaderBar(string spaceTitle)
         {
+            _spaceTitle = spaceTitle;
+
             _worthText = new Text
             {
                 FormatString = "Worth: {0}",
@@ -36,7 +37,16 @@ namespace HoleGame.Common
             _nexusButton.CenterVertically(50);
         }
 
-        public ISpace Update(Vector2? clickLocation)
+        public void Draw(SpriteBatch sb)
+        {
+            _worthText.Draw(sb);
+            _titleText.Draw(sb);
+            _nexusButton.Draw(sb);
+
+            sb.DrawLine(0, 100, Resources.ScreenSize.X, 100, Resources.DefaultColor);
+        }
+
+        public void Update(GameTime gameTime, Vector2? clickLocation)
         {
             _worthText.FormatUpdate(Resources.GState.Worth.ToString());
 
@@ -47,17 +57,7 @@ namespace HoleGame.Common
                     Resources.GState.NextActiveSpace = Resources.SpaceID.Nexus;
                 }
             }
-
-            return null;
         }
 
-        public void Draw(SpriteBatch sb)
-        {
-            _worthText.Draw(sb);
-            _titleText.Draw(sb);
-            _nexusButton.Draw(sb);
-
-            sb.DrawLine(0, 100, Resources.ScreenSize.X, 100, Resources.DefaultColor);
-        }
     }
 }

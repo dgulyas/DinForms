@@ -2,7 +2,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Collections.Generic;
+using System.Linq;
 
 namespace HoleGame.Spaces.BirthRoom
 {
@@ -11,15 +11,11 @@ namespace HoleGame.Spaces.BirthRoom
         public string SpaceTitle => "Generation";
         public Resources.SpaceID ID => Resources.SpaceID.BirthRoom;
 
-        HeaderBar _headerBar;
-
-        Vector2 _screenCenter;
-        //readonly List<Child> _children = [];
-        readonly List<Mother> _mothers = [];
-
         private Button _buyMotherButton;
-
         private Timer _birthTimer;
+
+        private int _numMothers = 0;
+        private Vector2 _screenCenter;
 
         public void Initialize()
         {
@@ -27,15 +23,12 @@ namespace HoleGame.Spaces.BirthRoom
             CreateInterface();
 
             _birthTimer = new Timer(4000);
-            _birthTimer.Trigger += (sender, args) => BirthChildren();
             AddControl(_birthTimer);
         }
 
         private void CreateInterface()
         {
-            _headerBar = new HeaderBar(SpaceTitle);
-            _headerBar.Initialize();
-            AddControl(_headerBar);
+            AddControl(new HeaderBar(SpaceTitle));
 
             _buyMotherButton = new Button($"Buy Mother\n{MotherCost()}W", new Vector2(25, 150));
             _buyMotherButton.Click += AddMother;
@@ -55,40 +48,36 @@ namespace HoleGame.Spaces.BirthRoom
             }
 
             Resources.GState.Worth -= cost;
-            _mothers.Add(new Mother(this, _mothers.Count, _screenCenter));
+
+            var m = new Mother(this, _screenCenter);
+            AddControl(m);
+            _birthTimer.Trigger += (a, b) => m.Birth();
+            _numMothers++;
             _buyMotherButton.TextString = $"Buy Mother\n{MotherCost()}W";
         }
 
         public int MotherCost()
         {
-            return (int)(Math.Pow(1.07, _mothers.Count));
+            return (int)(Math.Pow(1.09, _numMothers));
         }
 
         public new void Update(GameTime gameTime, Vector2? clickLocation)
         {
             base.Update(gameTime, clickLocation);
-            UpdateMothers();
             UpdateHandleClick(clickLocation);
-
-            _headerBar.Update(clickLocation);
         }
 
         private void UpdateMothers()
         {
-            Mother.OffsetAngle += 0.1;
-            if (_mothers.Count >= 8)
+            if (NumCurrentMothers() >= 8)
             {
                 //_buttons["MotherCollapse"].Visible = true;
             }
         }
 
-        private void BirthChildren()
+        private int NumCurrentMothers()
         {
-            foreach (var m in _mothers)
-            {
-                var child = m.Birth(_screenCenter);
-                AddControl(child);
-            }
+            return Updatables.Count(u => u is Mother);
         }
 
         private void UpdateHandleClick(Vector2? clickLocation)
@@ -108,15 +97,8 @@ namespace HoleGame.Spaces.BirthRoom
         {
             base.Draw(sb);
 
-            foreach (var m in _mothers)
-            {
-                m.Draw(sb);
-            }
-
             var textureCenter = new Vector2(Resources.Circle.Width / 2, Resources.Circle.Height / 2);
             sb.Draw(Resources.Circle, _screenCenter, null, Color.Orange, 0f, textureCenter, 1f, SpriteEffects.None, 1f);
-
-            _headerBar.Draw(sb);
         }
 
     }

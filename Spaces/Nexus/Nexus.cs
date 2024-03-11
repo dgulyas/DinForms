@@ -1,5 +1,4 @@
 ﻿using HoleGame.Common;
-using HoleGame.State;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
@@ -49,7 +48,8 @@ namespace HoleGame.Spaces.Nexus
             b.CenterHorizontally((int)Resources.ScreenSize.X / 2);
             b.Click += (a, b) =>
             {
-                if (Resources.GState.Worth > price) {
+                if (Resources.GState.Worth > price)
+                {
                     Resources.GState.Worth -= price;
                     SetActiveSpace(Resources.SpaceID.EndScreen);
                 }

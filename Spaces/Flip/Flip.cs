@@ -45,7 +45,7 @@ namespace HoleGame.Spaces.Garden
 
         public new void Update(GameTime gameTime, Vector2? clickLocation)
         {
-            base.Update(gameTime,clickLocation);
+            base.Update(gameTime, clickLocation);
             _costPicker.Update(clickLocation);
             _headerBar.Update(clickLocation);
         }

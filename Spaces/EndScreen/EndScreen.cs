@@ -1,5 +1,4 @@
 ﻿using HoleGame.Common;
-using HoleGame.State;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 

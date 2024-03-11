@@ -1,5 +1,4 @@
 ﻿using HoleGame.Common;
-using HoleGame.State;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
@@ -38,7 +37,7 @@ namespace HoleGame.Spaces
 
         private void UpdateLists()
         {
-            foreach(var control in _toRemove)
+            foreach (var control in _toRemove)
             {
                 if (control is IUpdatable)
                 {

@@ -8,7 +8,7 @@ namespace HoleGame.Spaces
     public class BaseSpace
     {
         public List<IUpdatable> Updatables = [];
-        public List<IViewable> Drawables = [];
+        public List<IPaintable> Drawables = [];
 
         private List<object> _toRemove = [];
         private List<object> _toAdd = [];
@@ -44,9 +44,9 @@ namespace HoleGame.Spaces
                     Updatables.Remove(control as IUpdatable);
                 }
 
-                if (control is IViewable)
+                if (control is IPaintable)
                 {
-                    Drawables.Remove(control as IViewable);
+                    Drawables.Remove(control as IPaintable);
                 }
             }
             _toRemove.Clear();
@@ -58,9 +58,9 @@ namespace HoleGame.Spaces
                     Updatables.Add(control as IUpdatable);
                 }
 
-                if (control is IViewable)
+                if (control is IPaintable)
                 {
-                    Drawables.Add(control as IViewable);
+                    Drawables.Add(control as IPaintable);
                 }
             }
             _toAdd.Clear();

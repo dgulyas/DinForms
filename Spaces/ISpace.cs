@@ -2,7 +2,7 @@
 
 namespace HoleGame.Spaces
 {
-    public interface ISpace : IViewable, IUpdatable
+    public interface ISpace : IPaintable, IUpdatable
     {
         string SpaceTitle { get; }
 

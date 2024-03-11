@@ -4,7 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace HoleGame.Spaces.BirthRoom
 {
-    public class Child : IUpdatable, IViewable
+    public class Child : IUpdatable, IPaintable
     {
         public Vector2 Position;
         public Vector2 Destination;

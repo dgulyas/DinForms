@@ -4,7 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 namespace HoleGame.Common
 {
     // Contains the UI common to all spaces. At the top of the screen.
-    public class HeaderBar : IUpdatable, IViewable
+    public class HeaderBar : IUpdatable, IPaintable
     {
         private readonly string _spaceTitle;
 

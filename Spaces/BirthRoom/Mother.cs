@@ -6,7 +6,7 @@ using System.Linq;
 
 namespace HoleGame.Spaces.BirthRoom
 {
-    public class Mother : IViewable, IUpdatable
+    public class Mother : IPaintable, IUpdatable
     {
         //private int _level; //Used for crunching
         private double _initialAngle;

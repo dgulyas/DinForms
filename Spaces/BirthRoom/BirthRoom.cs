@@ -8,6 +8,7 @@ namespace HoleGame.Spaces.BirthRoom
 {
     public class BirthRoom : BaseSpace, ISpace
     {
+        //TODO: Fix mothers spinning faster the more are added
         public string SpaceTitle => "Generation";
         public Resources.SpaceID ID => Resources.SpaceID.BirthRoom;
 

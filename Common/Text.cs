@@ -1,12 +1,15 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 
 namespace HoleGame.Common
 {
-    public class Text : IViewable
+    public class Text : IPaintable, IUpdatable
     {
         public string TextString;
         public string FormatString;
+        public Func<string> FormatValue;
+
         public SpriteFont Font = Resources.Font;
         public float Scale = 1;
         public Color Color = Resources.DefaultColor;
@@ -39,6 +42,11 @@ namespace HoleGame.Common
             TextString = string.Format(FormatString, values);
         }
 
+        public void FormatUpdate()
+        {
+            TextString = string.Format(FormatString, FormatValue.Invoke());
+        }
+
         public void CenterHorizontally(int xCoord)
         {
             Position.X = xCoord - TextSize.X / 2;
@@ -48,5 +56,14 @@ namespace HoleGame.Common
         {
             Position.Y = yCoord - TextSize.Y / 2;
         }
+
+        public void Update(GameTime gameTime, Vector2? clickLocation)
+        {
+            if (FormatString != null && FormatValue != null)
+            {
+                FormatUpdate();
+            }
+        }
+
     }
 }

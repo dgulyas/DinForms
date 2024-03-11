@@ -6,56 +6,31 @@ using System.Collections.Generic;
 
 namespace HoleGame.Spaces.StockMarket
 {
-    public class StockMarket : ISpace
+    public class StockMarket : BaseSpace, ISpace
     {
         public string SpaceTitle => "Variance";
         public Resources.SpaceID ID => Resources.SpaceID.StockMarket;
 
-        HeaderBar _headerBar;
-
         List<Stock> _stocks;
-        List<Button> _buttons;
-
-        //All Text instances go in _texts, but the two kinds that get
-        //updated differently are kept track of separately as well.
-        List<Text> _text;
-        List<Text> _priceTxts;
-        List<Text> _numOwnedTxts;
 
         readonly Random _rand = new();
-        byte _tickNumber = 0;
-        double _stockTickTimer;
-        readonly double _stockTickInterval = 2800; //milliseconds
+        int _tickNumber = 0;
 
-        public void Draw(SpriteBatch sb)
+        public new void Draw(SpriteBatch sb)
         {
-            foreach (var b in _buttons)
-            {
-                b.Draw(sb);
-            }
-            foreach (var t in _text)
-            {
-                t.Draw(sb);
-            }
-
-            _headerBar.Draw(sb);
+            base.Draw(sb);
         }
 
         public void Initialize()
         {
             _stocks =
             [
+                //TODO: Make better price functions
                 new("AAAA", x => x % 20),
                 new("B", x => 300 - x),
                 new("CCCC", x => x / 2),
-                //TODO: Rand here breaks buying and selling because it's a new random, not tied to x like the others.
-                new("DDD", x => _rand.Next(100))
+                new("DDD", x => 2*x)
             ];
-
-            _buttons = [];
-            _text = [];
-            _priceTxts = [];
-            _numOwnedTxts = [];
 
             var start = new Vector2(40, 150);
             for (int i = 0; i < _stocks.Count; i++)
@@ -64,9 +39,11 @@ namespace HoleGame.Spaces.StockMarket
                 start.X += 300;
             }
 
-            _stockTickTimer = _stockTickInterval;
+            var priceTickTimer = new Timer(2800);
+            priceTickTimer.Trigger += (a, b) => _tickNumber = (_tickNumber + 1) % 50;
+            AddControl(priceTickTimer);
 
-            _headerBar = new HeaderBar(SpaceTitle);
+            AddControl(new HeaderBar(SpaceTitle));
         }
 
         private void MakeAStockUI(int i, Vector2 start)
@@ -76,53 +53,32 @@ namespace HoleGame.Spaces.StockMarket
             var current = new Vector2(start.X, start.Y);
 
             var stockName = new Text(current, stock.Name);
-            _text.Add(stockName);
+            AddControl(stockName);
             current.Y += stockName.TextSize.Y + borderThickness;
 
-            var stockPrice = new Text(current, null, "Price:{0}W", GetPrice(i).ToString());
-            _priceTxts.Add(stockPrice);
-            _text.Add(stockPrice);
+            var stockPrice = new Text(current, null, "Price:{0}W", stock.CostFunc(_tickNumber).ToString());
+            stockPrice.FormatValue = () => stock.CostFunc(_tickNumber).ToString();
+            AddControl(stockPrice);
             current.Y += stockPrice.TextSize.Y + borderThickness;
 
             var stockAmount = new Text(current, null, "Owned:{0}", stock.Owned.ToString());
-            _numOwnedTxts.Add(stockAmount);
-            _text.Add(stockAmount);
+            stockAmount.FormatValue = () => stock.Owned.ToString();
+            AddControl(stockAmount);
             current.Y += stockAmount.TextSize.Y + borderThickness;
 
             var buyButton = new Button("Buy", current);
             buyButton.Click += (sender, args) => BuySellStock(i, true);
-            _buttons.Add(buyButton);
+            AddControl(buyButton);
             current.X += buyButton.Rect.Width + borderThickness;
 
             var sellButton = new Button("Sell", current);
             sellButton.Click += (sender, args) => BuySellStock(i, false);
-            _buttons.Add(sellButton);
+            AddControl(sellButton);
         }
 
-        public void Update(GameTime gameTime, Vector2? clickLocation)
+        public new void Update(GameTime gameTime, Vector2? clickLocation)
         {
-            _buttons.ForEach(b => b.Update(null, clickLocation));
-
-            for (int i = 0; i < _stocks.Count; i++)
-            {
-                _numOwnedTxts[i].FormatUpdate(_stocks[i].Owned.ToString());
-            }
-
-            _stockTickTimer -= gameTime.ElapsedGameTime.TotalMilliseconds;
-            if (_stockTickTimer < 0)
-            {
-                _tickNumber++;
-                _tickNumber %= 50;
-
-                for (int i = 0; i < _stocks.Count; i++)
-                {
-                    _priceTxts[i].FormatUpdate(GetPrice(i).ToString());
-                }
-
-                _stockTickTimer = _stockTickInterval + _stockTickTimer;
-            }
-
-            _headerBar.Update(null, clickLocation);
+            base.Update(gameTime, clickLocation);
         }
 
         private int GetPrice(int i)
@@ -133,7 +89,7 @@ namespace HoleGame.Spaces.StockMarket
         private void BuySellStock(int index, bool buying)
         {
             var stock = _stocks[index];
-            var price = GetPrice(index);
+            var price = stock.CostFunc(_tickNumber);
 
             if (buying)
             {

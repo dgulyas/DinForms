@@ -42,11 +42,6 @@ namespace HoleGame.Common
             TextString = string.Format(FormatString, values);
         }
 
-        public void FormatUpdate()
-        {
-            TextString = string.Format(FormatString, FormatValue.Invoke());
-        }
-
         public void CenterHorizontally(int xCoord)
         {
             Position.X = xCoord - TextSize.X / 2;
@@ -61,7 +56,7 @@ namespace HoleGame.Common
         {
             if (FormatString != null && FormatValue != null)
             {
-                FormatUpdate();
+                TextString = string.Format(FormatString, FormatValue.Invoke());
             }
         }
 

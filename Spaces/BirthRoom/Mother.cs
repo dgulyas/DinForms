@@ -46,7 +46,7 @@ namespace HoleGame.Spaces.BirthRoom
 
         public void Update(GameTime gameTime, Vector2? clickLocation)
         {
-            Mother.OffsetAngle += 0.1;
+
         }
     }
 }

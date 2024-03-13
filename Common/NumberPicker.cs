@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace HoleGame.Common
 {
-    public class NumberPicker
+    public class NumberPicker : IUpdatable, IPaintable
     {
         public int? MaxNumber;
         public int? MinNumber;
@@ -53,7 +53,7 @@ namespace HoleGame.Common
             _buttons.ForEach(b => b.Draw(sb));
         }
 
-        public void Update(Vector2? clickLocation)
+        public void Update(GameTime gameTime, Vector2? clickLocation)
         {
             _buttons.ForEach(b => b.Update(null, clickLocation));
         }

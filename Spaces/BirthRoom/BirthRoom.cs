@@ -66,6 +66,7 @@ namespace HoleGame.Spaces.BirthRoom
         {
             base.Update(gameTime, clickLocation);
             UpdateHandleClick(clickLocation);
+            Mother.OffsetAngle += 0.1;
         }
 
         private void UpdateMothers()

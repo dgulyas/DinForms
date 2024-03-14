@@ -23,13 +23,17 @@ namespace HoleGame.Spaces.StockMarket
 
         public void Initialize()
         {
+            var priceTickTimer = new Timer(2800);
+            priceTickTimer.Trigger += (a, b) => _tickNumber = _tickNumber % 50 + 1;
+            AddControl(priceTickTimer);
+
             _stocks =
             [
                 //TODO: Make better price functions
-                new("AAAA", x => x % 20 + 1),
-                new("B", x => 300 - x),
-                new("CCCC", x => x / 2),
-                new("DDD", x => 2*x)
+                new("AAAA", x => x % 20 + 1, priceTickTimer),
+                new("B", x => 300 - x, priceTickTimer),
+                new("CCCC", x => x / 2, priceTickTimer),
+                new("DDD", x => 2*x, priceTickTimer)
             ];
 
             var start = new Vector2(40, 150);
@@ -38,10 +42,6 @@ namespace HoleGame.Spaces.StockMarket
                 MakeAStockUI(stock, start);
                 start.X += 300;
             }
-
-            var priceTickTimer = new Timer(2800);
-            priceTickTimer.Trigger += (a, b) => _tickNumber = _tickNumber % 50 + 1;
-            AddControl(priceTickTimer);
 
             AddControl(new HeaderBar(SpaceTitle));
         }
@@ -55,8 +55,8 @@ namespace HoleGame.Spaces.StockMarket
             AddControl(stockName);
             current.Y += stockName.TextSize.Y + borderThickness;
 
-            var stockPrice = new Text(current, null, "Price:{0}W", stock.CostFunc(_tickNumber).ToString());
-            stockPrice.FormatValue = () => stock.CostFunc(_tickNumber).ToString();
+            var stockPrice = new Text(current, null, "Price:{0}W", stock.GetPrice().ToString());
+            stockPrice.FormatValue = () => stock.GetPrice().ToString();
             AddControl(stockPrice);
             current.Y += stockPrice.TextSize.Y + borderThickness;
 
@@ -66,71 +66,31 @@ namespace HoleGame.Spaces.StockMarket
             current.Y += stockAmount.TextSize.Y + borderThickness;
 
             var buyButton = new Button("Buy", current);
-            buyButton.Click += (sender, args) => BuySellStock(stock, true);
+            buyButton.Click += (sender, args) => stock.BuySingleStock();
             AddControl(buyButton);
             current.X += buyButton.Rect.Width + borderThickness;
 
             var sellButton = new Button("Sell", current);
-            sellButton.Click += (sender, args) => BuySellStock(stock, false);
+            sellButton.Click += (sender, args) => stock.SellSingleStock();
             AddControl(sellButton);
 
             var buyAllButton = new Button("Buy All", new Vector2(buyButton.Rect.X, buyButton.Rect.Bottom + borderThickness));
-            buyAllButton.Click += (a, b) => BuyAllStock(stock);
+            buyAllButton.Click += (a, b) => stock.BuyAllStock();
             AddControl(buyAllButton);
 
             var sellAllButton = new Button("Sell All", new Vector2(buyAllButton.Rect.X, buyAllButton.Rect.Bottom + borderThickness));
-            sellAllButton.Click += (a, b) => SellAllStock(stock);
+            sellAllButton.Click += (a, b) => stock.SellAllStock();
             AddControl(sellAllButton);
+
+            var profitText = new Text(new Vector2(sellAllButton.Rect.X, sellAllButton.Rect.Bottom + borderThickness), null);
+            profitText.FormatString = "Gain: {0}W";
+            profitText.FormatValue = () => stock.Profit.ToString();
+            AddControl(profitText);
         }
 
         public new void Update(GameTime gameTime, Vector2? clickLocation)
         {
             base.Update(gameTime, clickLocation);
-        }
-
-        private int GetPrice(int i)
-        {
-            return _stocks[i].CostFunc(_tickNumber);
-        }
-
-        private void BuySellStock(Stock stock, bool buying)
-        {
-            var price = stock.CostFunc(_tickNumber);
-
-            if (buying)
-            {
-                if (Resources.GState.Worth >= price)
-                {
-                    Resources.GState.Worth -= price;
-                    stock.Owned++;
-                }
-            }
-            else
-            {
-                if (stock.Owned > 0)
-                {
-                    Resources.GState.Worth += price;
-                    stock.Owned--;
-                }
-            }
-        }
-
-        private void BuyAllStock(Stock stock)
-        {
-            var price = stock.CostFunc(_tickNumber);
-            var numCanBuy = Resources.GState.Worth / price;
-            if (numCanBuy > 0)
-            {
-                stock.Owned += numCanBuy;
-                Resources.GState.Worth -= numCanBuy * price;
-            }
-        }
-
-        private void SellAllStock(Stock stock)
-        {
-            var price = stock.CostFunc(_tickNumber);
-            Resources.GState.Worth += price * stock.Owned;
-            stock.Owned = 0;
         }
 
     }

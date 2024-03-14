@@ -15,7 +15,7 @@ namespace HoleGame.Spaces.Nexus
         private readonly List<Text> _text = [];
         private readonly List<Button> _buttons = [];
 
-        private MessageBox _mb;
+        //private MessageBox _mb;
 
         public void Draw(SpriteBatch sb)
         {
@@ -81,7 +81,7 @@ namespace HoleGame.Spaces.Nexus
                 _buttons.Add(b);
             }
 
-            _mb = new MessageBox("This is a message");
+            //_mb = new MessageBox("This is a message");
         }
 
         public void Update(GameTime gameTime, Vector2? clickLocation)

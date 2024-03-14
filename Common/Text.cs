@@ -6,6 +6,10 @@ namespace HoleGame.Common
 {
     public class Text : IPaintable, IUpdatable
     {
+        //TODO: It would be great if a text could be given a point and then have one of
+        //it's corners or middle of one of it's sides pinned to it.
+        //So that as the text changes it stays there. Auto-centering text.
+
         public string TextString;
         public string FormatString;
         public Func<string> FormatValue;
@@ -58,6 +62,18 @@ namespace HoleGame.Common
             {
                 TextString = string.Format(FormatString, FormatValue.Invoke());
             }
+        }
+
+        enum Anchor
+        {
+            UpperRight,
+            LowerRight,
+            UpperLeft,
+            LowerLeft,
+            MidTop,
+            MidBottom,
+            MidRight,
+            MidLeft
         }
 
     }

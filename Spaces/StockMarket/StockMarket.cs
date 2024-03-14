@@ -1,6 +1,5 @@
 ﻿using HoleGame.Common;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 
@@ -15,11 +14,6 @@ namespace HoleGame.Spaces.StockMarket
 
         readonly Random _rand = new();
         int _tickNumber = 1;
-
-        public new void Draw(SpriteBatch sb)
-        {
-            base.Draw(sb);
-        }
 
         public void Initialize()
         {
@@ -86,11 +80,6 @@ namespace HoleGame.Spaces.StockMarket
             profitText.FormatString = "Gain: {0}W";
             profitText.FormatValue = () => stock.Profit.ToString();
             AddControl(profitText);
-        }
-
-        public new void Update(GameTime gameTime, Vector2? clickLocation)
-        {
-            base.Update(gameTime, clickLocation);
         }
 
     }

@@ -1,6 +1,5 @@
 ﻿using HoleGame.Common;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 
 namespace HoleGame.Spaces.Garden
 {
@@ -8,11 +7,6 @@ namespace HoleGame.Spaces.Garden
     {
         public string SpaceTitle => "Growth";
         public Resources.SpaceID ID => Resources.SpaceID.Garden;
-
-        public new void Draw(SpriteBatch sb)
-        {
-            base.Draw(sb);
-        }
 
         public void Initialize()
         {
@@ -29,12 +23,6 @@ namespace HoleGame.Spaces.Garden
                     AddControl(new PlantPot(new Vector2(250 + i * 250, 500 + j * 250), costPicker));
                 }
             }
-
-        }
-
-        public new void Update(GameTime gameTime, Vector2? clickLocation)
-        {
-            base.Update(gameTime, clickLocation);
         }
 
     }

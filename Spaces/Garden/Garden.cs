@@ -1,4 +1,5 @@
 ﻿using HoleGame.Common;
+using HoleGame.Common.Enums;
 using Microsoft.Xna.Framework;
 
 namespace HoleGame.Spaces.Garden
@@ -6,7 +7,7 @@ namespace HoleGame.Spaces.Garden
     internal class Garden : BaseSpace, ISpace
     {
         public string SpaceTitle => "Growth";
-        public Resources.SpaceID ID => Resources.SpaceID.Garden;
+        public SpaceID ID => SpaceID.Garden;
 
         public void Initialize()
         {

@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using HoleGame.Common.Enums;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace HoleGame.Common
@@ -16,12 +17,7 @@ namespace HoleGame.Common
         {
             _spaceTitle = spaceTitle;
 
-            _worthText = new Text
-            {
-                FormatString = "Worth: {0}",
-                Position = new Vector2(15, 15),
-            };
-            _worthText.FormatUpdate(Resources.GState.Worth.ToString());
+            _worthText = new Text("Worth: {0}", () => Resources.GState.Worth.ToString(), new Vector2(15, 15));
             _worthText.CenterVertically(50);
 
             _titleText = new Text
@@ -48,13 +44,13 @@ namespace HoleGame.Common
 
         public void Update(GameTime gameTime, Vector2? clickLocation)
         {
-            _worthText.FormatUpdate(Resources.GState.Worth.ToString());
+            _worthText.Update(null, null);
 
             if (clickLocation.HasValue)
             {
                 if (_nexusButton.ContainsPoint(clickLocation.Value))
                 {
-                    Resources.GState.NextActiveSpace = Resources.SpaceID.Nexus;
+                    Resources.GState.NextActiveSpace = SpaceID.Nexus;
                 }
             }
         }

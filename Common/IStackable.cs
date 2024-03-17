@@ -2,7 +2,7 @@
 
 namespace HoleGame.Common
 {
-    public  interface IStackable
+    public interface IStackable
     {
         /// <summary>
         /// Returns the rectangle defining the bounds of the control

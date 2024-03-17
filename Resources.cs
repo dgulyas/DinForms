@@ -18,16 +18,6 @@ namespace HoleGame
 
         public static GameState GState;
 
-        public enum SpaceID
-        {
-            Nexus,
-            BirthRoom,
-            StockMarket,
-            Garden,
-            Flip,
-            EndScreen
-        }
-
         public static void LoadAssets(ContentManager CM)
         {
             Font = CM.Load<SpriteFont>("Font1");

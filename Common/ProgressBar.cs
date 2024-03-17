@@ -9,12 +9,13 @@ namespace HoleGame.Common
         /// <summary>
         /// The percentage complete. 0-100.
         /// </summary>
-        public int Progress {
+        public int Progress
+        {
             get { return _progress; }
             set
             {
-                if(value < 0) value = 0;
-                if(value > 100) value = 100;
+                if (value < 0) value = 0;
+                if (value > 100) value = 100;
                 _progress = value;
             }
         }

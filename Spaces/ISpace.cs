@@ -1,4 +1,5 @@
 ﻿using HoleGame.Common;
+using HoleGame.Common.Enums;
 
 namespace HoleGame.Spaces
 {
@@ -6,7 +7,7 @@ namespace HoleGame.Spaces
     {
         string SpaceTitle { get; }
 
-        Resources.SpaceID ID { get; }
+        SpaceID ID { get; }
 
         void Initialize();
     }

@@ -4,11 +4,14 @@ using System;
 
 namespace HoleGame.Common
 {
-    public class Text : IPaintable, IUpdatable
+    public class Text : IPaintable, IUpdatable, IStackable
     {
         //TODO: It would be great if a text could be given a point and then have one of
-        //it's corners or middle of one of it's sides pinned to it.
-        //So that as the text changes it stays there. Auto-centering text.
+        // it's corners or middle of one of it's sides pinned to it.
+        // So that as the text changes it stays there. Auto-centering text.
+
+        //TODO: There should really be updatable and static text classes.
+        // Then update won't be called on every text and the implementation will be cleaner.
 
         public string TextString;
         public string FormatString;
@@ -32,18 +35,33 @@ namespace HoleGame.Common
             FormatString = fString;
             if (FormatString != null && formatValues != null)
             {
-                FormatUpdate(formatValues);
+                TextString = string.Format(FormatString, formatValues);
+            }
+        }
+
+        public Text(string tString, Vector2? pos = null)
+        {
+            TextString = tString;
+            if (pos.HasValue)
+            {
+                Position = pos.Value;
+            }
+        }
+
+        public Text(string fString, Func<string> fValue, Vector2? pos = null)
+        {
+            FormatString = fString;
+            FormatValue = fValue;
+            Update(null, null);
+            if (pos.HasValue)
+            {
+                Position = pos.Value;
             }
         }
 
         public void Draw(SpriteBatch sb)
         {
             sb.DrawString(Font, TextString, Position, Color, 0, Vector2.Zero, Scale, SpriteEffects.None, 0);
-        }
-
-        public void FormatUpdate(params string[] values)
-        {
-            TextString = string.Format(FormatString, values);
         }
 
         public void CenterHorizontally(int xCoord)
@@ -64,17 +82,15 @@ namespace HoleGame.Common
             }
         }
 
-        enum Anchor
+        public Rectangle GetRect()
         {
-            UpperRight,
-            LowerRight,
-            UpperLeft,
-            LowerLeft,
-            MidTop,
-            MidBottom,
-            MidRight,
-            MidLeft
+            return new Rectangle(Position.ToPoint(), TextSize.ToPoint());
         }
 
+        public void SetLocation(Vector2 location)
+        {
+            Position.X = location.X;
+            Position.Y = location.Y;
+        }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using HoleGame.Common;
+using HoleGame.Common.Enums;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
@@ -8,7 +9,7 @@ namespace HoleGame.Spaces.Nexus
     public class Nexus : ISpace
     {
         public string SpaceTitle => "Nexus";
-        public Resources.SpaceID ID => Resources.SpaceID.Nexus;
+        public SpaceID ID => SpaceID.Nexus;
 
         private HeaderBar _headerBar;
 
@@ -50,7 +51,7 @@ namespace HoleGame.Spaces.Nexus
                 if (Resources.GState.Worth > price)
                 {
                     Resources.GState.Worth -= price;
-                    SetActiveSpace(Resources.SpaceID.EndScreen);
+                    SetActiveSpace(SpaceID.EndScreen);
                 }
             };
             _buttons.Add(b);
@@ -62,12 +63,12 @@ namespace HoleGame.Spaces.Nexus
             };
             _text.Add(text);
 
-            var spacesWithButtons = new List<Resources.SpaceID>
+            var spacesWithButtons = new List<SpaceID>
             {
-                Resources.SpaceID.BirthRoom,
-                Resources.SpaceID.StockMarket,
-                Resources.SpaceID.Garden,
-                Resources.SpaceID.Flip
+                SpaceID.BirthRoom,
+                SpaceID.StockMarket,
+                SpaceID.Garden,
+                SpaceID.Flip
             };
 
             b = null;
@@ -106,7 +107,7 @@ namespace HoleGame.Spaces.Nexus
         //    saveManager.Load(_gState);
         //}
 
-        private void SetActiveSpace(Resources.SpaceID spaceID)
+        private void SetActiveSpace(SpaceID spaceID)
         {
             Resources.GState.NextActiveSpace = spaceID;
         }

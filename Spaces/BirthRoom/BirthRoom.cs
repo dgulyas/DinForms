@@ -1,4 +1,5 @@
 ﻿using HoleGame.Common;
+using HoleGame.Common.Enums;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -10,7 +11,7 @@ namespace HoleGame.Spaces.BirthRoom
     {
         //TODO: Fix mothers spinning faster the more are added
         public string SpaceTitle => "Generation";
-        public Resources.SpaceID ID => Resources.SpaceID.BirthRoom;
+        public SpaceID ID => SpaceID.BirthRoom;
 
         private Button _buyMotherButton;
         private Timer _birthTimer;

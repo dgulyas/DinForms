@@ -1,4 +1,5 @@
 ﻿using HoleGame.Common;
+using HoleGame.Common.Enums;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
@@ -8,7 +9,7 @@ namespace HoleGame.Spaces.StockMarket
     public class StockMarket : BaseSpace, ISpace
     {
         public string SpaceTitle => "Variance";
-        public Resources.SpaceID ID => Resources.SpaceID.StockMarket;
+        public SpaceID ID => SpaceID.StockMarket;
 
         List<Stock> _stocks;
 
@@ -27,11 +28,11 @@ namespace HoleGame.Spaces.StockMarket
                 new("AAAA", x => x % 20 + 1, priceTickTimer),
                 new("B", x => 300 - x, priceTickTimer),
                 new("CCCC", x => x / 2, priceTickTimer),
-                new("DDD", x => 2*x, priceTickTimer)
+                new("DDD", x => 2 * x, priceTickTimer)
             ];
 
             var start = new Vector2(40, 150);
-            foreach ( var stock in _stocks)
+            foreach (var stock in _stocks)
             {
                 MakeAStockUI(stock, start);
                 start.X += 300;
@@ -42,45 +43,44 @@ namespace HoleGame.Spaces.StockMarket
 
         private void MakeAStockUI(Stock stock, Vector2 start)
         {
-            var borderThickness = 4;
-            var current = new Vector2(start.X, start.Y);
+            var margin = 4;
 
-            var stockName = new Text(current, stock.Name);
+            var stockName = new Text(start, stock.Name);
             AddControl(stockName);
-            current.Y += stockName.TextSize.Y + borderThickness;
 
-            var stockPrice = new Text(current, null, "Price:{0}W", stock.GetPrice().ToString());
-            stockPrice.FormatValue = () => stock.GetPrice().ToString();
+            var stockPrice = new Text("Price:{0}W", () => stock.GetPrice().ToString());
+            stockPrice.Stack(stockName, stackDir.goDown, 0, margin);
             AddControl(stockPrice);
-            current.Y += stockPrice.TextSize.Y + borderThickness;
 
-            var stockAmount = new Text(current, null, "Owned:{0}", stock.Owned.ToString());
-            stockAmount.FormatValue = () => stock.Owned.ToString();
+            var stockAmount = new Text("Owned:{0}", () => stock.Owned.ToString());
+            stockAmount.Stack(stockPrice, stackDir.goDown, 0, margin);
             AddControl(stockAmount);
-            current.Y += stockAmount.TextSize.Y + borderThickness;
 
-            var buyButton = new Button("Buy", current);
+            var buyButton = new Button("Buy");
+            buyButton.Stack(stockAmount, stackDir.goDown, 0, margin);
             buyButton.Click += (sender, args) => stock.BuySingleStock();
             AddControl(buyButton);
-            current.X += buyButton.Rect.Width + borderThickness;
 
-            var sellButton = new Button("Sell", current);
+            var sellButton = new Button("Sell");
+            sellButton.Stack(buyButton, stackDir.goRight, 0, margin);
             sellButton.Click += (sender, args) => stock.SellSingleStock();
             AddControl(sellButton);
 
-            var buyAllButton = new Button("Buy All", new Vector2(buyButton.Rect.X, buyButton.Rect.Bottom + borderThickness));
+            var buyAllButton = new Button("Buy All");
+            buyAllButton.Stack(buyButton, stackDir.goDown, 0, margin);
             buyAllButton.Click += (a, b) => stock.BuyAllStock();
             AddControl(buyAllButton);
 
-            var sellAllButton = new Button("Sell All", new Vector2(buyAllButton.Rect.X, buyAllButton.Rect.Bottom + borderThickness));
+            var sellAllButton = new Button("Sell All");
+            sellAllButton.Stack(buyAllButton, stackDir.goDown, 0, margin);
             sellAllButton.Click += (a, b) => stock.SellAllStock();
             AddControl(sellAllButton);
 
-            var profitText = new Text(new Vector2(sellAllButton.Rect.X, sellAllButton.Rect.Bottom + borderThickness), null);
-            profitText.FormatString = "Gain: {0}W";
-            profitText.FormatValue = () => stock.Profit.ToString();
+            var profitText = new Text("Gain: {0}W", () => stock.Profit.ToString());
+            profitText.Stack(sellAllButton, stackDir.goDown, 0, margin);
             AddControl(profitText);
         }
+
 
     }
 }

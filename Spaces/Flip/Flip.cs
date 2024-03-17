@@ -1,4 +1,5 @@
 ﻿using HoleGame.Common;
+using HoleGame.Common.Enums;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -8,7 +9,7 @@ namespace HoleGame.Spaces.Garden
     internal class Flip : BaseSpace, ISpace
     {
         public string SpaceTitle => "Chance";
-        public Resources.SpaceID ID => Resources.SpaceID.Flip;
+        public SpaceID ID => SpaceID.Flip;
 
         private NumberPicker _costPicker;
 

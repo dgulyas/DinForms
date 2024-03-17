@@ -1,4 +1,5 @@
 ﻿using HoleGame.Common;
+using HoleGame.Common.Enums;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -7,7 +8,7 @@ namespace HoleGame.Spaces.EndScreen
     internal class EndScreen : BaseSpace, ISpace
     {
         public string SpaceTitle => "The End";
-        public Resources.SpaceID ID => Resources.SpaceID.EndScreen;
+        public SpaceID ID => SpaceID.EndScreen;
 
         public new void Draw(SpriteBatch sb)
         {
@@ -22,7 +23,7 @@ namespace HoleGame.Spaces.EndScreen
 
             var b = new Button("That's cool", new Vector2(0, t.Bottom + 15));
             b.CenterHorizontally((int)Resources.ScreenSize.X / 2);
-            b.Click += (a, b) => SetActiveSpace(Resources.SpaceID.Nexus);
+            b.Click += (a, b) => SetActiveSpace(SpaceID.Nexus);
             AddControl(b);
         }
 
@@ -31,7 +32,7 @@ namespace HoleGame.Spaces.EndScreen
             base.Update(gameTime, clickLocation);
         }
 
-        private void SetActiveSpace(Resources.SpaceID spaceID)
+        private void SetActiveSpace(SpaceID spaceID)
         {
             Resources.GState.NextActiveSpace = spaceID;
         }

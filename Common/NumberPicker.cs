@@ -30,12 +30,7 @@ namespace HoleGame.Common
             MaxNumber = maxNumber;
             MinNumber = minNumber;
 
-            _currNumberText = new Text
-            {
-                FormatString = formatString,
-                Position = _position
-            };
-            _currNumberText.FormatUpdate(startingNumber.ToString());
+            _currNumberText = new Text(formatString, startingNumber.ToString, _position);
 
             _buttons = new List<Button>();
 
@@ -56,6 +51,7 @@ namespace HoleGame.Common
         public void Update(GameTime gameTime, Vector2? clickLocation)
         {
             _buttons.ForEach(b => b.Update(null, clickLocation));
+            _currNumberText.Update(null, null);
         }
 
         private Rectangle AddPriceChangeButton(int amount, Vector2 position)
@@ -85,7 +81,6 @@ namespace HoleGame.Common
             }
 
             Number += diff;
-            _currNumberText?.FormatUpdate(Number.ToString());
         }
 
     }

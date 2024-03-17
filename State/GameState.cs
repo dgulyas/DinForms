@@ -1,4 +1,5 @@
-﻿using HoleGame.Spaces;
+﻿using HoleGame.Common.Enums;
+using HoleGame.Spaces;
 using System.Collections.Generic;
 
 namespace HoleGame.State
@@ -8,9 +9,9 @@ namespace HoleGame.State
     public class GameState
     {
         public int Worth { get; set; }
-        public Dictionary<Resources.SpaceID, ISpace> Spaces = [];
-        public Resources.SpaceID ActiveSpace = Resources.SpaceID.Nexus;
-        public Resources.SpaceID? NextActiveSpace = null;
+        public Dictionary<SpaceID, ISpace> Spaces = [];
+        public SpaceID ActiveSpace = SpaceID.Nexus;
+        public SpaceID? NextActiveSpace = null;
 
         public GameState()
         {

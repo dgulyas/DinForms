@@ -33,7 +33,7 @@ namespace HoleGame.Common
             _titleText.CenterHorizontally((int)Resources.ScreenSize.X / 2);
 
             _nexusButton = new Button("Nexus", new Vector2(0, 15), Resources.Square, Resources.Font);
-            _nexusButton.SetButtonLocation(new Vector2(Resources.ScreenSize.X - _nexusButton.Rect.Width - 15, _nexusButton.Rect.Y));
+            _nexusButton.SetLocation(new Vector2(Resources.ScreenSize.X - _nexusButton.Rect.Width - 15, _nexusButton.Rect.Y));
             _nexusButton.CenterVertically(50);
         }
 

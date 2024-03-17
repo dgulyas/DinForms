@@ -4,7 +4,7 @@ using System;
 
 namespace HoleGame.Common
 {
-    public class Button : IPaintable, IUpdatable
+    public class Button : IPaintable, IUpdatable, IStackable
     {
         //The size of the button is set in the constructor based on the text size.
         //If the text is changed to be bigger the button won't grow.
@@ -64,7 +64,7 @@ namespace HoleGame.Common
             _text?.Draw(sb);
         }
 
-        public void SetButtonLocation(Vector2 location)
+        public void SetLocation(Vector2 location)
         {
             Rect.X = (int)location.X;
             Rect.Y = (int)location.Y;
@@ -76,12 +76,12 @@ namespace HoleGame.Common
 
         public void CenterHorizontally(int xCoord)
         {
-            SetButtonLocation(new Vector2(xCoord - Rect.Width / 2, Rect.Y));
+            SetLocation(new Vector2(xCoord - Rect.Width / 2, Rect.Y));
         }
 
         public void CenterVertically(int yCoord)
         {
-            SetButtonLocation(new Vector2(Rect.X, yCoord - Rect.Height / 2));
+            SetLocation(new Vector2(Rect.X, yCoord - Rect.Height / 2));
         }
 
         public string TextString
@@ -93,6 +93,11 @@ namespace HoleGame.Common
         private static Vector2 GetTextLocation(Vector2 buttonLocation)
         {
             return new Vector2(buttonLocation.X + textXOffset, buttonLocation.Y + textYOffset);
+        }
+
+        public Rectangle GetRect()
+        {
+            return Rect;
         }
 
     }

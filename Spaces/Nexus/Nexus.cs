@@ -6,62 +6,51 @@ using System.Collections.Generic;
 
 namespace HoleGame.Spaces.Nexus
 {
-    public class Nexus : ISpace
+    public class Nexus : BaseSpace, ISpace
     {
         public string SpaceTitle => "Nexus";
         public SpaceID ID => SpaceID.Nexus;
 
-        private HeaderBar _headerBar;
-
-        private readonly List<Text> _text = [];
-        private readonly List<Button> _buttons = [];
-
         //private MessageBox _mb;
 
-        public void Draw(SpriteBatch sb)
+        public override void Draw(SpriteBatch sb)
         {
-            _buttons.ForEach(b => b.Draw(sb));
-            _text.ForEach(t => t.Draw(sb));
-            _headerBar.Draw(sb);
-
-            //_mb.Draw(sb);
+            base.Draw(sb);
         }
 
         public void Initialize()
         {
-            _headerBar = new HeaderBar(SpaceTitle);
+            AddControl(new HeaderBar(SpaceTitle));
 
             //TODO: Move save/load buttons into Menu popup
             //TODO: Maybe have button in Nexus button spot open up menu?
             //var b = new Button("Save", new Vector2(20, 20));
             //b.Click += (a, b) =>  SaveButtonClick();
             //b.Visible = false;
-            //_buttons.Add(b);
 
             //b = new Button("Load", new Vector2(b.Rect.Right + 20, b.Rect.Y));
             //b.Click += (a, b) => LoadButtonClick();
             //b.Visible = false;
-            //_buttons.Add(b);
 
             var price = 10;
-            var b = new Button($"Father's Approval\nCost: {price}W", new Vector2(0, 1000));
-            b.CenterHorizontally((int)Resources.ScreenSize.X / 2);
-            b.Click += (a, b) =>
+            var approvalButton = new Button($"Father's Approval\nCost: {price}W", new Vector2(0, 1000));
+            approvalButton.CenterHorizontally((int)Resources.ScreenSize.X / 2);
+            approvalButton.Click += (a, b) =>
             {
                 if (Resources.GState.Worth > price)
                 {
                     Resources.GState.Worth -= price;
-                    SetActiveSpace(SpaceID.EndScreen);
+                    Resources.GState.NextActiveSpace = SpaceID.EndScreen;
                 }
             };
-            _buttons.Add(b);
+            AddControl(approvalButton);
 
-            var text = new Text
+            var spacesHeadingText = new Text
             {
                 TextString = "Spaces:",
                 Position = new Vector2(25, 150)
             };
-            _text.Add(text);
+            AddControl(spacesHeadingText);
 
             var spacesWithButtons = new List<SpaceID>
             {
@@ -71,28 +60,27 @@ namespace HoleGame.Spaces.Nexus
                 SpaceID.Flip
             };
 
-            b = null;
+            Button prevButton = null;
             foreach (var spaceID in spacesWithButtons)
             {
                 var space = Resources.GState.Spaces[spaceID];
-                b = b == null ?
-                    new Button(space.SpaceTitle, new Vector2(text.Position.X + 25, text.Bottom + 25))
-                    : new Button(space.SpaceTitle, new Vector2(b.Rect.Right + 20, b.Rect.Y));
-                b.Click += (a, b) => SetActiveSpace(space.ID);
-                _buttons.Add(b);
+
+                var button = new Button(space.SpaceTitle);
+                if(prevButton == null)
+                {
+                    button.Stack(spacesHeadingText, stackDir.goDown, 0f, 20);
+                }
+                else
+                {
+                    button.Stack(prevButton, stackDir.goRight, 0f, 20);
+                }
+
+                button.Click += (a, b) => Resources.GState.NextActiveSpace = space.ID;
+                AddControl(button);
+                prevButton = button;
             }
 
             //_mb = new MessageBox("This is a message");
-        }
-
-        public void Update(GameTime gameTime, Vector2? clickLocation)
-        {
-            _headerBar.Update(null, clickLocation);
-
-            foreach (var b in _buttons)
-            {
-                b.Update(null, clickLocation);
-            }
         }
 
         //private void SaveButtonClick()
@@ -107,9 +95,5 @@ namespace HoleGame.Spaces.Nexus
         //    saveManager.Load(_gState);
         //}
 
-        private void SetActiveSpace(SpaceID spaceID)
-        {
-            Resources.GState.NextActiveSpace = spaceID;
-        }
     }
 }

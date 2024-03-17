@@ -30,7 +30,7 @@ namespace HoleGame.Common
             MaxNumber = maxNumber;
             MinNumber = minNumber;
 
-            _currNumberText = new Text(formatString, startingNumber.ToString, _position);
+            _currNumberText = new Text(formatString, () => Number.ToString(), _position);
 
             _buttons = new List<Button>();
 

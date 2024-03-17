@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 namespace HoleGame.Spaces
 {
-    public class BaseSpace
+    public class BaseSpace : IUpdatable, IPaintable
     {
         public List<IUpdatable> Updatables = [];
         public List<IPaintable> Drawables = [];
@@ -13,14 +13,14 @@ namespace HoleGame.Spaces
         private List<object> _toRemove = [];
         private List<object> _toAdd = [];
 
-        public void Update(GameTime gameTime, Vector2? clickLocation)
+        public virtual void Update(GameTime gameTime, Vector2? clickLocation)
         {
             UpdateLists();
             Updatables.ForEach(u => u.Update(gameTime, clickLocation));
             UpdateLists();
         }
 
-        public void Draw(SpriteBatch sb)
+        public virtual void Draw(SpriteBatch sb)
         {
             Drawables.ForEach(d => d.Draw(sb));
         }

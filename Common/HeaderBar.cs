@@ -1,58 +1,35 @@
 ﻿using HoleGame.Common.Enums;
+using HoleGame.Spaces;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 
 namespace HoleGame.Common
 {
     // Contains the UI common to all spaces. At the top of the screen.
-    public class HeaderBar : IUpdatable, IPaintable
+    public class HeaderBar : BaseSpace
     {
-        private readonly string _spaceTitle;
-
-        private Text _worthText;
-        private Button _nexusButton;
-        private Text _titleText;
-
         public HeaderBar(string spaceTitle)
         {
-            _spaceTitle = spaceTitle;
+            var worthText = new Text("Worth: {0}", () => Resources.GState.Worth.ToString(), new Vector2(15, 15));
+            worthText.CenterVertically(50);
+            AddControl(worthText);
 
-            _worthText = new Text("Worth: {0}", () => Resources.GState.Worth.ToString(), new Vector2(15, 15));
-            _worthText.CenterVertically(50);
-
-            _titleText = new Text
+            var titleText = new Text
             {
-                TextString = _spaceTitle,
+                TextString = spaceTitle,
                 Position = new Vector2(0, 20),
                 Scale = 1.5f
             };
-            _titleText.CenterHorizontally((int)Resources.ScreenSize.X / 2);
+            titleText.CenterHorizontally((int)Resources.ScreenSize.X / 2);
+            AddControl(titleText);
 
-            _nexusButton = new Button("Nexus", new Vector2(0, 15), Resources.Square, Resources.Font);
-            _nexusButton.SetLocation(new Vector2(Resources.ScreenSize.X - _nexusButton.Rect.Width - 15, _nexusButton.Rect.Y));
-            _nexusButton.CenterVertically(50);
-        }
+            var nexusButton = new Button("Nexus", new Vector2(0, 15));
+            nexusButton.SetLocation(new Vector2(Resources.ScreenSize.X - nexusButton.Rect.Width - 15, nexusButton.Rect.Y));
+            nexusButton.CenterVertically(50);
+            nexusButton.Click += (a, b) => Resources.GState.NextActiveSpace = SpaceID.Nexus;
+            AddControl(nexusButton);
 
-        public void Draw(SpriteBatch sb)
-        {
-            _worthText.Draw(sb);
-            _titleText.Draw(sb);
-            _nexusButton.Draw(sb);
-
-            sb.DrawLine(0, 100, Resources.ScreenSize.X, 100, Resources.DefaultColor);
-        }
-
-        public void Update(GameTime gameTime, Vector2? clickLocation)
-        {
-            _worthText.Update(null, null);
-
-            if (clickLocation.HasValue)
-            {
-                if (_nexusButton.ContainsPoint(clickLocation.Value))
-                {
-                    Resources.GState.NextActiveSpace = SpaceID.Nexus;
-                }
-            }
+            var bottomLine = new Paintable((sb) => sb.DrawLine(0, 100, Resources.ScreenSize.X, 100, Resources.DefaultColor));
+            AddControl(bottomLine);
         }
 
     }

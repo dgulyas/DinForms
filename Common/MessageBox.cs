@@ -1,56 +1,41 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using HoleGame.Spaces;
+using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 
 namespace HoleGame.Common
 {
-    internal class MessageBox
+    //TODO: The rectangle surrounding the text/button isn't vertically aligned
+    //with them. It's also a solid color, when it should be solid black with orange outline.
+    internal class MessageBox : BaseSpace
     {
-        private Button _okButton;
-        private Text _text;
-        private Rectangle _box;
-
         private static readonly int xBorder = 10;
         private static readonly int yBorder = 6;
 
+        private readonly List<object> _controls = new List<object>();
+
         public MessageBox(string message)
         {
-            var horCenter = (int)Resources.ScreenSize.X / 2;
-            _text = new Text(new Vector2(), message);
-            _text.CenterHorizontally(horCenter);
+            var horCenter = (int)Resources.ScreenCenter.X;
+            var text = new Text(new Vector2(), message);
+            text.CenterHorizontally(horCenter);
+            _controls.Add(text);
 
-            _okButton = new Button("Ok", new Vector2(0, _text.Bottom + 10));
-            _okButton.CenterHorizontally(horCenter);
+            var okButton = new Button("Ok", new Vector2(0, text.Bottom + 10));
+            okButton.Click += (a, b) => RemoveControls(_controls);
+            okButton.CenterHorizontally(horCenter);
+            _controls.Add(okButton);
 
             //TODO: Make both text and buttons have the same interface for getting size.
-            var maxWidth = _text.TextSize.X > _okButton.Rect.Width ? _text.TextSize.X : _okButton.Rect.Width;
+            var maxWidth = text.TextSize.X > okButton.Rect.Width ? text.TextSize.X : okButton.Rect.Width;
             var boxWidth = (int)maxWidth + xBorder * 2;
-            var boxHeight = (int)(_okButton.Rect.Bottom - _text.Position.Y) + 2 * yBorder;
+            var boxHeight = (int)(okButton.Rect.Bottom - text.Position.Y) + 2 * yBorder;
             var boxX = horCenter - boxWidth / 2;
-            var boxY = (int)(Resources.ScreenSize.Y / 2) - (boxHeight / 2);
+            var boxY = (int)(Resources.ScreenCenter.Y) - (boxHeight / 2);
 
-            _box = new Rectangle(boxX, boxY, boxWidth, boxHeight);
+            var box = new Box(new Rectangle(boxX, boxY, boxWidth, boxHeight));
+            _controls.Insert(0, box);
 
-
-        }
-
-        public bool Update(Vector2? clickLocation)
-        {
-            if (clickLocation.HasValue)
-            {
-                if (_okButton.ContainsPoint(clickLocation.Value))
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        public void Draw(SpriteBatch sb)
-        {
-            sb.Draw(Resources.Square, _box, Color.OrangeRed);
-
-            _okButton.Draw(sb);
-            _text.Draw(sb);
+            AddControls(_controls);
         }
 
     }

@@ -30,9 +30,19 @@ namespace HoleGame.Spaces
             _toAdd.Add(control);
         }
 
+        public void AddControls(List<object> controls)
+        {
+            _toAdd.AddRange(controls);
+        }
+
         public void RemoveControl(object control)
         {
             _toRemove.Add(control);
+        }
+
+        public void RemoveControls(List<object> controls)
+        {
+            _toRemove.AddRange(controls);
         }
 
         private void UpdateLists()

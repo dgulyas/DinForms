@@ -7,6 +7,7 @@
         StockMarket,
         Garden,
         Flip,
-        EndScreen
+        EndScreen,
+        Dev
     }
 }

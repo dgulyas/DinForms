@@ -20,7 +20,7 @@ namespace HoleGame.Spaces.Garden
 
             var color = _flipResult ? Color.Green : Color.Red;
             var textureCenter = new Vector2(Resources.Circle.Width / 2, Resources.Circle.Height / 2);
-            sb.Draw(Resources.Circle, Resources.ScreenSize / 2 + Vector2.UnitY * 150, null, color,
+            sb.Draw(Resources.Circle, Resources.ScreenCenter + Vector2.UnitY * 150, null, color,
                 0f, textureCenter, 1f, SpriteEffects.None, 1f);
         }
 
@@ -33,8 +33,8 @@ namespace HoleGame.Spaces.Garden
             var costPicker = new NumberPicker(new Vector2(500, 500), 10, buttonValues, "Flip Cost: {0}W", 1);
             AddControl(costPicker);
 
-            var b = new Button("Flip Coin", new Vector2(0, Resources.ScreenSize.Y / 2));
-            b.CenterHorizontally((int)Resources.ScreenSize.X / 2);
+            var b = new Button("Flip Coin", new Vector2(0, Resources.ScreenCenter.Y));
+            b.CenterHorizontally((int)Resources.ScreenCenter.X);
             b.Click += (a, b) => ClickFlipButton(costPicker);
             AddControl(b);
         }

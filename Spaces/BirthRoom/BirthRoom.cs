@@ -14,12 +14,10 @@ namespace HoleGame.Spaces.BirthRoom
         private Button _buyMotherButton;
 
         private int _numMothers = 0;
-        private Vector2 _screenCenter;
+        private Vector2 _screenCenter = Resources.ScreenCenter;
 
         public void Initialize()
         {
-            _screenCenter = Resources.ScreenSize / 2;
-
             AddControl(new HeaderBar(SpaceTitle));
 
             var birthTimer = new Timer(4000);

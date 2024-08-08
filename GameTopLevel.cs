@@ -1,5 +1,6 @@
 ﻿using HoleGame.Spaces;
 using HoleGame.Spaces.BirthRoom;
+using HoleGame.Spaces.Dev;
 using HoleGame.Spaces.EndScreen;
 using HoleGame.Spaces.Garden;
 using HoleGame.Spaces.Nexus;
@@ -105,6 +106,7 @@ namespace HoleGame
             CreateSpace(new StockMarket());
             CreateSpace(new Garden());
             CreateSpace(new Flip());
+            CreateSpace(new Dev());
 
             //All spaces with buttons leading to them must come before Nexus.
             CreateSpace(new Nexus());

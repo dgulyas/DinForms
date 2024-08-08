@@ -87,10 +87,10 @@ namespace HoleGame.Common
             return new Rectangle(Position.ToPoint(), TextSize.ToPoint());
         }
 
-        public void SetLocation(Vector2 location)
+        public void SetLocation(int x, int y)
         {
-            Position.X = location.X;
-            Position.Y = location.Y;
+            Position.X = x;
+            Position.Y = y;
         }
     }
 }

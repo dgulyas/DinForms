@@ -34,7 +34,7 @@ namespace HoleGame.Spaces.Nexus
 
             var price = 10;
             var approvalButton = new Button($"Father's Approval\nCost: {price}W", new Vector2(0, 1000));
-            approvalButton.CenterHorizontally((int)Resources.ScreenSize.X / 2);
+            approvalButton.CenterHorizontally((int)Resources.ScreenCenter.X);
             approvalButton.Click += (a, b) =>
             {
                 if (Resources.GState.Worth > price)
@@ -57,7 +57,8 @@ namespace HoleGame.Spaces.Nexus
                 SpaceID.BirthRoom,
                 SpaceID.StockMarket,
                 SpaceID.Garden,
-                SpaceID.Flip
+                SpaceID.Flip,
+                SpaceID.Dev
             };
 
             Button prevButton = null;

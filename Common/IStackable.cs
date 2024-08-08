@@ -14,6 +14,6 @@ namespace HoleGame.Common
         /// Sets the X any Y coordinates of the bounding rectangle of the control
         /// </summary>
         /// <param name="location">The new X and Y for the bounding rectangle</param>
-        void SetLocation(Vector2 location);
+        void SetLocation(int X, int Y);
     }
 }

@@ -8,7 +8,6 @@ namespace HoleGame.Common
     {
         //The size of the button is set in the constructor based on the text size.
         //If the text is changed to be bigger the button won't grow.
-        //TODO: Use a Text class here instead of storing a string.
 
         public Texture2D Texture;
 
@@ -64,24 +63,24 @@ namespace HoleGame.Common
             _text?.Draw(sb);
         }
 
-        public void SetLocation(Vector2 location)
+        public void SetLocation(int X, int Y)
         {
-            Rect.X = (int)location.X;
-            Rect.Y = (int)location.Y;
+            Rect.X = X;
+            Rect.Y = Y;
             if (_text != null)
             {
-                _text.Position = GetTextLocation(location);
+                _text.Position = GetTextLocation(Rect.Location.ToVector2());
             }
         }
 
         public void CenterHorizontally(int xCoord)
         {
-            SetLocation(new Vector2(xCoord - Rect.Width / 2, Rect.Y));
+            SetLocation(xCoord - Rect.Width / 2, Rect.Y);
         }
 
         public void CenterVertically(int yCoord)
         {
-            SetLocation(new Vector2(Rect.X, yCoord - Rect.Height / 2));
+            SetLocation(Rect.X, yCoord - Rect.Height / 2);
         }
 
         public string TextString

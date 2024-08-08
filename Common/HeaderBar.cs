@@ -19,11 +19,11 @@ namespace HoleGame.Common
                 Position = new Vector2(0, 20),
                 Scale = 1.5f
             };
-            titleText.CenterHorizontally((int)Resources.ScreenSize.X / 2);
+            titleText.CenterHorizontally((int)Resources.ScreenCenter.X);
             AddControl(titleText);
 
             var nexusButton = new Button("Nexus", new Vector2(0, 15));
-            nexusButton.SetLocation(new Vector2(Resources.ScreenSize.X - nexusButton.Rect.Width - 15, nexusButton.Rect.Y));
+            nexusButton.SetLocation((int)Resources.ScreenSize.X - nexusButton.Rect.Width - 15, nexusButton.Rect.Y);
             nexusButton.CenterVertically(50);
             nexusButton.Click += (a, b) => Resources.GState.NextActiveSpace = SpaceID.Nexus;
             AddControl(nexusButton);

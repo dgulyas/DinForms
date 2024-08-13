@@ -1,6 +1,5 @@
-﻿using HoleGame.Common;
-using HoleGame.Common.Enums;
-using Microsoft.Xna.Framework;
+﻿using UiEngine;
+using UiEngine.Enums;
 
 //Space for development and testing things
 

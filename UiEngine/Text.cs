@@ -2,7 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using System;
 
-namespace HoleGame.Common
+namespace UiEngine
 {
     public class Text : IPaintable, IUpdatable, IStackable
     {

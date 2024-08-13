@@ -1,8 +1,9 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using UiEngine;
 
-namespace HoleGame.Common
+namespace UiEngine
 {
     internal class ProgressBar : IPaintable, IUpdatable
     {

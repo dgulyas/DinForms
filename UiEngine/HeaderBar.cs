@@ -1,14 +1,14 @@
-﻿using HoleGame.Common.Enums;
-using HoleGame.Spaces;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
+using UiEngine.Enums;
 
-namespace HoleGame.Common
+namespace UiEngine
 {
     // Contains the UI common to all spaces. At the top of the screen.
     public class HeaderBar : BaseSpace
     {
         public HeaderBar(string spaceTitle)
         {
+            //TODO: Do something about the Resources static existing in another project??
             var worthText = new Text("Worth: {0}", () => Resources.GState.Worth.ToString(), new Vector2(15, 15));
             worthText.CenterVertically(50);
             AddControl(worthText);

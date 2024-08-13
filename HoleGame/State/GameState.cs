@@ -1,6 +1,6 @@
-﻿using HoleGame.Common.Enums;
-using HoleGame.Spaces;
+﻿using HoleGame.Spaces;
 using System.Collections.Generic;
+using UiEngine.Enums;
 
 namespace HoleGame.State
 {

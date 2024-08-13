@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 
-namespace HoleGame.Common
+namespace UiEngine
 {
     //https://thirdpartyninjas.com/blog/2008/10/07/line-segment-intersection/
     //Line segments intersection math

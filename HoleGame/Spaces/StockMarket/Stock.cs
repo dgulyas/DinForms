@@ -1,5 +1,5 @@
-﻿using HoleGame.Common;
-using System;
+﻿using System;
+using UiEngine;
 
 
 namespace HoleGame.Spaces.StockMarket

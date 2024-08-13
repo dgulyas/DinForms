@@ -1,9 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.Collections.Generic;
-using System.Linq;
 
-namespace HoleGame.Common
+namespace UiEngine
 {
     public class NumberPicker : IUpdatable, IPaintable
     {

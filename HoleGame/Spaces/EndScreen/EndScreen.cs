@@ -1,6 +1,6 @@
-﻿using HoleGame.Common;
-using HoleGame.Common.Enums;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
+using UiEngine;
+using UiEngine.Enums;
 
 namespace HoleGame.Spaces.EndScreen
 {

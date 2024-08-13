@@ -7,7 +7,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 
-namespace HoleGame.Common
+namespace UiEngine
 {
     public static class Primitives2D
     {

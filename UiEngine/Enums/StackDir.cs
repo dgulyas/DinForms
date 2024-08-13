@@ -1,4 +1,4 @@
-﻿namespace HoleGame.Common.Enums
+﻿namespace UiEngine.Enums
 {
     public enum stackDir
     {

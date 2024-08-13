@@ -1,8 +1,7 @@
-﻿using HoleGame.Common.Enums;
-using Microsoft.Xna.Framework;
-using System;
+﻿using Microsoft.Xna.Framework;
+using UiEngine.Enums;
 
-namespace HoleGame.Common
+namespace UiEngine
 {
     public static class Stacker
     {

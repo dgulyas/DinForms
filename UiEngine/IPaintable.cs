@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 
-namespace HoleGame.Common
+namespace UiEngine
 {
     //Should be IDrawable, but conflicts with the XNA interface.
     public interface IPaintable

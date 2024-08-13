@@ -1,5 +1,5 @@
-﻿using HoleGame.Common;
-using HoleGame.Common.Enums;
+﻿using UiEngine;
+using UiEngine.Enums;
 
 namespace HoleGame.Spaces
 {

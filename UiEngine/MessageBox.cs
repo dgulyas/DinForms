@@ -1,12 +1,10 @@
-﻿using HoleGame.Spaces;
-using Microsoft.Xna.Framework;
-using System.Collections.Generic;
+﻿using Microsoft.Xna.Framework;
 
-namespace HoleGame.Common
+namespace UiEngine
 {
     //TODO: The rectangle surrounding the text/button isn't vertically aligned
     //with them. It's also a solid color, when it should be solid black with orange outline.
-    internal class MessageBox : BaseSpace
+    public class MessageBox : BaseSpace
     {
         private static readonly int xBorder = 10;
         private static readonly int yBorder = 6;

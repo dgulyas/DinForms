@@ -1,8 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
+using UiEngine;
 
-namespace HoleGame.Common
+namespace UiEngine
 {
     public class Button : IPaintable, IUpdatable, IStackable
     {

@@ -1,8 +1,8 @@
-﻿using HoleGame.Common;
-using HoleGame.Common.Enums;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using UiEngine;
+using UiEngine.Enums;
 
 namespace HoleGame.Spaces.Garden
 {

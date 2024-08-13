@@ -1,9 +1,7 @@
-﻿using HoleGame.Common;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.Collections.Generic;
 
-namespace HoleGame.Spaces
+namespace UiEngine
 {
     public class BaseSpace : IUpdatable, IPaintable
     {

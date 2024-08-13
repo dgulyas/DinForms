@@ -1,9 +1,9 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 using System;
 
-namespace HoleGame.Common
+namespace UiEngine
 {
-    internal class Paintable : IPaintable
+    public class Paintable : IPaintable
     {
         public Action<SpriteBatch> DrawAction;
 

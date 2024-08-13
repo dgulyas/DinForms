@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using System;
 
-namespace HoleGame.Common
+namespace UiEngine
 {
     public class Timer : IUpdatable
     {

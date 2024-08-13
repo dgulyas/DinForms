@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 
-namespace HoleGame.Common
+namespace UiEngine
 {
     public interface IUpdatable
     {

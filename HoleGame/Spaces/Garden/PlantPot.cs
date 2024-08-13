@@ -1,6 +1,6 @@
-﻿using HoleGame.Common;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using UiEngine;
 
 namespace HoleGame.Spaces.Garden
 {

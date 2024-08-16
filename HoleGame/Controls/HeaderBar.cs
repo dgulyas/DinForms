@@ -1,7 +1,10 @@
 ﻿using Microsoft.Xna.Framework;
-using UiEngine.Enums;
+using ThemisEngine;
+using ThemisEngine.Controls;
+using ThemisEngine.Drawing;
+using ThemisEngine.Enums;
 
-namespace UiEngine
+namespace HoleGame.Controls
 {
     // Contains the UI common to all spaces. At the top of the screen.
     public class HeaderBar : BaseSpace

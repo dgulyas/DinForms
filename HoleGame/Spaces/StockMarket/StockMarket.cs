@@ -1,8 +1,10 @@
-﻿using Microsoft.Xna.Framework;
+﻿using HoleGame.Controls;
+using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
-using UiEngine;
-using UiEngine.Enums;
+using ThemisEngine;
+using ThemisEngine.Controls;
+using ThemisEngine.Enums;
 
 namespace HoleGame.Spaces.StockMarket
 {

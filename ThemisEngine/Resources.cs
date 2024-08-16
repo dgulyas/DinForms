@@ -2,7 +2,7 @@
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 
-namespace UiEngine
+namespace ThemisEngine
 {
     public static class Resources
     {
@@ -15,8 +15,6 @@ namespace UiEngine
 
         public static readonly Vector2 ScreenSize = new Vector2(1500, 1500);
         public static readonly Vector2 ScreenCenter = ScreenSize / 2;
-
-        public static GameState GState;
 
         public static void LoadAssets(ContentManager CM)
         {

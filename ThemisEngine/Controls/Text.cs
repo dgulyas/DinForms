@@ -2,7 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using System;
 
-namespace UiEngine
+namespace ThemisEngine.Controls
 {
     public class Text : IPaintable, IUpdatable, IStackable
     {

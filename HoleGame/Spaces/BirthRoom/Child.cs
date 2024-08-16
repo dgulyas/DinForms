@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using UiEngine;
+using ThemisEngine;
+using ThemisEngine.Drawing;
 
 namespace HoleGame.Spaces.BirthRoom
 {

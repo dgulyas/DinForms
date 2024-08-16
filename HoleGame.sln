@@ -5,7 +5,7 @@ VisualStudioVersion = 17.8.34525.116
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HoleGame", "HoleGame\HoleGame.csproj", "{44ECE4CB-B44D-41E2-B174-3A0832BF542A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UiEngine", "UiEngine\UiEngine.csproj", "{9697FF6D-146A-409C-8377-02933052A91A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ThemisEngine", "ThemisEngine\ThemisEngine.csproj", "{9697FF6D-146A-409C-8377-02933052A91A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

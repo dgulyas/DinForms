@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
-namespace UiEngine
+namespace ThemisEngine
 {
     public class BaseSpace : IUpdatable, IPaintable
     {

@@ -1,4 +1,4 @@
-﻿namespace UiEngine.Enums
+﻿namespace ThemisEngine.Enums
 {
     public enum stackDir
     {

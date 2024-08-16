@@ -1,6 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using UiEngine;
+using ThemisEngine;
+using ThemisEngine.Controls;
+using ThemisEngine.Drawing;
 
 namespace HoleGame.Spaces.Garden
 {

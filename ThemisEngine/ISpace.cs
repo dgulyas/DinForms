@@ -1,6 +1,6 @@
-﻿using UiEngine.Enums;
+﻿using ThemisEngine.Enums;
 
-namespace UiEngine
+namespace ThemisEngine
 {
     public interface ISpace : IPaintable, IUpdatable
     {

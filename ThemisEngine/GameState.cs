@@ -1,6 +1,6 @@
-﻿using UiEngine.Enums;
+﻿using ThemisEngine.Enums;
 
-namespace UiEngine
+namespace ThemisEngine
 {
     //This holds the state that is shared between the different spaces.
     //This is the class that's written to file to save the game.

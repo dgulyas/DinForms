@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
-namespace UiEngine
+namespace ThemisEngine.Drawing
 {
     internal class Box : IPaintable
     {
@@ -24,8 +24,8 @@ namespace UiEngine
 
         public void SetOffset(Vector2 anchor, float xOffset, float yOffset)
         {
-            _rect.X = (int)(anchor.X - (_rect.Width * xOffset));
-            _rect.Y = (int)(anchor.Y - (_rect.Height * yOffset));
+            _rect.X = (int)(anchor.X - _rect.Width * xOffset);
+            _rect.Y = (int)(anchor.Y - _rect.Height * yOffset);
         }
     }
 }

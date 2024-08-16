@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
+using ThemisEngine.Drawing;
 
-namespace UiEngine
+namespace ThemisEngine.Controls
 {
     //TODO: The rectangle surrounding the text/button isn't vertically aligned
     //with them. It's also a solid color, when it should be solid black with orange outline.
@@ -28,7 +29,7 @@ namespace UiEngine
             var boxWidth = (int)maxWidth + xBorder * 2;
             var boxHeight = (int)(okButton.Rect.Bottom - text.Position.Y) + 2 * yBorder;
             var boxX = horCenter - boxWidth / 2;
-            var boxY = (int)(Resources.ScreenCenter.Y) - (boxHeight / 2);
+            var boxY = (int)Resources.ScreenCenter.Y - boxHeight / 2;
 
             var box = new Box(new Rectangle(boxX, boxY, boxWidth, boxHeight));
             _controls.Insert(0, box);

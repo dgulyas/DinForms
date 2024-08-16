@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
-using UiEngine;
-using UiEngine.Enums;
+using ThemisEngine;
+using ThemisEngine.Controls;
+using ThemisEngine.Enums;
 
 namespace HoleGame.Spaces.EndScreen
 {

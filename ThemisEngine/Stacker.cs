@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
-using UiEngine.Enums;
+using ThemisEngine.Enums;
 
-namespace UiEngine
+namespace ThemisEngine
 {
     public static class Stacker
     {

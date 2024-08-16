@@ -1,8 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using UiEngine;
 
-namespace UiEngine
+namespace ThemisEngine.Controls
 {
     public class Button : IPaintable, IUpdatable, IStackable
     {

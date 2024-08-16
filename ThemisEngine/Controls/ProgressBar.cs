@@ -1,9 +1,9 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using UiEngine;
+using ThemisEngine.Drawing;
 
-namespace UiEngine
+namespace ThemisEngine.Controls
 {
     internal class ProgressBar : IPaintable, IUpdatable
     {

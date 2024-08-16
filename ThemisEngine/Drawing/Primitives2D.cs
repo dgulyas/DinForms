@@ -4,10 +4,8 @@
 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
 
-namespace UiEngine
+namespace ThemisEngine.Drawing
 {
     public static class Primitives2D
     {

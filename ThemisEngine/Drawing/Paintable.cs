@@ -1,7 +1,6 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
-using System;
 
-namespace UiEngine
+namespace ThemisEngine.Drawing
 {
     public class Paintable : IPaintable
     {

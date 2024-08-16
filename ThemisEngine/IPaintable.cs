@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 
-namespace UiEngine
+namespace ThemisEngine
 {
     //Should be IDrawable, but conflicts with the XNA interface.
     public interface IPaintable

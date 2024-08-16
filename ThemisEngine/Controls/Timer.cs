@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using System;
 
-namespace UiEngine
+namespace ThemisEngine.Controls
 {
     public class Timer : IUpdatable
     {

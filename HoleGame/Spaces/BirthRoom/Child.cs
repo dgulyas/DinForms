@@ -38,7 +38,7 @@ namespace HoleGame.Spaces.BirthRoom
             if (Vector2.Distance(Position, Destination) < KillDistance)
             {
                 HasReachedDestination = true;
-                Resources.GState.Worth += 1;
+                GS.GState.Worth += 1;
                 _parentRoom.RemoveControl(this);
             }
 

@@ -18,7 +18,7 @@ namespace HoleGame.Spaces.EndScreen
 
             var b = new Button("That's cool");
             b.Stack(t, stackDir.goDown, 0.5f, 15);
-            b.Click += (a, b) => Resources.GState.NextActiveSpace = SpaceID.Nexus;
+            b.Click += (a, b) => GS.GState.NextActiveSpace = SpaceID.Nexus;
             AddControl(b);
         }
 

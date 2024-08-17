@@ -1,5 +1,4 @@
-﻿using HoleGame.Spaces;
-using HoleGame.Spaces.BirthRoom;
+﻿using HoleGame.Spaces.BirthRoom;
 using HoleGame.Spaces.Dev;
 using HoleGame.Spaces.EndScreen;
 using HoleGame.Spaces.Garden;
@@ -9,6 +8,7 @@ using HoleGame.State;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using ThemisEngine;
 
 namespace HoleGame
 { //TODO: Maybe I want to have a menu implemented here, where it's drawn over the current space?
@@ -22,9 +22,9 @@ namespace HoleGame
         public GameTopLevel()
         {
             _graphics = new GraphicsDeviceManager(this);
-            Resources.GState = new GameState();
+            GS.GState = new GameState();
 
-            Resources.GState.Worth += 100;
+            GS.GState.Worth += 100;
         }
 
         protected override void Initialize()
@@ -56,9 +56,9 @@ namespace HoleGame
 
         protected override void Update(GameTime gameTime)
         {
-            foreach (var space in Resources.GState.Spaces.Values)
+            foreach (var space in GS.GState.Spaces.Values)
             {
-                if (space.ID == Resources.GState.ActiveSpace)
+                if (space.ID == GS.GState.ActiveSpace)
                 {
                     space.Update(gameTime, GetClickLocation());
                 }
@@ -67,10 +67,10 @@ namespace HoleGame
                     space.Update(gameTime, null);
                 }
             }
-            if (Resources.GState.NextActiveSpace.HasValue)
+            if (GS.GState.NextActiveSpace.HasValue)
             {
-                Resources.GState.ActiveSpace = Resources.GState.NextActiveSpace.Value;
-                Resources.GState.NextActiveSpace = null;
+                GS.GState.ActiveSpace = GS.GState.NextActiveSpace.Value;
+                GS.GState.NextActiveSpace = null;
             }
 
             base.Update(gameTime);
@@ -94,7 +94,7 @@ namespace HoleGame
             GraphicsDevice.Clear(Resources.DefaultBackgroundColor);
 
             _spriteBatch.Begin();
-            Resources.GState.Spaces[Resources.GState.ActiveSpace].Draw(_spriteBatch);
+            GS.GState.Spaces[GS.GState.ActiveSpace].Draw(_spriteBatch);
             _spriteBatch.End();
 
             base.Draw(gameTime);
@@ -113,10 +113,10 @@ namespace HoleGame
             CreateSpace(new EndScreen());
         }
 
-        private void CreateSpace(ISpace space)
+        public void CreateSpace(ISpace space)
         {
             space.Initialize();
-            Resources.GState.Spaces.Add(space.ID, space);
+            GS.GState.Spaces.Add(space.ID, space);
         }
     }
 }

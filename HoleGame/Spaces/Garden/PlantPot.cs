@@ -56,9 +56,9 @@ namespace HoleGame.Spaces.Garden
                 if (!_planted) //pot is empty
                 {
                     var currPlantCost = _priceInput.Number;
-                    if (Resources.GState.Worth >= currPlantCost) //there's enough money
+                    if (GS.GState.Worth >= currPlantCost) //there's enough money
                     {
-                        Resources.GState.Worth -= currPlantCost;
+                        GS.GState.Worth -= currPlantCost;
 
                         _planted = true;
                         _progress = 0;
@@ -70,7 +70,7 @@ namespace HoleGame.Spaces.Garden
                 {
                     if (_progress >= _goal) //Plant is finished growing
                     {
-                        Resources.GState.Worth += (int)(_worth * 2.5);
+                        GS.GState.Worth += (int)(_worth * 2.5);
                         _planted = false;
                     }
                 }

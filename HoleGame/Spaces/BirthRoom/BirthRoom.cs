@@ -41,12 +41,12 @@ namespace HoleGame.Spaces.BirthRoom
         public void AddMother(Timer timer)
         {
             var cost = MotherCost();
-            if (Resources.GState.Worth < cost)
+            if (GS.GState.Worth < cost)
             {
                 return;
             }
 
-            Resources.GState.Worth -= cost;
+            GS.GState.Worth -= cost;
 
             var m = new Mother(this, _screenCenter);
             AddControl(m);

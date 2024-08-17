@@ -43,16 +43,16 @@ namespace HoleGame.Spaces.Garden
 
         private void ClickFlipButton(NumberPicker np)
         {
-            if (Resources.GState.Worth >= np.Number)
+            if (GS.GState.Worth >= np.Number)
             {
                 _flipResult = _rand.NextDouble() >= 0.5;
                 if (_flipResult)
                 {
-                    Resources.GState.Worth += np.Number;
+                    GS.GState.Worth += np.Number;
                 }
                 else
                 {
-                    Resources.GState.Worth -= np.Number;
+                    GS.GState.Worth -= np.Number;
                 }
             }
         }

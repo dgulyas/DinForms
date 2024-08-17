@@ -37,7 +37,7 @@ namespace HoleGame.Spaces.StockMarket
             if (Owned > 0)
             {
                 var price = GetPrice();
-                Resources.GState.Worth += price;
+                GS.GState.Worth += price;
                 Profit += price;
                 Owned--;
             }
@@ -46,9 +46,9 @@ namespace HoleGame.Spaces.StockMarket
         public void BuySingleStock()
         {
             var price = GetPrice();
-            if (Resources.GState.Worth >= price)
+            if (GS.GState.Worth >= price)
             {
-                Resources.GState.Worth -= price;
+                GS.GState.Worth -= price;
                 Profit -= price;
                 Owned++;
             }
@@ -57,11 +57,11 @@ namespace HoleGame.Spaces.StockMarket
         public void BuyAllStock()
         {
             var price = GetPrice();
-            var numCanBuy = Resources.GState.Worth / price;
+            var numCanBuy = GS.GState.Worth / price;
             if (numCanBuy > 0)
             {
                 var totalCost = numCanBuy * price;
-                Resources.GState.Worth -= totalCost;
+                GS.GState.Worth -= totalCost;
                 Profit -= totalCost;
                 Owned += numCanBuy;
             }
@@ -70,7 +70,7 @@ namespace HoleGame.Spaces.StockMarket
         public void SellAllStock()
         {
             var totalCost = GetPrice() * Owned;
-            Resources.GState.Worth += totalCost;
+            GS.GState.Worth += totalCost;
             Profit += totalCost;
             Owned = 0;
         }

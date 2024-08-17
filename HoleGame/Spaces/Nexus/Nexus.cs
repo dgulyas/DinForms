@@ -39,10 +39,10 @@ namespace HoleGame.Spaces.Nexus
             approvalButton.CenterHorizontally((int)Resources.ScreenCenter.X);
             approvalButton.Click += (a, b) =>
             {
-                if (Resources.GState.Worth > price)
+                if (GS.GState.Worth > price)
                 {
-                    Resources.GState.Worth -= price;
-                    Resources.GState.NextActiveSpace = SpaceID.EndScreen;
+                    GS.GState.Worth -= price;
+                    GS.GState.NextActiveSpace = SpaceID.EndScreen;
                 }
             };
             AddControl(approvalButton);
@@ -66,7 +66,7 @@ namespace HoleGame.Spaces.Nexus
             Button prevButton = null;
             foreach (var spaceID in spacesWithButtons)
             {
-                var space = Resources.GState.Spaces[spaceID];
+                var space = GS.GState.Spaces[spaceID];
 
                 var button = new Button(space.SpaceTitle);
                 if(prevButton == null)
@@ -78,7 +78,7 @@ namespace HoleGame.Spaces.Nexus
                     button.Stack(prevButton, stackDir.goRight, 0f, 20);
                 }
 
-                button.Click += (a, b) => Resources.GState.NextActiveSpace = space.ID;
+                button.Click += (a, b) => GS.GState.NextActiveSpace = space.ID;
                 AddControl(button);
                 prevButton = button;
             }

@@ -12,7 +12,7 @@ namespace HoleGame.Controls
         public HeaderBar(string spaceTitle)
         {
             //TODO: Do something about the Resources static existing in another project??
-            var worthText = new Text("Worth: {0}", () => Resources.GState.Worth.ToString(), new Vector2(15, 15));
+            var worthText = new Text("Worth: {0}", () => GS.GState.Worth.ToString(), new Vector2(15, 15));
             worthText.CenterVertically(50);
             AddControl(worthText);
 
@@ -28,7 +28,7 @@ namespace HoleGame.Controls
             var nexusButton = new Button("Nexus", new Vector2(0, 15));
             nexusButton.SetLocation((int)Resources.ScreenSize.X - nexusButton.Rect.Width - 15, nexusButton.Rect.Y);
             nexusButton.CenterVertically(50);
-            nexusButton.Click += (a, b) => Resources.GState.NextActiveSpace = SpaceID.Nexus;
+            nexusButton.Click += (a, b) => GS.GState.NextActiveSpace = SpaceID.Nexus;
             AddControl(nexusButton);
 
             var bottomLine = new Paintable((sb) => sb.DrawLine(0, 100, Resources.ScreenSize.X, 100, Resources.DefaultColor));

@@ -8,6 +8,6 @@ namespace ThemisEngine
 
         string ID { get; set; }
 
-        void Initialize();
+        void Initialize(Engine engine);
     }
 }

@@ -9,8 +9,8 @@ namespace HoleGame.Spaces.Garden
 {
     internal class Flip : BaseSpace, ISpace
     {
-        public string SpaceTitle => "Chance";
-        public string ID => SpaceTitle;
+        public string SpaceTitle { get; set; }
+        public string ID { get; set; }
 
         private Random _rand = new Random();
         private bool _flipResult = true;
@@ -25,9 +25,12 @@ namespace HoleGame.Spaces.Garden
                 0f, textureCenter, 1f, SpriteEffects.None, 1f);
         }
 
-        public void Initialize()
+        public void Initialize(Engine engine)
         {
-            var hBar = new HeaderBar(SpaceTitle);
+            ID = SpaceIDs.Flip;
+            SpaceTitle = "Chance";
+
+            var hBar = new HeaderBar(SpaceTitle, engine);
             AddControl(hBar);
 
             var buttonValues = new int[] { -1000, -10, 10, 1000 };

@@ -9,9 +9,10 @@ namespace ThemisEngine
         private MouseState _previousMouseState;
         public GameEngineState EngineState;
 
-        public Engine()
+        public Engine(string initialSpaceID)
         {
             EngineState = new GameEngineState();
+            EngineState.ActiveSpace = initialSpaceID;
         }
 
         public void Update(GameTime gameTime)
@@ -57,7 +58,7 @@ namespace ThemisEngine
 
         public void AddSpace(ISpace space, string? ID = null)
         {
-            space.Initialize();
+            space.Initialize(this);
             space.ID = ID == null ? space.ID : ID;
             EngineState.Spaces.Add(space.ID, space);
         }

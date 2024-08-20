@@ -18,10 +18,10 @@ namespace HoleGame.Spaces.StockMarket
         readonly Random _rand = new();
         int _tickNumber = 1;
 
-        public void Initialize()
+        public void Initialize(Engine engine)
         {
             SpaceTitle = "Variance";
-            ID = "Variance";
+            ID = SpaceIDs.StockMarket;
 
             var priceTickTimer = new Timer(2800);
             priceTickTimer.Trigger += (a, b) => _tickNumber = _tickNumber % 50 + 1;
@@ -43,7 +43,7 @@ namespace HoleGame.Spaces.StockMarket
                 start.X += 300;
             }
 
-            AddControl(new HeaderBar(SpaceTitle));
+            AddControl(new HeaderBar(SpaceTitle, engine));
         }
 
         private void MakeAStockUI(Stock stock, Vector2 start)

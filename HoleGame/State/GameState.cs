@@ -9,9 +9,6 @@ namespace HoleGame.State
     public class GameState
     {
         public int Worth { get; set; }
-        //public Dictionary<string, ISpace> Spaces = [];
-        //public string ActiveSpace = "Nexus";
-        //public string NextActiveSpace = null;
 
         public GameState()
         {

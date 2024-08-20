@@ -10,17 +10,20 @@ namespace HoleGame.Spaces.BirthRoom
 {
     public class BirthRoom : BaseSpace, ISpace
     {
-        public string SpaceTitle => "Generation";
-        public string ID => SpaceTitle;
+        public string SpaceTitle { get; set; }
+        public string ID { get; set; }
 
         private Button _buyMotherButton;
 
         private int _numMothers = 0;
         private Vector2 _screenCenter = Resources.ScreenCenter;
 
-        public void Initialize()
+        public void Initialize(Engine engine)
         {
-            AddControl(new HeaderBar(SpaceTitle));
+            ID = SpaceIDs.BirthRoom;
+            SpaceTitle = "Generation";
+
+            AddControl(new HeaderBar(SpaceTitle, engine));
 
             var birthTimer = new Timer(4000);
             AddControl(birthTimer);

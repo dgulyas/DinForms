@@ -20,12 +20,12 @@ namespace HoleGame.Spaces.Nexus
             base.Draw(sb);
         }
 
-        public void Initialize()
+        public void Initialize(Engine engine)
         {
             SpaceTitle = "Nexus";
-            ID = "Nexus";
+            ID = SpaceIDs.Nexus;
 
-            AddControl(new HeaderBar(SpaceTitle));
+            AddControl(new HeaderBar(SpaceTitle, engine));
 
             //TODO: Move save/load buttons into Menu popup
             //TODO: Maybe have button in Nexus button spot open up menu?
@@ -45,7 +45,7 @@ namespace HoleGame.Spaces.Nexus
                 if (GS.GState.Worth > price)
                 {
                     GS.GState.Worth -= price;
-                    GS.GState.NextActiveSpace = "EndScreen";
+                    engine.EngineState.NextActiveSpace = SpaceIDs.EndScreen;
                 }
             };
             AddControl(approvalButton);
@@ -59,17 +59,17 @@ namespace HoleGame.Spaces.Nexus
 
             var spacesWithButtons = new List<string>
             {
-                //SpaceID.BirthRoom,
-                //SpaceID.StockMarket,
-                //SpaceID.Garden,
-                //SpaceID.Flip,
-                //SpaceID.Dev
+                SpaceIDs.BirthRoom,
+                SpaceIDs.StockMarket,
+                SpaceIDs.Garden,
+                SpaceIDs.Flip,
+                SpaceIDs.Dev
             };
 
             Button prevButton = null;
             foreach (var spaceID in spacesWithButtons)
             {
-                var space = GS.GState.Spaces[spaceID];
+                var space = engine.EngineState.Spaces[spaceID];
 
                 var button = new Button(space.SpaceTitle);
                 if(prevButton == null)
@@ -81,7 +81,7 @@ namespace HoleGame.Spaces.Nexus
                     button.Stack(prevButton, stackDir.goRight, 0f, 20);
                 }
 
-                button.Click += (a, b) => GS.GState.NextActiveSpace = space.ID;
+                button.Click += (a, b) => engine.EngineState.NextActiveSpace = space.ID;
                 AddControl(button);
                 prevButton = button;
             }

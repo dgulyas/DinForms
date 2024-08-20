@@ -10,12 +10,12 @@ namespace HoleGame.Spaces.Garden
         public string SpaceTitle { get; set; }
         public string ID { get; set; }
 
-    public void Initialize()
+    public void Initialize(Engine engine)
         {
             SpaceTitle = "Growth";
-            ID = "Growth";
+            ID = SpaceIDs.Garden;
 
-            AddControl(new HeaderBar(SpaceTitle));
+            AddControl(new HeaderBar(SpaceTitle, engine));
 
             var buttonValues = new int[] { -1000, -10, 10, 1000 };
             var costPicker = new NumberPicker(new Vector2(500, 200), 10, buttonValues, "Seed Cost: {0}W", 1);

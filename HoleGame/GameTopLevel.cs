@@ -21,24 +21,15 @@ namespace HoleGame
 
         private MouseState _previousMouseState;
 
-        public GameTopLevel(GameState gs, Dictionary<string, ISpace> spaces)
+        public GameTopLevel()
         {
-            _engine = new Engine();
+            _engine = new Engine("Nexus");
 
             _graphics = new GraphicsDeviceManager(this);
 
 
-            GS.GState = gs;
-            //TODO:
+            GS.GState = new GameState();
             GS.GState.Worth += 100;
-
-            foreach (var space in spaces)
-            {
-                GS.GState.Spaces.Add(space.Key, space.Value);
-            }
-
-
-
         }
 
         protected override void Initialize()

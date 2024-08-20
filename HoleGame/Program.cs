@@ -15,20 +15,7 @@ namespace MonoTest
     {
         private static void Main()
         {
-            var spaces = new List<Type>
-            {
-                typeof(BirthRoom),
-                typeof(StockMarket),
-                typeof(Garden),
-                typeof(Flip),
-                typeof(Dev),
-                typeof(Nexus),
-                typeof(EndScreen),
-            };
-
-
-            var gs = new GameState();
-            var game = new GameTopLevel(gs, spaces);
+            var game = new GameTopLevel();
             game.Run();
         }
 

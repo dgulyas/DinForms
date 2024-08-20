@@ -10,8 +10,8 @@ namespace HoleGame.Spaces.StockMarket
 {
     public class StockMarket : BaseSpace, ISpace
     {
-        public string SpaceTitle => "Variance";
-        public SpaceID ID => SpaceID.StockMarket;
+        public string SpaceTitle { get; set; }
+        public string ID { get; set; }
 
         List<Stock> _stocks;
 
@@ -20,6 +20,9 @@ namespace HoleGame.Spaces.StockMarket
 
         public void Initialize()
         {
+            SpaceTitle = "Variance";
+            ID = "Variance";
+
             var priceTickTimer = new Timer(2800);
             priceTickTimer.Trigger += (a, b) => _tickNumber = _tickNumber % 50 + 1;
             AddControl(priceTickTimer);

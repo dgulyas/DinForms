@@ -4,14 +4,13 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using ThemisEngine;
 using ThemisEngine.Controls;
-using ThemisEngine.Enums;
 
 namespace HoleGame.Spaces.Garden
 {
     internal class Flip : BaseSpace, ISpace
     {
         public string SpaceTitle => "Chance";
-        public SpaceID ID => SpaceID.Flip;
+        public string ID => SpaceTitle;
 
         private Random _rand = new Random();
         private bool _flipResult = true;

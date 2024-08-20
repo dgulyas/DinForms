@@ -1,7 +1,6 @@
 ﻿using HoleGame.Spaces;
 using System.Collections.Generic;
 using ThemisEngine;
-using ThemisEngine.Enums;
 
 namespace HoleGame.State
 {
@@ -10,9 +9,9 @@ namespace HoleGame.State
     public class GameState
     {
         public int Worth { get; set; }
-        public Dictionary<SpaceID, ISpace> Spaces = [];
-        public SpaceID ActiveSpace = SpaceID.Nexus;
-        public SpaceID? NextActiveSpace = null;
+        //public Dictionary<string, ISpace> Spaces = [];
+        //public string ActiveSpace = "Nexus";
+        //public string NextActiveSpace = null;
 
         public GameState()
         {

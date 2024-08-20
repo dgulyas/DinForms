@@ -5,14 +5,13 @@ using System;
 using ThemisEngine;
 using ThemisEngine.Controls;
 using ThemisEngine.Drawing;
-using ThemisEngine.Enums;
 
 namespace HoleGame.Spaces.BirthRoom
 {
     public class BirthRoom : BaseSpace, ISpace
     {
         public string SpaceTitle => "Generation";
-        public SpaceID ID => SpaceID.BirthRoom;
+        public string ID => SpaceTitle;
 
         private Button _buyMotherButton;
 

@@ -6,7 +6,7 @@ namespace ThemisEngine
     {
         string SpaceTitle { get; }
 
-        SpaceID ID { get; }
+        string ID { get; set; }
 
         void Initialize();
     }

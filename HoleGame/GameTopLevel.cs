@@ -8,6 +8,7 @@ using HoleGame.State;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System.Collections.Generic;
 using ThemisEngine;
 
 namespace HoleGame
@@ -16,25 +17,31 @@ namespace HoleGame
     {
         private SpriteBatch _spriteBatch;
         private readonly GraphicsDeviceManager _graphics;
+        private Engine _engine;
 
         private MouseState _previousMouseState;
 
-        public GameTopLevel()
+        public GameTopLevel(GameState gs, Dictionary<string, ISpace> spaces)
         {
-            _graphics = new GraphicsDeviceManager(this);
-            GS.GState = new GameState();
+            _engine = new Engine();
 
+            _graphics = new GraphicsDeviceManager(this);
+
+
+            GS.GState = gs;
+            //TODO:
             GS.GState.Worth += 100;
+
+            foreach (var space in spaces)
+            {
+                GS.GState.Spaces.Add(space.Key, space.Value);
+            }
+
+
+
         }
 
         protected override void Initialize()
-        {
-            SetupGraphics();
-
-            base.Initialize();
-        }
-
-        private void SetupGraphics()
         {
             IsMouseVisible = true;
 
@@ -42,6 +49,8 @@ namespace HoleGame
             _graphics.PreferredBackBufferWidth = (int)Resources.ScreenSize.X;
             _graphics.PreferredBackBufferHeight = (int)Resources.ScreenSize.Y;
             _graphics.ApplyChanges();
+
+            base.Initialize();
         }
 
         protected override void LoadContent()
@@ -56,67 +65,32 @@ namespace HoleGame
 
         protected override void Update(GameTime gameTime)
         {
-            foreach (var space in GS.GState.Spaces.Values)
-            {
-                if (space.ID == GS.GState.ActiveSpace)
-                {
-                    space.Update(gameTime, GetClickLocation());
-                }
-                else
-                {
-                    space.Update(gameTime, null);
-                }
-            }
-            if (GS.GState.NextActiveSpace.HasValue)
-            {
-                GS.GState.ActiveSpace = GS.GState.NextActiveSpace.Value;
-                GS.GState.NextActiveSpace = null;
-            }
+            _engine.Update(gameTime);
 
             base.Update(gameTime);
-        }
-
-        private Vector2? GetClickLocation()
-        {
-            Vector2? clickLocation = null;
-
-            var mouseState = Mouse.GetState();
-            if (_previousMouseState.LeftButton == ButtonState.Released && mouseState.LeftButton == ButtonState.Pressed)
-            {
-                clickLocation = new Vector2(mouseState.X, mouseState.Y);
-            }
-            _previousMouseState = mouseState;
-            return clickLocation;
         }
 
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Resources.DefaultBackgroundColor);
 
-            _spriteBatch.Begin();
-            GS.GState.Spaces[GS.GState.ActiveSpace].Draw(_spriteBatch);
-            _spriteBatch.End();
+            _engine.Draw(_spriteBatch);
 
             base.Draw(gameTime);
         }
 
         private void CreateSpaces()
         {
-            CreateSpace(new BirthRoom());
-            CreateSpace(new StockMarket());
-            CreateSpace(new Garden());
-            CreateSpace(new Flip());
-            CreateSpace(new Dev());
+            _engine.AddSpace(new BirthRoom());
+            _engine.AddSpace(new StockMarket());
+            _engine.AddSpace(new Garden());
+            _engine.AddSpace(new Flip());
+            _engine.AddSpace(new Dev());
 
             //All spaces with buttons leading to them must come before Nexus.
-            CreateSpace(new Nexus());
-            CreateSpace(new EndScreen());
+            _engine.AddSpace(new Nexus());
+            _engine.AddSpace(new EndScreen());
         }
 
-        public void CreateSpace(ISpace space)
-        {
-            space.Initialize();
-            GS.GState.Spaces.Add(space.ID, space);
-        }
     }
 }

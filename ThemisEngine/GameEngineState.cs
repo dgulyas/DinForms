@@ -1,11 +1,9 @@
-﻿using ThemisEngine.Enums;
-
-namespace ThemisEngine
+﻿namespace ThemisEngine
 {
     public class GameEngineState
     {
-        public Dictionary<SpaceID, ISpace> Spaces = [];
-        public SpaceID ActiveSpace = SpaceID.Nexus;
-        public SpaceID? NextActiveSpace = null;
+        public Dictionary<string, ISpace> Spaces = [];
+        public string ActiveSpace = "";
+        public string? NextActiveSpace = null;
     }
 }

@@ -13,9 +13,9 @@ namespace ThemisEngine
 
         public virtual void Update(GameTime gameTime, Vector2? clickLocation)
         {
-            UpdateLists();
+            UpdateControlLists();
             Updatables.ForEach(u => u.Update(gameTime, clickLocation));
-            UpdateLists();
+            UpdateControlLists();
         }
 
         public virtual void Draw(SpriteBatch sb)
@@ -43,7 +43,7 @@ namespace ThemisEngine
             _toRemove.AddRange(controls);
         }
 
-        private void UpdateLists()
+        private void UpdateControlLists()
         {
             foreach (var control in _toRemove)
             {

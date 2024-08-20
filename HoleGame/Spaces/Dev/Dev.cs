@@ -1,6 +1,5 @@
 ﻿using ThemisEngine;
 using ThemisEngine.Controls;
-using ThemisEngine.Enums;
 
 //Space for development and testing things
 
@@ -10,7 +9,12 @@ namespace HoleGame.Spaces.Dev
     {
         public string SpaceTitle => "Dev";
 
-        public SpaceID ID => SpaceID.Dev;
+        public string ID { get; private set; }
+
+        public Dev(string id = null)
+        {
+            ID = id == null ? SpaceTitle : id;
+        }
 
         public void Initialize()
         {

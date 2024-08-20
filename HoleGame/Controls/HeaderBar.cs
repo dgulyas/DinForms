@@ -1,8 +1,8 @@
-﻿using Microsoft.Xna.Framework;
+﻿using HoleGame.Spaces;
+using Microsoft.Xna.Framework;
 using ThemisEngine;
 using ThemisEngine.Controls;
 using ThemisEngine.Drawing;
-using ThemisEngine.Enums;
 
 namespace HoleGame.Controls
 {
@@ -28,7 +28,7 @@ namespace HoleGame.Controls
             var nexusButton = new Button("Nexus", new Vector2(0, 15));
             nexusButton.SetLocation((int)Resources.ScreenSize.X - nexusButton.Rect.Width - 15, nexusButton.Rect.Y);
             nexusButton.CenterVertically(50);
-            nexusButton.Click += (a, b) => GS.GState.NextActiveSpace = SpaceID.Nexus;
+            nexusButton.Click += (a, b) => GS.GState.NextActiveSpace = "Nexus";
             AddControl(nexusButton);
 
             var bottomLine = new Paintable((sb) => sb.DrawLine(0, 100, Resources.ScreenSize.X, 100, Resources.DefaultColor));

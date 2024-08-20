@@ -10,8 +10,8 @@ namespace HoleGame.Spaces.Nexus
 {
     public class Nexus : BaseSpace, ISpace
     {
-        public string SpaceTitle => "Nexus";
-        public SpaceID ID => SpaceID.Nexus;
+        public string SpaceTitle { get; set; }
+        public string ID { get; set; }
 
         //private MessageBox _mb;
 
@@ -22,6 +22,9 @@ namespace HoleGame.Spaces.Nexus
 
         public void Initialize()
         {
+            SpaceTitle = "Nexus";
+            ID = "Nexus";
+
             AddControl(new HeaderBar(SpaceTitle));
 
             //TODO: Move save/load buttons into Menu popup
@@ -42,7 +45,7 @@ namespace HoleGame.Spaces.Nexus
                 if (GS.GState.Worth > price)
                 {
                     GS.GState.Worth -= price;
-                    GS.GState.NextActiveSpace = SpaceID.EndScreen;
+                    GS.GState.NextActiveSpace = "EndScreen";
                 }
             };
             AddControl(approvalButton);
@@ -54,13 +57,13 @@ namespace HoleGame.Spaces.Nexus
             };
             AddControl(spacesHeadingText);
 
-            var spacesWithButtons = new List<SpaceID>
+            var spacesWithButtons = new List<string>
             {
-                SpaceID.BirthRoom,
-                SpaceID.StockMarket,
-                SpaceID.Garden,
-                SpaceID.Flip,
-                SpaceID.Dev
+                //SpaceID.BirthRoom,
+                //SpaceID.StockMarket,
+                //SpaceID.Garden,
+                //SpaceID.Flip,
+                //SpaceID.Dev
             };
 
             Button prevButton = null;

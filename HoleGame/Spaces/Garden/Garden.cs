@@ -2,17 +2,19 @@
 using Microsoft.Xna.Framework;
 using ThemisEngine;
 using ThemisEngine.Controls;
-using ThemisEngine.Enums;
 
 namespace HoleGame.Spaces.Garden
 {
     internal class Garden : BaseSpace, ISpace
     {
-        public string SpaceTitle => "Growth";
-        public SpaceID ID => SpaceID.Garden;
+        public string SpaceTitle { get; set; }
+        public string ID { get; set; }
 
-        public void Initialize()
+    public void Initialize()
         {
+            SpaceTitle = "Growth";
+            ID = "Growth";
+
             AddControl(new HeaderBar(SpaceTitle));
 
             var buttonValues = new int[] { -1000, -10, 10, 1000 };

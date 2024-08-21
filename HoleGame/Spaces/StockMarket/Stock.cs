@@ -1,7 +1,6 @@
 ﻿using System;
 using ThemisEngine.Controls;
 
-
 namespace HoleGame.Spaces.StockMarket
 {
     public class Stock

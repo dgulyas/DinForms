@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
+using ThemisEngine.Interfaces;
 
 namespace ThemisEngine.Drawing
 {

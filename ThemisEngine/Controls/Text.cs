@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
+using ThemisEngine.Interfaces;
+using ThemisEngine.StackUtil;
 
 namespace ThemisEngine.Controls
 {
@@ -13,8 +14,8 @@ namespace ThemisEngine.Controls
         //TODO: There should really be updatable and static text classes.
         // Then update won't be called on every text and the implementation will be cleaner.
 
-        public string TextString;
-        public string FormatString;
+        public string TextString = "";
+        public string FormatString = "";
         public Func<string> FormatValue;
 
         public SpriteFont Font = Resources.Font;

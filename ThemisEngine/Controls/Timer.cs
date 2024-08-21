@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using System;
+using ThemisEngine.Interfaces;
 
 namespace ThemisEngine.Controls
 {

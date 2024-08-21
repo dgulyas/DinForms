@@ -1,8 +1,9 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using ThemisEngine.Interfaces;
 
-namespace ThemisEngine
+namespace ThemisEngine.EngineUtil
 {
     public class Engine
     {
@@ -11,8 +12,10 @@ namespace ThemisEngine
 
         public Engine(string initialSpaceID)
         {
-            EngineState = new GameEngineState();
-            EngineState.ActiveSpace = initialSpaceID;
+            EngineState = new GameEngineState
+            {
+                ActiveSpace = initialSpaceID
+            };
         }
 
         public void Update(GameTime gameTime)
@@ -59,7 +62,7 @@ namespace ThemisEngine
         public void AddSpace(ISpace space, string? ID = null)
         {
             space.Initialize(this);
-            space.ID = ID == null ? space.ID : ID;
+            space.ID = ID ?? space.ID;
             EngineState.Spaces.Add(space.ID, space);
         }
     }

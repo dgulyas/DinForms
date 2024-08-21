@@ -1,7 +1,9 @@
 ﻿using Microsoft.Xna.Framework;
 using ThemisEngine;
 using ThemisEngine.Controls;
-using ThemisEngine.Enums;
+using ThemisEngine.EngineUtil;
+using ThemisEngine.Interfaces;
+using ThemisEngine.StackUtil;
 
 namespace HoleGame.Spaces.EndScreen
 {
@@ -23,7 +25,7 @@ namespace HoleGame.Spaces.EndScreen
             AddControl(t);
 
             var b = new Button("That's cool");
-            b.Stack(t, stackDir.goDown, 0.5f, 15);
+            b.Stack(t, StackDir.goDown, 0.5f, 15);
             b.Click += (a, b) => engine.EngineState.NextActiveSpace = SpaceIDs.Nexus;
             AddControl(b);
         }

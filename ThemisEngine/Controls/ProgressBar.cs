@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using ThemisEngine.Drawing;
+using ThemisEngine.Interfaces;
 
 namespace ThemisEngine.Controls
 {

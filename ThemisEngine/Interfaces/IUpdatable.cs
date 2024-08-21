@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 
-namespace ThemisEngine
+namespace ThemisEngine.Interfaces
 {
     public interface IUpdatable
     {

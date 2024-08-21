@@ -2,9 +2,10 @@
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
-using ThemisEngine;
 using ThemisEngine.Controls;
-using ThemisEngine.Enums;
+using ThemisEngine.EngineUtil;
+using ThemisEngine.Interfaces;
+using ThemisEngine.StackUtil;
 
 namespace HoleGame.Spaces.StockMarket
 {
@@ -54,35 +55,35 @@ namespace HoleGame.Spaces.StockMarket
             AddControl(stockName);
 
             var stockPrice = new Text("Price:{0}W", () => stock.GetPrice().ToString());
-            stockPrice.Stack(stockName, stackDir.goDown, 0, margin);
+            stockPrice.Stack(stockName, StackDir.goDown, 0, margin);
             AddControl(stockPrice);
 
             var stockAmount = new Text("Owned:{0}", () => stock.Owned.ToString());
-            stockAmount.Stack(stockPrice, stackDir.goDown, 0, margin);
+            stockAmount.Stack(stockPrice, StackDir.goDown, 0, margin);
             AddControl(stockAmount);
 
             var buyButton = new Button("Buy");
-            buyButton.Stack(stockAmount, stackDir.goDown, 0, margin);
+            buyButton.Stack(stockAmount, StackDir.goDown, 0, margin);
             buyButton.Click += (sender, args) => stock.BuySingleStock();
             AddControl(buyButton);
 
             var sellButton = new Button("Sell");
-            sellButton.Stack(buyButton, stackDir.goRight, 0, margin);
+            sellButton.Stack(buyButton, StackDir.goRight, 0, margin);
             sellButton.Click += (sender, args) => stock.SellSingleStock();
             AddControl(sellButton);
 
             var buyAllButton = new Button("Buy All");
-            buyAllButton.Stack(buyButton, stackDir.goDown, 0, margin);
+            buyAllButton.Stack(buyButton, StackDir.goDown, 0, margin);
             buyAllButton.Click += (a, b) => stock.BuyAllStock();
             AddControl(buyAllButton);
 
             var sellAllButton = new Button("Sell All");
-            sellAllButton.Stack(buyAllButton, stackDir.goDown, 0, margin);
+            sellAllButton.Stack(buyAllButton, StackDir.goDown, 0, margin);
             sellAllButton.Click += (a, b) => stock.SellAllStock();
             AddControl(sellAllButton);
 
             var profitText = new Text("Gain: {0}W", () => stock.Profit.ToString());
-            profitText.Stack(sellAllButton, stackDir.goDown, 0, margin);
+            profitText.Stack(sellAllButton, StackDir.goDown, 0, margin);
             AddControl(profitText);
         }
 

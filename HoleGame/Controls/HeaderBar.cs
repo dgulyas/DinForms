@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using ThemisEngine;
 using ThemisEngine.Controls;
 using ThemisEngine.Drawing;
+using ThemisEngine.EngineUtil;
 
 namespace HoleGame.Controls
 {

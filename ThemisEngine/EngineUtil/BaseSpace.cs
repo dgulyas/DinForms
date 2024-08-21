@@ -1,15 +1,16 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ThemisEngine.Interfaces;
 
-namespace ThemisEngine
+namespace ThemisEngine.EngineUtil
 {
     public class BaseSpace : IUpdatable, IPaintable
     {
         public List<IUpdatable> Updatables = [];
         public List<IPaintable> Drawables = [];
 
-        private List<object> _toRemove = [];
-        private List<object> _toAdd = [];
+        private readonly List<object> _toRemove = [];
+        private readonly List<object> _toAdd = [];
 
         public virtual void Update(GameTime gameTime, Vector2? clickLocation)
         {
@@ -49,12 +50,12 @@ namespace ThemisEngine
             {
                 if (control is IUpdatable)
                 {
-                    Updatables.Remove(control as IUpdatable);
+                    Updatables.Remove((IUpdatable)control);
                 }
 
                 if (control is IPaintable)
                 {
-                    Drawables.Remove(control as IPaintable);
+                    Drawables.Remove((IPaintable)control);
                 }
             }
             _toRemove.Clear();
@@ -63,12 +64,12 @@ namespace ThemisEngine
             {
                 if (control is IUpdatable)
                 {
-                    Updatables.Add(control as IUpdatable);
+                    Updatables.Add((IUpdatable)control);
                 }
 
                 if (control is IPaintable)
                 {
-                    Drawables.Add(control as IPaintable);
+                    Drawables.Add((IPaintable)control);
                 }
             }
             _toAdd.Clear();

@@ -5,6 +5,8 @@ using System;
 using ThemisEngine;
 using ThemisEngine.Controls;
 using ThemisEngine.Drawing;
+using ThemisEngine.EngineUtil;
+using ThemisEngine.Interfaces;
 
 namespace HoleGame.Spaces.BirthRoom
 {

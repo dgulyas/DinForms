@@ -1,7 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
-using ThemisEngine.Enums;
 
-namespace ThemisEngine
+namespace ThemisEngine.StackUtil
 {
     public static class Stacker
     {
@@ -24,38 +23,38 @@ namespace ThemisEngine
         /// relative = 1
         /// AAAAAAA           or       A
         ///       B                BBBBB
-        public static void Stack(this IStackable B, IStackable A, stackDir dir, float relative, int margin)
+        public static void Stack(this IStackable B, IStackable A, StackDir dir, float relative, int margin)
         {
-            if(relative < 0 || relative > 1)
+            if (relative < 0 || relative > 1)
             {
-                throw new System.Exception($"Relative is outside 0-1: {relative}");
+                throw new Exception($"Relative is outside 0-1: {relative}");
             }
 
             var aRect = A.GetRect();
             var bRect = B.GetRect();
 
-            if (dir == stackDir.goDown)
+            if (dir == StackDir.goDown)
             {
                 var newY = aRect.Bottom + margin;
-                var newX = aRect.X + (relative * aRect.Width) - relative * bRect.Width;
+                var newX = aRect.X + relative * aRect.Width - relative * bRect.Width;
                 B.SetLocation((int)newX, newY);
             }
-            else if (dir == stackDir.goUp)
+            else if (dir == StackDir.goUp)
             {
                 var newY = aRect.Top + margin + bRect.Height;
-                var newX = aRect.X + (relative * aRect.Width) - relative * bRect.Width;
+                var newX = aRect.X + relative * aRect.Width - relative * bRect.Width;
                 B.SetLocation((int)newX, newY);
             }
-            else if (dir == stackDir.goRight)
+            else if (dir == StackDir.goRight)
             {
                 var newX = aRect.Right + margin;
-                var newY = aRect.Y + (relative * aRect.Height) - relative * bRect.Height;
+                var newY = aRect.Y + relative * aRect.Height - relative * bRect.Height;
                 B.SetLocation(newX, (int)newY);
             }
-            else if (dir == stackDir.goLeft)
+            else if (dir == StackDir.goLeft)
             {
                 var newX = aRect.Left + margin + bRect.Width;
-                var newY = aRect.Y + (relative * aRect.Height) - relative * bRect.Height;
+                var newY = aRect.Y + relative * aRect.Height - relative * bRect.Height;
                 B.SetLocation(newX, (int)newY);
             }
         }
@@ -73,8 +72,8 @@ namespace ThemisEngine
         public static void StackInteriorPointRelative(this IStackable B, Vector2 point, float xRelative, float yRelation)
         {
             var rect = B.GetRect();
-            var newX = point.X - (xRelative * rect.Width);
-            var newY = point.Y - (yRelation * rect.Height);
+            var newX = point.X - xRelative * rect.Width;
+            var newY = point.Y - yRelation * rect.Height;
             B.SetLocation((int)newX, (int)newY);
         }
 
@@ -108,7 +107,7 @@ namespace ThemisEngine
         /// <param name="bottom">How far the point should be below the bottom of B. Can't be used with top.</param>
         public static void StackPointInt(this IStackable B, Vector2 p, int? left = null, int? right = null, int? top = null, int? bottom = null)
         {
-            if(left.HasValue && right.HasValue)
+            if (left.HasValue && right.HasValue)
             {
                 throw new Exception("Can't use both left and right arguments");
             }

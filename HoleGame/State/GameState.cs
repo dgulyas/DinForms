@@ -9,10 +9,5 @@ namespace HoleGame.State
     public class GameState
     {
         public int Worth { get; set; }
-
-        public GameState()
-        {
-            Worth = 0;
-        }
     }
 }

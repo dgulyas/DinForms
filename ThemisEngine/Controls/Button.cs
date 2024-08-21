@@ -1,5 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ThemisEngine.Interfaces;
+using ThemisEngine.StackUtil;
 
 namespace ThemisEngine.Controls
 {

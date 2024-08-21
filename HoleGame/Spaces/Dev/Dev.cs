@@ -1,5 +1,6 @@
-﻿using ThemisEngine;
-using ThemisEngine.Controls;
+﻿using ThemisEngine.Controls;
+using ThemisEngine.EngineUtil;
+using ThemisEngine.Interfaces;
 
 //Space for development and testing things
 

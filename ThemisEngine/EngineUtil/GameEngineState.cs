@@ -1,4 +1,6 @@
-﻿namespace ThemisEngine
+﻿using ThemisEngine.Interfaces;
+
+namespace ThemisEngine.EngineUtil
 {
     public class GameEngineState
     {

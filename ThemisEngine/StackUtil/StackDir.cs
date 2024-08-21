@@ -1,6 +1,6 @@
-﻿namespace ThemisEngine.Enums
+﻿namespace ThemisEngine.StackUtil
 {
-    public enum stackDir
+    public enum StackDir
     {
         goUp,
         goDown,

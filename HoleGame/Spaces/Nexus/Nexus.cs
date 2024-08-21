@@ -4,7 +4,9 @@ using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using ThemisEngine;
 using ThemisEngine.Controls;
-using ThemisEngine.Enums;
+using ThemisEngine.EngineUtil;
+using ThemisEngine.Interfaces;
+using ThemisEngine.StackUtil;
 
 namespace HoleGame.Spaces.Nexus
 {
@@ -74,11 +76,11 @@ namespace HoleGame.Spaces.Nexus
                 var button = new Button(space.SpaceTitle);
                 if(prevButton == null)
                 {
-                    button.Stack(spacesHeadingText, stackDir.goDown, 0f, 20);
+                    button.Stack(spacesHeadingText, StackDir.goDown, 0f, 20);
                 }
                 else
                 {
-                    button.Stack(prevButton, stackDir.goRight, 0f, 20);
+                    button.Stack(prevButton, StackDir.goRight, 0f, 20);
                 }
 
                 button.Click += (a, b) => engine.EngineState.NextActiveSpace = space.ID;

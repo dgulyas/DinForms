@@ -5,5 +5,7 @@ Nexus:
 	Add button "Extrapolate Wisdom: {cost}W" that opens up another space.
 
 General:
+	There should be a top level space that contains all others.
+
 
 Growth:

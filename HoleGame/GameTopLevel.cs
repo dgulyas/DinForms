@@ -13,14 +13,12 @@ using ThemisEngine;
 using ThemisEngine.EngineUtil;
 
 namespace HoleGame
-{ //TODO: Maybe I want to have a menu implemented here, where it's drawn over the current space?
+{
     public class GameTopLevel : Game
     {
         private SpriteBatch _spriteBatch;
         private readonly GraphicsDeviceManager _graphics;
         private Engine _engine;
-
-        private MouseState _previousMouseState;
 
         public GameTopLevel()
         {

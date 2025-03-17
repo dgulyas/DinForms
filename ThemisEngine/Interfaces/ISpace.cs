@@ -1,13 +1,16 @@
-﻿using ThemisEngine.EngineUtil;
+﻿// using ThemisEngine.EngineUtil;
 
-namespace ThemisEngine.Interfaces
-{
-    public interface ISpace : IPaintable, IUpdatable
-    {
-        string SpaceTitle { get; }
+// namespace ThemisEngine.Interfaces
+// {
 
-        string ID { get; set; }
+//     //What is the difference between this and BaseSpace?
+//     public interface ISpace : IPaintable, IUpdatable
+//     {
+//         string SpaceTitle { get; }
 
-        void Initialize(Engine engine);
-    }
-}
+//         //TODO: Is this needed?
+//         string ID { get; }
+
+//         void Initialize(Engine engine);
+//     }
+// }

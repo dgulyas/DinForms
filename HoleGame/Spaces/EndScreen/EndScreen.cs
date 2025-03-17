@@ -7,10 +7,10 @@ using ThemisEngine.StackUtil;
 
 namespace HoleGame.Spaces.EndScreen
 {
-    internal class EndScreen : BaseSpace, ISpace
+    internal class EndScreen : BaseSpace
     {
-        public string SpaceTitle { get; set; }
-        public string ID { get; set; }
+        public override string SpaceTitle { get; set; }
+        public override string ID { get; set; }
 
         private Engine _engine;
 

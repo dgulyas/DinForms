@@ -22,7 +22,9 @@ namespace HoleGame
 
         public GameTopLevel()
         {
-            _engine = new Engine("Nexus");
+            var space = new Nexus();
+
+            _engine = new Engine(space);
 
             _graphics = new GraphicsDeviceManager(this);
 
@@ -71,15 +73,15 @@ namespace HoleGame
 
         private void CreateSpaces()
         {
-            _engine.AddSpace(new BirthRoom());
-            _engine.AddSpace(new StockMarket());
-            _engine.AddSpace(new Garden());
-            _engine.AddSpace(new Flip());
-            _engine.AddSpace(new Dev());
+            _engine.TopSpace.AddSpace(new BirthRoom());
+            _engine.TopSpace.AddSpace(new StockMarket());
+            _engine.TopSpace.AddSpace(new Garden());
+            _engine.TopSpace.AddSpace(new Flip());
+            _engine.TopSpace.AddSpace(new Dev());
 
             //All spaces with buttons leading to them must come before Nexus.
-            _engine.AddSpace(new Nexus());
-            _engine.AddSpace(new EndScreen());
+            _engine.TopSpace.AddSpace(new Nexus());
+            _engine.TopSpace.AddSpace(new EndScreen());
         }
 
     }

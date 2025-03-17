@@ -6,12 +6,12 @@ using ThemisEngine.Interfaces;
 
 namespace HoleGame.Spaces.Garden
 {
-    internal class Garden : BaseSpace, ISpace
+    internal class Garden : BaseSpace
     {
-        public string SpaceTitle { get; set; }
-        public string ID { get; set; }
+        public override string SpaceTitle { get; set; }
+        public override string ID { get; set; }
 
-    public void Initialize(Engine engine)
+        public void Initialize(Engine engine)
         {
             SpaceTitle = "Growth";
             ID = SpaceIDs.Garden;

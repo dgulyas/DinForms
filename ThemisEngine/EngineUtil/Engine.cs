@@ -8,35 +8,16 @@ namespace ThemisEngine.EngineUtil
     public class Engine
     {
         private MouseState _previousMouseState;
-        public GameEngineState EngineState;
+        public BaseSpace TopSpace;
 
-        public Engine(string initialSpaceID)
+        public Engine(BaseSpace topSpace)
         {
-            EngineState = new GameEngineState
-            {
-                ActiveSpace = initialSpaceID
-            };
+            TopSpace = topSpace;
         }
 
         public void Update(GameTime gameTime)
         {
-            foreach (var space in EngineState.Spaces.Values)
-            {
-                if (space.ID == EngineState.ActiveSpace)
-                {
-                    space.Update(gameTime, GetClickLocation());
-                }
-                else
-                {
-                    space.Update(gameTime, null);
-                }
-            }
-            if (EngineState.NextActiveSpace != null)
-            {
-                EngineState.ActiveSpace = EngineState.NextActiveSpace;
-                EngineState.NextActiveSpace = null;
-            }
-
+            TopSpace.Update(gameTime, GetClickLocation());
         }
 
         private Vector2? GetClickLocation()
@@ -55,15 +36,16 @@ namespace ThemisEngine.EngineUtil
         public void Draw(SpriteBatch spriteBatch)
         {
             spriteBatch.Begin();
-            EngineState.Spaces[EngineState.ActiveSpace].Draw(spriteBatch);
+            TopSpace.Draw(spriteBatch);
             spriteBatch.End();
         }
 
-        public void AddSpace(ISpace space, string? ID = null)
-        {
-            space.Initialize(this);
-            space.ID = ID ?? space.ID;
-            EngineState.Spaces.Add(space.ID, space);
-        }
+        //TODO: I think the space needs to get the engine reference??
+        // public void AddSpace(ISpace space, string? ID = null)
+        // {
+        //     space.Initialize(this);
+        //     space.ID = ID ?? space.ID;
+        //     EngineState.Spaces.Add(space.ID, space);
+        // }
     }
 }

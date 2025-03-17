@@ -1,35 +1,64 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ThemisEngine.Interfaces;
+using ThemisEngine.Extensions;
 
 namespace ThemisEngine.EngineUtil
 {
-    public class BaseSpace : IUpdatable, IPaintable
+    public abstract class BaseSpace : IUpdatable, IPaintable
     {
+        public abstract string SpaceTitle { get; set; }
+        public abstract string ID { get; set; }
+
+
         public List<IUpdatable> Updatables = [];
         public List<IPaintable> Drawables = [];
 
-        public bool Hidden = false;
+        //Hidden determines if it's drawn or not
+        public bool Hidden = true;
+
+        //Paused determines if it's updated or not
+        public bool Paused = false;
 
         //The area that the space covers. Used for deciding if the click was inside the space.
         public Rectangle Area = new Rectangle(0,0,(int)Resources.ScreenSize.X, (int)Resources.ScreenSize.Y);
 
-        public List<BaseSpace> Spaces = new List<BaseSpace>();
+        public LinkedList<BaseSpace> Spaces = new LinkedList<BaseSpace>();
 
         private readonly List<object> _toRemove = [];
         private readonly List<object> _toAdd = [];
 
+        public void AddSpace(BaseSpace space)
+        {
+            Spaces.AddLast(space);
+        }
+
+        public void RemoveSpace(BaseSpace space)
+        {
+            Spaces.Remove(space);
+        }
+
+        public void MoveSpaceToTop(BaseSpace space)
+        {
+            Spaces.Remove(space);
+            Spaces.AddLast(space);
+        }
+
         public virtual void Update(GameTime gameTime, Vector2? clickLocation)
         {   
+            if(Paused){
+                return;
+            }
+
             var cl = Hidden ? null : clickLocation;
             UpdateControlLists();
 
-            for (int i = 0; i < Spaces.Count; i++){
-                Spaces[i].Update(gameTime, cl);
-                if(Spaces[i].ContainsClick(cl)){
+            Spaces.ForEach(s => {
+                s.Update(gameTime, cl);
+                if(s.ContainsClick(cl)){
                     cl = null;
                 }
-            }
+            }, true);
 
             Updatables.ForEach(u => u.Update(gameTime, cl)); 
             UpdateControlLists();
@@ -37,7 +66,8 @@ namespace ThemisEngine.EngineUtil
 
         public virtual void Draw(SpriteBatch sb)
         {
-            if(!Hidden){
+            if(!Hidden)
+            {
                 Drawables.ForEach(d => d.Draw(sb));
                 Spaces.ForEach(s => s.Draw(sb));
             }
@@ -63,7 +93,8 @@ namespace ThemisEngine.EngineUtil
             _toRemove.AddRange(controls);
         }
 
-        public bool ContainsClick(Vector2? clickLocation){
+        public bool ContainsClick(Vector2? clickLocation)
+        {
             return !Hidden && clickLocation.HasValue && Area.Contains(clickLocation.Value);
         }
 

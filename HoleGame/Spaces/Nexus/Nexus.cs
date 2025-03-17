@@ -5,15 +5,14 @@ using System.Collections.Generic;
 using ThemisEngine;
 using ThemisEngine.Controls;
 using ThemisEngine.EngineUtil;
-using ThemisEngine.Interfaces;
 using ThemisEngine.StackUtil;
 
 namespace HoleGame.Spaces.Nexus
 {
-    public class Nexus : BaseSpace, ISpace
+    public class Nexus : BaseSpace
     {
-        public string SpaceTitle { get; set; }
-        public string ID { get; set; }
+        public override string SpaceTitle { get; set; }
+        public override string ID { get; set; }
 
         //private MessageBox _mb;
 
@@ -71,7 +70,7 @@ namespace HoleGame.Spaces.Nexus
             Button prevButton = null;
             foreach (var spaceID in spacesWithButtons)
             {
-                var space = engine.EngineState.Spaces[spaceID];
+                var space = engine.TopSpace.Spaces[spaceID];
 
                 var button = new Button(space.SpaceTitle);
                 if(prevButton == null)

@@ -9,10 +9,10 @@ using ThemisEngine.Interfaces;
 
 namespace HoleGame.Spaces.Garden
 {
-    internal class Flip : BaseSpace, ISpace
+    internal class Flip : BaseSpace
     {
-        public string SpaceTitle { get; set; }
-        public string ID { get; set; }
+        public override string SpaceTitle { get; set; }
+        public override string ID { get; set; }
 
         private Random _rand = new Random();
         private bool _flipResult = true;

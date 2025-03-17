@@ -10,10 +10,10 @@ using ThemisEngine.Interfaces;
 
 namespace HoleGame.Spaces.BirthRoom
 {
-    public class BirthRoom : BaseSpace, ISpace
+    public class BirthRoom : BaseSpace
     {
-        public string SpaceTitle { get; set; }
-        public string ID { get; set; }
+        public override string SpaceTitle { get; set; }
+        public override string ID { get; set; }
 
         private Button _buyMotherButton;
 

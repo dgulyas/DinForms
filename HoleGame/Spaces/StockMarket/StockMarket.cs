@@ -4,15 +4,14 @@ using System;
 using System.Collections.Generic;
 using ThemisEngine.Controls;
 using ThemisEngine.EngineUtil;
-using ThemisEngine.Interfaces;
 using ThemisEngine.StackUtil;
 
 namespace HoleGame.Spaces.StockMarket
 {
-    public class StockMarket : BaseSpace, ISpace
+    public class StockMarket : BaseSpace
     {
-        public string SpaceTitle { get; set; }
-        public string ID { get; set; }
+        public override string SpaceTitle { get; set; }
+        public override string ID { get; set; }
 
         List<Stock> _stocks;
 

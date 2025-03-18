@@ -1,14 +1,15 @@
-﻿using HoleGame.Spaces.BirthRoom;
-using HoleGame.Spaces.Dev;
-using HoleGame.Spaces.EndScreen;
-using HoleGame.Spaces.Garden;
-using HoleGame.Spaces.Nexus;
-using HoleGame.Spaces.StockMarket;
+﻿// using HoleGame.Spaces.BirthRoom;
+// using HoleGame.Spaces.Dev;
+// using HoleGame.Spaces.EndScreen;
+// using HoleGame.Spaces.Garden;
+// using HoleGame.Spaces.Nexus;
+// using HoleGame.Spaces.StockMarket;
+using HoleGame.Spaces.TopLevel;
 using HoleGame.State;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
-using System.Collections.Generic;
+// using Microsoft.Xna.Framework.Input;
+// using System.Collections.Generic;
 using ThemisEngine;
 using ThemisEngine.EngineUtil;
 
@@ -22,7 +23,9 @@ namespace HoleGame
 
         public GameTopLevel()
         {
-            var space = new Nexus();
+            var space = new TopLevel();
+            space.Hidden = false;
+            space.Initialize(null);
 
             _engine = new Engine(space);
 
@@ -73,15 +76,15 @@ namespace HoleGame
 
         private void CreateSpaces()
         {
-            _engine.TopSpace.AddSpace(new BirthRoom());
-            _engine.TopSpace.AddSpace(new StockMarket());
-            _engine.TopSpace.AddSpace(new Garden());
-            _engine.TopSpace.AddSpace(new Flip());
-            _engine.TopSpace.AddSpace(new Dev());
+            // _engine.TopSpace.AddSpace(new BirthRoom());
+            // _engine.TopSpace.AddSpace(new StockMarket());
+            // _engine.TopSpace.AddSpace(new Garden());
+            // _engine.TopSpace.AddSpace(new Flip());
+            // _engine.TopSpace.AddSpace(new Dev());
 
-            //All spaces with buttons leading to them must come before Nexus.
-            _engine.TopSpace.AddSpace(new Nexus());
-            _engine.TopSpace.AddSpace(new EndScreen());
+            // //All spaces with buttons leading to them must come before Nexus.
+            // _engine.TopSpace.AddSpace(new Nexus());
+            // _engine.TopSpace.AddSpace(new EndScreen());
         }
 
     }

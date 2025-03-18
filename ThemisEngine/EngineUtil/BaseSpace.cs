@@ -7,15 +7,18 @@ namespace ThemisEngine.EngineUtil
 {
     public abstract class BaseSpace : IUpdatable, IPaintable
     {
+        //TODO: Probably don't need space title
         public abstract string SpaceTitle { get; set; }
         public abstract string ID { get; set; }
+
+        public abstract void Initialize(Action<string> navAction);
 
 
         public List<IUpdatable> Updatables = [];
         public List<IPaintable> Drawables = [];
 
         //Hidden determines if it's drawn or not
-        public bool Hidden = true;
+        public bool Hidden = false;
 
         //Paused determines if it's updated or not
         public bool Paused = false;
@@ -44,6 +47,10 @@ namespace ThemisEngine.EngineUtil
             Spaces.AddLast(space);
         }
 
+        public BaseSpace GetSpaceByID(string ID){
+            return Spaces.First(s => s.ID == ID);
+        }
+
         public virtual void Update(GameTime gameTime, Vector2? clickLocation)
         {   
             if(Paused){
@@ -56,9 +63,10 @@ namespace ThemisEngine.EngineUtil
             Spaces.ForEach(s => {
                 s.Update(gameTime, cl);
                 if(s.ContainsClick(cl)){
+                    MoveSpaceToTop(s);
                     cl = null;
                 }
-            }, true);
+            }, true); //Iterate backwards
 
             Updatables.ForEach(u => u.Update(gameTime, cl)); 
             UpdateControlLists();
@@ -127,6 +135,13 @@ namespace ThemisEngine.EngineUtil
                 }
             }
             _toAdd.Clear();
+        }
+
+        public void NavFunction(string ID)
+        {
+            var space = GetSpaceByID(ID);
+            space.Hidden = false;
+            MoveSpaceToTop(GetSpaceByID(ID)); 
         }
 
     }

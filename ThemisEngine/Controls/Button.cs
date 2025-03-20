@@ -45,16 +45,16 @@ namespace ThemisEngine.Controls
 
         public void Update(GameTime gameTime, Vector2? clickLocation)
         {
-            if (Visible && clickLocation.HasValue && ContainsPoint(clickLocation.Value))
+            if (Visible && clickLocation.HasValue && Rect.Contains(clickLocation.Value))
             {
                 Click?.Invoke(null, EventArgs.Empty);
             }
         }
 
-        public bool ContainsPoint(Vector2 point)
-        {
-            return Visible && Rect.Contains(point);
-        }
+        // public bool ContainsPoint(Vector2 point)
+        // {
+        //     return Visible && Rect.Contains(point);
+        // }
 
         public void Draw(SpriteBatch sb)
         {

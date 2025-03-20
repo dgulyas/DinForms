@@ -4,6 +4,7 @@
 // using HoleGame.Spaces.Garden;
 // using HoleGame.Spaces.Nexus;
 // using HoleGame.Spaces.StockMarket;
+using HoleGame.Spaces.BasicWindows;
 using HoleGame.Spaces.TopLevel;
 using HoleGame.State;
 using Microsoft.Xna.Framework;
@@ -23,17 +24,13 @@ namespace HoleGame
 
         public GameTopLevel()
         {
-            var space = new TopLevel();
-            space.Hidden = false;
-            space.Initialize(null);
-
+            var space = new TopSpace();
             _engine = new Engine(space);
 
             _graphics = new GraphicsDeviceManager(this);
 
-
-            GS.GState = new GameState();
-            GS.GState.Worth += 100;
+            // GS.GState = new GameState();
+            // GS.GState.Worth += 100;
         }
 
         protected override void Initialize()
@@ -55,7 +52,8 @@ namespace HoleGame
             Content.RootDirectory = "GameAssets";
             Resources.LoadAssets(Content);
 
-            CreateSpaces();
+            _engine.TopSpace.Initialize();
+            _engine.TopSpace.ID = "TopSpace";
         }
 
         protected override void Update(GameTime gameTime)
@@ -74,18 +72,19 @@ namespace HoleGame
             base.Draw(gameTime);
         }
 
-        private void CreateSpaces()
-        {
-            // _engine.TopSpace.AddSpace(new BirthRoom());
-            // _engine.TopSpace.AddSpace(new StockMarket());
-            // _engine.TopSpace.AddSpace(new Garden());
-            // _engine.TopSpace.AddSpace(new Flip());
-            // _engine.TopSpace.AddSpace(new Dev());
+        // private void CreateSpaces()
+        // {
+        //     var x = new BasicWindow();
+        //     // _engine.TopSpace.AddSpace(new BirthRoom());
+        //     // _engine.TopSpace.AddSpace(new StockMarket());
+        //     // _engine.TopSpace.AddSpace(new Garden());
+        //     // _engine.TopSpace.AddSpace(new Flip());
+        //     // _engine.TopSpace.AddSpace(new Dev());
 
-            // //All spaces with buttons leading to them must come before Nexus.
-            // _engine.TopSpace.AddSpace(new Nexus());
-            // _engine.TopSpace.AddSpace(new EndScreen());
-        }
+        //     // //All spaces with buttons leading to them must come before Nexus.
+        //     // _engine.TopSpace.AddSpace(new Nexus());
+        //     // _engine.TopSpace.AddSpace(new EndScreen());
+        // }
 
     }
 }

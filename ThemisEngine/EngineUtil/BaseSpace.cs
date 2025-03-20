@@ -16,9 +16,6 @@ namespace ThemisEngine.EngineUtil
         // child space collection.
         protected BaseSpace _parent;
 
-        public List<IUpdatable> Updatables = [];
-        public List<IPaintable> Drawables = [];
-
         // Hidden determines if it's drawn or not
         public bool Hidden = false;
 
@@ -30,21 +27,26 @@ namespace ThemisEngine.EngineUtil
         public Rectangle Area = new Rectangle(0,0,(int)Resources.ScreenSize.X, (int)Resources.ScreenSize.Y);
 
         // The spaces contained within this space
-        public LinkedList<BaseSpace> ChildSpaces = new LinkedList<BaseSpace>();
+        private LinkedList<BaseSpace> _childSpaces = new LinkedList<BaseSpace>();
+
+        // A control can be in both of the following lists.
+        private List<IUpdatable> _updatables = [];
+        private List<IPaintable> _drawables = [];
 
         // Controls can add and remove controls during their update call
         // so to avoid modifying the list of controls while we're iterating through
-        // it, we keep a list of the changes and add/remove controls afterwards
+        // it, we keep a list of the changes and add/remove controls updates
+        // are done.
         private readonly List<object> _removedControls = [];
         private readonly List<object> _addedControls = [];
 
-        //Not sure if we need a _addedSpaces
+        // Not sure if we need an _addedSpaces
         private readonly List<BaseSpace> _removedSpaces = [];
 
         public void AddChildSpace(BaseSpace space)
         {
             space._parent = this;
-            ChildSpaces.AddLast(space);
+            _childSpaces.AddLast(space);
         }
 
         public void RemoveChildSpace(BaseSpace space)
@@ -54,12 +56,12 @@ namespace ThemisEngine.EngineUtil
 
         public void MoveChildSpaceToTop(BaseSpace space)
         {
-            ChildSpaces.Remove(space);
-            ChildSpaces.AddLast(space);
+            _childSpaces.Remove(space);
+            _childSpaces.AddLast(space);
         }
 
         public BaseSpace GetSpaceByID(string ID){
-            return ChildSpaces.First(s => s.ID == ID);
+            return _childSpaces.First(s => s.ID == ID);
         }
 
         public void DeleteSpace(){
@@ -76,7 +78,7 @@ namespace ThemisEngine.EngineUtil
             UpdateControlLists();
 
             // Iterate backwards, checking from the top of the pile to the bottom
-            ChildSpaces.ForEach(s => {
+            _childSpaces.ForEach(s => {
                 s.Update(gameTime, cl);
                 if(s.ContainsClick(cl)){
                     MoveChildSpaceToTop(s);
@@ -84,7 +86,7 @@ namespace ThemisEngine.EngineUtil
                 }
             }, true);
 
-            Updatables.ForEach(u => u.Update(gameTime, cl)); 
+            _updatables.ForEach(u => u.Update(gameTime, cl)); 
             UpdateControlLists();
         }
 
@@ -92,10 +94,10 @@ namespace ThemisEngine.EngineUtil
         {
             if(!Hidden)
             {
-                Drawables.ForEach(d => d.Draw(sb));
+                _drawables.ForEach(d => d.Draw(sb));
 
                 // Iterate forwards, drawing from the bottom of the pile to the top
-                ChildSpaces.ForEach(s => s.Draw(sb));
+                _childSpaces.ForEach(s => s.Draw(sb));
             }
         }
 
@@ -130,12 +132,12 @@ namespace ThemisEngine.EngineUtil
             {
                 if (control is IUpdatable)
                 {
-                    Updatables.Remove((IUpdatable)control);
+                    _updatables.Remove((IUpdatable)control);
                 }
 
                 if (control is IPaintable)
                 {
-                    Drawables.Remove((IPaintable)control);
+                    _drawables.Remove((IPaintable)control);
                 }
             }
             _removedControls.Clear();
@@ -144,28 +146,21 @@ namespace ThemisEngine.EngineUtil
             {
                 if (control is IUpdatable)
                 {
-                    Updatables.Add((IUpdatable)control);
+                    _updatables.Add((IUpdatable)control);
                 }
 
                 if (control is IPaintable)
                 {
-                    Drawables.Add((IPaintable)control);
+                    _drawables.Add((IPaintable)control);
                 }
             }
             _addedControls.Clear();
 
             foreach(var space in _removedSpaces){
-                ChildSpaces.Remove(space);
+                _childSpaces.Remove(space);
             }
             _removedSpaces.Clear();
         }
-
-        // public void NavFunction(string ID)
-        // {
-        //     var space = GetSpaceByID(ID);
-        //     space.Hidden = false;
-        //     MoveSpaceToTop(GetSpaceByID(ID));
-        // }
 
     }
 }

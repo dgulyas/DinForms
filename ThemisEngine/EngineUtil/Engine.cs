@@ -39,12 +39,5 @@ namespace ThemisEngine.EngineUtil
             spriteBatch.End();
         }
 
-        //TODO: I think the space needs to get the engine reference??
-        // public void AddSpace(ISpace space, string? ID = null)
-        // {
-        //     space.Initialize(this);
-        //     space.ID = ID ?? space.ID;
-        //     EngineState.Spaces.Add(space.ID, space);
-        // }
     }
 }

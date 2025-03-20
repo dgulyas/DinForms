@@ -5,7 +5,7 @@ namespace ThemisEngine.StackUtil
     public static class Stacker
     {
         /// <summary>
-        /// Starting at the location of A, go margin distance in the dir direction and positon B,
+        /// Starting at the location of A, go margin distance in the dir direction and position B,
         /// shifting it orthogonally according to relative.
         /// </summary>
         /// <param name="A">The already positioned control</param>
@@ -69,6 +69,14 @@ namespace ThemisEngine.StackUtil
         /// <param name="point">The point</param>
         /// <param name="xRelative">How far along the width the point should be</param>
         /// <param name="yRelation">How far along the height the point should be</param>
+        /// 
+        /// xRelative = 0.5
+        /// yRelative = 0.25
+        /// The point is -
+        /// ---------
+        /// |   -   |
+        /// |       |
+        /// ---------
         public static void StackInteriorPointRelative(this IStackable B, Vector2 point, float xRelative, float yRelation)
         {
             var rect = B.GetRect();
@@ -113,7 +121,7 @@ namespace ThemisEngine.StackUtil
             }
             if (top.HasValue && bottom.HasValue)
             {
-                throw new Exception("Can't use both left and right arguments");
+                throw new Exception("Can't use both top and bottom arguments");
             }
 
             var rect = B.GetRect();

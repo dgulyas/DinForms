@@ -3,6 +3,7 @@
         "Drawables",
         "Lucon",
         "Paintable",
+        "Stackable",
         "Updatables",
         "Updateable"
     ]

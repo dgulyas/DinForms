@@ -1,9 +1,8 @@
-using System;
 using ThemisEngine.EngineUtil;
 using ThemisEngine.Drawing;
 using Microsoft.Xna.Framework;
 using ThemisEngine.Controls;
-using HoleGame.Content;
+using ThemisEngine.StackUtil;
 
 namespace HoleGame.Spaces.BasicWindows
 {
@@ -12,7 +11,7 @@ namespace HoleGame.Spaces.BasicWindows
         public Color BackgroundColor;
         public Color BorderColor;
 
-        public override string ID { get => spaceTitle; set => spaceTitle = value; }
+        public override string ID { get => id; set => id = value; }
 
         public override void Initialize()
         {
@@ -20,15 +19,14 @@ namespace HoleGame.Spaces.BasicWindows
             AddControl(box);
             MakeBorder();
 
-            var button = new Button("Close", Area.Center.ToVector2());
+            var button = new Button("x");
+            button.StackPointInt(new Vector2(Area.Right, Area.Top), right: 8, top: 8);
             button.Click  += (sender, args) => DeleteSpace();
             AddControl(button);
-
         }
 
-        private void MakeBorder(){
-            var borderSize = 8;
-
+        private void MakeBorder(int borderSize = 8)
+        {
             var box = new Box(new Rectangle(Area.Left, Area.Top, Area.Width, borderSize + 30), BorderColor);
             AddControl(box);
             box = new Box(new Rectangle(Area.Left, Area.Top, borderSize, Area.Height), BorderColor);
@@ -39,13 +37,7 @@ namespace HoleGame.Spaces.BasicWindows
             AddControl(box);
         }
 
-        private string spaceTitle;
         private string id;
-
-        private Action<string> NavAction;
-
-
-
         
     }
 }

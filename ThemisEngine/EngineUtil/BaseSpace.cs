@@ -5,6 +5,10 @@ using ThemisEngine.Extensions;
 
 namespace ThemisEngine.EngineUtil
 {
+    // TODO: I think the controls in a space are still relative to the overall screen
+    // not the space they're in. So moving a space won't move the controls?
+    // Need to add spaceOffset to the Draw function?
+    // Yes, I think that works. Then spaces in spaces will work.
     public abstract class BaseSpace : IUpdatable, IPaintable
     {
         public abstract string ID { get; set; }
@@ -35,7 +39,7 @@ namespace ThemisEngine.EngineUtil
 
         // Controls can add and remove controls during their update call
         // so to avoid modifying the list of controls while we're iterating through
-        // it, we keep a list of the changes and add/remove controls updates
+        // it, we keep a list of the changes and add/remove controls after updates
         // are done.
         private readonly List<object> _removedControls = [];
         private readonly List<object> _addedControls = [];

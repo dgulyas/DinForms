@@ -1,5 +1,3 @@
-using System;
-using HoleGame.Content;
 using HoleGame.Spaces.BasicWindows;
 using Microsoft.Xna.Framework;
 using ThemisEngine.EngineUtil;
@@ -16,6 +14,9 @@ namespace HoleGame.Spaces.TopLevel
 
         public override void Initialize()
         {
+            //Colors.Frame = Color.White;
+            //Colors.Background = Color.White;
+
             Hidden = false;
 
             for(int i = 1; i < 7; i++){
@@ -28,8 +29,8 @@ namespace HoleGame.Spaces.TopLevel
             
             var win = new BasicWindow
             {
-                BorderColor = ColorScheme.Frame,
-                BackgroundColor = ColorScheme.Background,
+                BorderColor = Colors.Frame,
+                BackgroundColor = Colors.Background,
                 Area = new Rectangle(offset*80,offset*80,600,600),
                 ID = offset.ToString()
             };

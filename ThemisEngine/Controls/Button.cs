@@ -51,11 +51,6 @@ namespace ThemisEngine.Controls
             }
         }
 
-        // public bool ContainsPoint(Vector2 point)
-        // {
-        //     return Visible && Rect.Contains(point);
-        // }
-
         public void Draw(SpriteBatch sb)
         {
             if (!Visible) return;

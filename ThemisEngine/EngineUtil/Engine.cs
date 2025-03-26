@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Input;
 
 namespace ThemisEngine.EngineUtil
 {
+    //TODO: Can the engine inherit from Game, instead of a class in the user made game project?
     public class Engine
     {
         private MouseState _previousMouseState;

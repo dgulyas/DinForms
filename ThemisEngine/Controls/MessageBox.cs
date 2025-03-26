@@ -1,4 +1,7 @@
-﻿// using Microsoft.Xna.Framework;
+﻿// This can be rewritten as be a space. 
+
+
+// using Microsoft.Xna.Framework;
 // using ThemisEngine.Drawing;
 // using ThemisEngine.EngineUtil;
 
@@ -23,9 +26,8 @@
 //             var okButton = new Button("Ok", new Vector2(0, text.Bottom + 10));
 //             okButton.Click += (a, b) => RemoveControls(_controls);
 //             okButton.CenterHorizontally(horCenter);
-//             _controls.Add(okButton);
+//             _controls.Add(okButton); 
 
-//             //TODO: Make both text and buttons have the same interface for getting size.
 //             var maxWidth = text.TextSize.X > okButton.Rect.Width ? text.TextSize.X : okButton.Rect.Width;
 //             var boxWidth = (int)maxWidth + xBorder * 2;
 //             var boxHeight = (int)(okButton.Rect.Bottom - text.Position.Y) + 2 * yBorder;

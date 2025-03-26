@@ -4,6 +4,7 @@
         "Lucon",
         "Paintable",
         "Stackable",
+        "Unclicked",
         "Updatables",
         "Updateable"
     ]

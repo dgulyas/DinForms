@@ -23,6 +23,10 @@ namespace HoleGame.Spaces.BasicWindows
             button.StackPointInt(new Vector2(Area.Right, Area.Top), right: 8, top: 8);
             button.Click  += (sender, args) => DeleteSpace();
             AddControl(button);
+
+            var bb = new BouncingBall();
+            bb.Initialize(new Vector2(-80,0) + Area.Center.ToVector2(), new Vector2(80,0) + Area.Center.ToVector2());
+            AddControl(bb);
         }
 
         private void MakeBorder(int borderSize = 8)

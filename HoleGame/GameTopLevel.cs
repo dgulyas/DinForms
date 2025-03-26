@@ -4,9 +4,7 @@
 // using HoleGame.Spaces.Garden;
 // using HoleGame.Spaces.Nexus;
 // using HoleGame.Spaces.StockMarket;
-using HoleGame.Spaces.BasicWindows;
 using HoleGame.Spaces.TopLevel;
-using HoleGame.State;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 // using Microsoft.Xna.Framework.Input;

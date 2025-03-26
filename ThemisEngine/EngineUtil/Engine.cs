@@ -4,20 +4,47 @@ using Microsoft.Xna.Framework.Input;
 
 namespace ThemisEngine.EngineUtil
 {
-    //TODO: Can the engine inherit from Game, instead of a class in the user made game project?
-    public class Engine
+    public class Engine : Game
     {
+        private SpriteBatch _spriteBatch;
+        private readonly GraphicsDeviceManager _graphics;
+
         private MouseState _previousMouseState;
         public BaseSpace TopSpace;
 
         public Engine(BaseSpace topSpace)
         {
             TopSpace = topSpace;
+            _graphics = new GraphicsDeviceManager(this);
         }
 
-        public void Update(GameTime gameTime)
+        protected override void Initialize()
+        {
+            IsMouseVisible = true;
+
+            _graphics.IsFullScreen = false;
+            _graphics.PreferredBackBufferWidth = (int)Resources.ScreenSize.X;
+            _graphics.PreferredBackBufferHeight = (int)Resources.ScreenSize.Y;
+            _graphics.ApplyChanges();
+
+            base.Initialize();
+        }
+
+        protected override void LoadContent()
+        {
+            _spriteBatch = new SpriteBatch(GraphicsDevice);
+
+            Content.RootDirectory = "GameAssets";
+            Resources.LoadAssets(Content);
+
+            TopSpace.Initialize();
+        }
+
+        protected override void Update(GameTime gameTime)
         {
             TopSpace.Update(gameTime, GetClickLocation());
+
+            base.Update(gameTime);
         }
 
         private Vector2? GetClickLocation()
@@ -33,11 +60,16 @@ namespace ThemisEngine.EngineUtil
             return clickLocation;
         }
 
-        public void Draw(SpriteBatch spriteBatch)
+        protected override void Draw(GameTime gameTime)
         {
-            spriteBatch.Begin();
-            TopSpace.Draw(spriteBatch);
-            spriteBatch.End();
+            //TODO: Move color to color scheme class
+            GraphicsDevice.Clear(Colors.DefaultBackgroundColor);
+
+            _spriteBatch.Begin();
+            TopSpace.Draw(_spriteBatch);
+            _spriteBatch.End();
+
+            base.Draw(gameTime);
         }
 
     }

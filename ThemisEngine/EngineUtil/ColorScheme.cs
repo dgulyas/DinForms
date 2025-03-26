@@ -9,6 +9,8 @@ namespace ThemisEngine.EngineUtil
         public static Color Frame = new Color(89, 34, 34);
         public static Color Background = new Color(248, 255, 229);
 
+        public static Color DefaultBackgroundColor = Color.Black;
+
         //User defined colors
         public static Dictionary<string, Color> UD = new Dictionary<string, Color>();
         

@@ -1,4 +1,5 @@
-﻿using HoleGame;
+﻿using HoleGame.Spaces.TopLevel;
+using ThemisEngine.EngineUtil;
 
 namespace MonoTest
 {
@@ -6,8 +7,8 @@ namespace MonoTest
     {
         private static void Main()
         {
-            var game = new GameTopLevel();
-            game.Run();
+            var engine = new Engine(new TopSpace());
+            engine.Run();
         }
 
     }

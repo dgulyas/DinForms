@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ThemisEngine.EngineUtil;
 using ThemisEngine.Interfaces;
 using ThemisEngine.StackUtil;
 
@@ -34,7 +35,7 @@ namespace ThemisEngine.Controls
                 _text = new Text
                 {
                     Font = font == default ? Resources.Font : font,
-                    Color = txtColor == default ? Resources.DefaultBackgroundColor : buttonColor,
+                    Color = txtColor == default ? Colors.DefaultBackgroundColor : buttonColor,
                     TextString = text,
                     Position = GetTextLocation(location),
                 };

@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ThemisEngine.EngineUtil;
 using ThemisEngine.Interfaces;
 
 namespace ThemisEngine.Controls
@@ -48,9 +49,9 @@ namespace ThemisEngine.Controls
             _buttons.ForEach(b => b.Draw(sb));
         }
 
-        public void Update(GameTime gameTime, Vector2? clickLocation)
+        public void Update(GameTime gameTime, MouseInput mouse)
         {
-            _buttons.ForEach(b => b.Update(null, clickLocation));
+            _buttons.ForEach(b => b.Update(null, mouse));
             _currNumberText.Update(null, null);
         }
 

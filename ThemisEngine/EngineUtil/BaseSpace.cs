@@ -72,25 +72,23 @@ namespace ThemisEngine.EngineUtil
             _parent.RemoveChildSpace(this);
         }
 
-        public virtual void Update(GameTime gameTime, Vector2? clickLocation)
+        public virtual void Update(GameTime gameTime, MouseInput mouse)
         {   
             if(Paused){
                 return;
             }
 
-            var cl = Hidden ? null : clickLocation;
             UpdateControlLists();
 
             // Iterate backwards, checking from the top of the pile to the bottom
             _childSpaces.ForEach(s => {
-                s.Update(gameTime, cl);
-                if(s.ContainsClick(cl)){
+                if(mouse.Clicked && !mouse.ClickHandled && s.ContainsClick(mouse.Location)){
                     MoveChildSpaceToTop(s);
-                    cl = null;
                 }
+                s.Update(gameTime, mouse);
             }, true);
 
-            _updatables.ForEach(u => u.Update(gameTime, cl)); 
+            _updatables.ForEach(u => u.Update(gameTime, mouse)); 
             UpdateControlLists();
         }
 

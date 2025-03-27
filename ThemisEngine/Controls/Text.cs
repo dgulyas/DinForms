@@ -76,7 +76,7 @@ namespace ThemisEngine.Controls
             Position.Y = yCoord - TextSize.Y / 2;
         }
 
-        public void Update(GameTime gameTime, Vector2? clickLocation)
+        public void Update(GameTime gameTime, MouseInput mouse)
         {
             if (FormatString != null && FormatValue != null)
             {

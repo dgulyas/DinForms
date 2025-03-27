@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using ThemisEngine.EngineUtil;
 using ThemisEngine.Interfaces;
 
 namespace ThemisEngine.Controls
@@ -28,7 +29,7 @@ namespace ThemisEngine.Controls
             Trigger?.Invoke(null, EventArgs.Empty);
         }
 
-        public void Update(GameTime gameTime, Vector2? clickLocation)
+        public void Update(GameTime gameTime, MouseInput mouse)
         {
             _currentElapsed -= gameTime.ElapsedGameTime.TotalMilliseconds;
             if (_currentElapsed < 0)

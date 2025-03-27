@@ -44,11 +44,12 @@ namespace ThemisEngine.Controls
             }
         }
 
-        public void Update(GameTime gameTime, Vector2? clickLocation)
+        public void Update(GameTime gameTime, MouseInput mouse)
         {
-            if (Visible && clickLocation.HasValue && Rect.Contains(clickLocation.Value))
+            if(Visible && mouse.Clicked && !mouse.ClickHandled && Rect.Contains(mouse.Location))
             {
                 Click?.Invoke(null, EventArgs.Empty);
+                mouse.ClickHandled = true;
             }
         }
 

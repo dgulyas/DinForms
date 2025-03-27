@@ -8,9 +8,18 @@ namespace ThemisEngine.EngineUtil
         public MouseState MS;
         public bool Clicked;
         public bool Unclicked;
-        public Vector2 MouseLocation;
+        public Vector2 Location;
 
         public bool ClickHandled;
+
+        public MouseInput(){
+            MS = Mouse.GetState();
+
+            Clicked = false;
+            Unclicked = false;
+            Location = new Vector2(MS.X, MS.Y);
+            ClickHandled = true;
+        }
 
         public MouseInput(MouseInput prevMouseInput){
             MS = Mouse.GetState();
@@ -20,9 +29,11 @@ namespace ThemisEngine.EngineUtil
 
             Unclicked = prevMouseInput.MS.LeftButton == ButtonState.Pressed && 
                         MS.LeftButton == ButtonState.Released;
-            MouseLocation = new Vector2(MS.X, MS.Y);
+            Location = new Vector2(MS.X, MS.Y);
 
-            ClickHandled = false;
+            //TODO: Is this a good idea? It's not intuitive.
+            //If there's no click, then it's never handled, which this implies it was.
+            ClickHandled = !Clicked;  
         }
     }
 }

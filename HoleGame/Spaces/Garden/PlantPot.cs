@@ -42,7 +42,7 @@ namespace HoleGame.Spaces.Garden
             }
         }
 
-        public void Update(GameTime gameTime, Vector2? clickLocation)
+        public void Update(GameTime gameTime, MouseInput mouse)
         {
             //Note the difference between the growth rate and the amount
             //the plant is worth when harvested. A more expensive plant
@@ -52,8 +52,10 @@ namespace HoleGame.Spaces.Garden
                 _progress += 4f / _worth;
             }
 
-            if (clickLocation.HasValue && Vector2.Distance(_position, clickLocation.Value) < _potRadius) //clicked in a pot
+            if (mouse.Clicked && !mouse.ClickHandled && Vector2.Distance(_position, mouse.Location) < _potRadius) //clicked in a pot
             {
+                mouse.ClickHandled = true;
+                 
                 if (!_planted) //pot is empty
                 {
                     var currPlantCost = _priceInput.Number;

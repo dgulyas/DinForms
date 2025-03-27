@@ -13,15 +13,17 @@ Much like a file folder can contain files and other folders, creating a nested t
 A new space is defined by inheriting from the BaseSpace class. It should then be added to a space, unless it's the top level space, in which case it will be passed into the engine's constructor.
 A new control is defined by implementing either or both of the IPaintable and IUpdatable interfaces. It should then be added to a space.
 
+A child space has a reference to it's parent space which is automatically set when the child space is added to the parent's collection of children. This lets the child modify the parent, for example by deleting itself from the child collection, or creating another space and adding it to the parent's child collection.
+
 ### IPaintable and IUpdatable
 
 Controls can implement one or both of these interfaces. Something like a timer that triggers an action wouldn't need to be drawn, Something like a logo sprite might just need to be drawn, but has no logic to execute on update.
 
-### Moving spaces
+### Moving spaces (Not supported yet)
 
 Spaces have an offset that's passed to their controls and child spaces in the a Draw function argument. This lets the space be moved around the screen and move all the spaces/controls inside of them.
 
-### Mouse Clicks
+### Mouse Input
 
 The MouseInput class wraps the XNA MouseState class and adds some logic to detect mouse clicks and format the mouse location. It also tracks if a control has handled a click yet, so that other controls ignore it. An instance of the class is passed as an argument in the Update method.
 
@@ -29,6 +31,7 @@ The MouseInput class wraps the XNA MouseState class and adds some logic to detec
 
 The static ColorScheme class tracks colors and provides a dictionary where you can add your own colors. Ideally you would load your colors into ColorScheme on start up and then have all the controls use them. Then changing colors during runtime should change them everywhere. The controls that come with the engine default to these colors.
 
-TODO:
+## TODO:
 Add offset to draw method
-Change update to pass MouseStatus instance instead of click location
+
+Separate engine project into it's own repo and generate nuget package

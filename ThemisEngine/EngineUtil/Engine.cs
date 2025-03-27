@@ -1,6 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
 
 namespace ThemisEngine.EngineUtil
 {
@@ -9,7 +8,7 @@ namespace ThemisEngine.EngineUtil
         private SpriteBatch _spriteBatch;
         private readonly GraphicsDeviceManager _graphics;
 
-        private MouseState _previousMouseState;
+        private MouseInput _previousMouseInput;
         public BaseSpace TopSpace;
 
         public Engine(BaseSpace topSpace)
@@ -21,6 +20,7 @@ namespace ThemisEngine.EngineUtil
         protected override void Initialize()
         {
             IsMouseVisible = true;
+            _previousMouseInput = new MouseInput();
 
             _graphics.IsFullScreen = false;
             _graphics.PreferredBackBufferWidth = (int)Resources.ScreenSize.X;
@@ -42,22 +42,11 @@ namespace ThemisEngine.EngineUtil
 
         protected override void Update(GameTime gameTime)
         {
-            TopSpace.Update(gameTime, GetClickLocation());
+            var newMouseInput = new MouseInput(_previousMouseInput);
+            TopSpace.Update(gameTime, newMouseInput);
+            _previousMouseInput = newMouseInput;
 
             base.Update(gameTime);
-        }
-
-        private Vector2? GetClickLocation()
-        {
-            Vector2? clickLocation = null;
-
-            var mouseState = Mouse.GetState();
-            if (_previousMouseState.LeftButton == ButtonState.Released && mouseState.LeftButton == ButtonState.Pressed)
-            {
-                clickLocation = new Vector2(mouseState.X, mouseState.Y);
-            }
-            _previousMouseState = mouseState;
-            return clickLocation;
         }
 
         protected override void Draw(GameTime gameTime)

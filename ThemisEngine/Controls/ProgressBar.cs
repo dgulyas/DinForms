@@ -49,7 +49,7 @@ namespace ThemisEngine.Controls
             sb.Draw(Resources.Square, bar, color);
         }
 
-        public void Update(GameTime gameTime, Vector2? clickLocation)
+        public void Update(GameTime gameTime, MouseInput mouse)
         {
             if (_progressFunc != null)
             {

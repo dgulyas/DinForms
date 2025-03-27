@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ThemisEngine.EngineUtil;
 using ThemisEngine.Interfaces;
 
 namespace ThemisEngine.Drawing
@@ -20,7 +21,7 @@ namespace ThemisEngine.Drawing
             if(color.HasValue){
                 _color = color.Value;
             }else{
-                _color = Resources.DefaultColor;
+                _color = Colors.DefaultColor;
             }
         }
 

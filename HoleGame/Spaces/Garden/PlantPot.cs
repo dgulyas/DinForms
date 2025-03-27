@@ -1,8 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ThemisEngine;
 using ThemisEngine.Controls;
 using ThemisEngine.Drawing;
+using ThemisEngine.EngineUtil;
 using ThemisEngine.Interfaces;
 
 namespace HoleGame.Spaces.Garden
@@ -34,7 +34,7 @@ namespace HoleGame.Spaces.Garden
 
         public void Draw(SpriteBatch sb)
         {
-            sb.DrawCircle(_position, 100, 30, Resources.DefaultColor);
+            sb.DrawCircle(_position, 100, 30, Colors.DefaultColor);
 
             if (_planted)
             {

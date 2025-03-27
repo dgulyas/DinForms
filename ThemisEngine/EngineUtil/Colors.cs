@@ -10,8 +10,9 @@ namespace ThemisEngine.EngineUtil
         public static Color Background = new Color(248, 255, 229);
 
         public static Color DefaultBackgroundColor = Color.Black;
+        public static Color DefaultColor = Color.Orange;
 
-        //User defined colors
+        //User Defined colors
         public static Dictionary<string, Color> UD = new Dictionary<string, Color>();
         
     }

@@ -29,7 +29,6 @@ The MouseInput class wraps the XNA MouseState class and adds some logic to detec
 
 The static ColorScheme class tracks colors and provides a dictionary where you can add your own colors. Ideally you would load your colors into ColorScheme on start up and then have all the controls use them. Then changing colors during runtime should change them everywhere. The controls that come with the engine default to these colors.
 
-TODO: 
-Move Game inheritance from game project into engine class
+TODO:
 Add offset to draw method
 Change update to pass MouseStatus instance instead of click location

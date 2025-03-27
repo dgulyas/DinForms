@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ThemisEngine.Drawing;
+using ThemisEngine.EngineUtil;
 using ThemisEngine.Interfaces;
 
 namespace ThemisEngine.Controls
@@ -40,10 +41,10 @@ namespace ThemisEngine.Controls
 
         public void Draw(SpriteBatch sb)
         {
-            sb.DrawRectangle(_outlineRect, Resources.DefaultColor, 2);
+            sb.DrawRectangle(_outlineRect, Colors.DefaultColor, 2);
 
             var bar = new Rectangle(_barRect.X, _barRect.Y, _barRect.Width * Progress / 100, _barRect.Height);
-            var color = Progress < 100 ? Resources.DefaultColor : Color.OrangeRed;
+            var color = Progress < 100 ? Colors.DefaultColor : Color.OrangeRed;
 
             sb.Draw(Resources.Square, bar, color);
         }

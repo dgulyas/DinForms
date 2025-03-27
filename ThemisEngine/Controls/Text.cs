@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ThemisEngine.EngineUtil;
 using ThemisEngine.Interfaces;
 using ThemisEngine.StackUtil;
 
@@ -20,7 +21,7 @@ namespace ThemisEngine.Controls
 
         public SpriteFont Font = Resources.Font;
         public float Scale = 1;
-        public Color Color = Resources.DefaultColor;
+        public Color Color = Colors.DefaultColor;
 
         public Vector2 Position;
         public Vector2 TextSize => Font.MeasureString(TextString) * Scale;

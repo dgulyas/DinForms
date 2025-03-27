@@ -27,7 +27,7 @@ namespace ThemisEngine.Controls
         public Button(string text, Vector2 location = default, Texture2D texture = default, SpriteFont font = default, Color buttonColor = default, Color txtColor = default)
         {
             Texture = texture == default ? Resources.Square : texture;
-            Color = buttonColor == default ? Resources.DefaultColor : buttonColor;
+            Color = buttonColor == default ? Colors.DefaultColor : buttonColor;
             location = location == default ? Vector2.One : location;
 
             if (text != null)

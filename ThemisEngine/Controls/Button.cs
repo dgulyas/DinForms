@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ThemisEngine.Drawing;
 using ThemisEngine.EngineUtil;
 using ThemisEngine.Interfaces;
 using ThemisEngine.StackUtil;
@@ -53,11 +54,10 @@ namespace ThemisEngine.Controls
             }
         }
 
-        public void Draw(SpriteBatch sb)
+        public void Draw(SpriteBatch sb, Vector2 offset)
         {
             if (!Visible) return;
-
-            sb.Draw(Texture, Rect, Color);
+            sb.Draw(Texture, Rect + offset, Color);
             _text?.Draw(sb);
         }
 

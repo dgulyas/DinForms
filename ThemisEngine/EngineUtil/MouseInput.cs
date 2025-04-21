@@ -33,6 +33,8 @@ namespace ThemisEngine.EngineUtil
 
             //TODO: Is this a good idea? It's not intuitive.
             //If there's no click, then it's never handled, which this implies it was.
+            //Also, everything needs to check if it's clicked and then if it's been handled and
+            //then if it's being clicked on.
             ClickHandled = !Clicked;  
         }
     }

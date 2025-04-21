@@ -51,7 +51,6 @@ namespace ThemisEngine.EngineUtil
 
         protected override void Draw(GameTime gameTime)
         {
-            //TODO: Move color to color scheme class
             GraphicsDevice.Clear(Colors.DefaultBackgroundColor);
 
             _spriteBatch.Begin();

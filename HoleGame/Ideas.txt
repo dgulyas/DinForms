@@ -11,4 +11,11 @@ Growth:
 
 
 
-This approach was inspired by thinking about how to implement a confirmation dialog window. If a user is interacting with the controls in the space and a dialog window needs to popup and confirm an action they've taken, you don't want to add the controls for that dialog window into the main space. Instead we can create a new space in the current space and add all the controls to that. Then when the dialog window closes we just delete the space. Furthermore, if there are several overlapping windows, we want the one that's clicked on to move to the top. With spaces it's easy to move the clicked on one to the top of the space list. We can also hide spaces or stop updating a specific space.
+This approach was inspired by thinking about how to implement a confirmation dialog window.
+If a user is interacting with the controls in the space and a dialog window needs to popup
+and confirm an action they've taken, you don't want to add the controls for that dialog window
+into the main space. Instead we can create a new space in the current space and add all the
+controls to that. Then when the dialog window closes we just delete the space. Furthermore,
+if there are several overlapping windows, we want the one that's clicked on to move to the top.
+With spaces it's easy to move the clicked on one to the top of the space list. We can also
+hide spaces or stop updating a specific space.

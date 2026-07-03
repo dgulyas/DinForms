@@ -18,7 +18,7 @@ namespace ThemisEngine.EngineUtil
 
         // Will be assigned the actual parent when it's added to that parent's
         // child space collection.
-        protected BaseSpace _parent;
+        protected BaseSpace _parent = default!;
 
         // Hidden determines if it's drawn or not
         public bool Hidden = false;
@@ -28,6 +28,7 @@ namespace ThemisEngine.EngineUtil
 
         // The area that the space covers. Used for deciding if the click was inside the space
         // and defining control layout
+        //TODO: Should this be a size 0 rectangle, instead of the max size?
         public Rectangle Area = new Rectangle(0,0,(int)Resources.ScreenSize.X, (int)Resources.ScreenSize.Y);
 
         // The spaces contained within this space
@@ -64,7 +65,7 @@ namespace ThemisEngine.EngineUtil
             _childSpaces.AddLast(space);
         }
 
-        public BaseSpace GetSpaceByID(string ID){
+        public BaseSpace GetChildSpaceByID(string ID){
             return _childSpaces.First(s => s.ID == ID);
         }
 
@@ -73,11 +74,12 @@ namespace ThemisEngine.EngineUtil
         }
 
         public virtual void Update(GameTime gameTime, MouseInput mouse)
-        {   
+        {
             if(Paused){
                 return;
             }
 
+            //TODO: Why call this before and after? After should be sufficient?
             UpdateControlLists();
 
             // Iterate backwards, checking from the top of the pile to the bottom
@@ -88,19 +90,21 @@ namespace ThemisEngine.EngineUtil
                 s.Update(gameTime, mouse);
             }, true);
 
-            _updatables.ForEach(u => u.Update(gameTime, mouse)); 
+            _updatables.ForEach(u => u.Update(gameTime, mouse));
             UpdateControlLists();
         }
 
-        public virtual void Draw(SpriteBatch sb)
+        public virtual void Draw(SpriteBatch sb, Vector2 offset)
         {
-            if(!Hidden)
+            if(Hidden)
             {
-                _drawables.ForEach(d => d.Draw(sb));
-
-                // Iterate forwards, drawing from the bottom of the pile to the top
-                _childSpaces.ForEach(s => s.Draw(sb));
+                return;
             }
+
+            _drawables.ForEach(d => d.Draw(sb, offset + Area.Location.ToVector2()));
+
+            // Iterate forwards, drawing from the bottom of the pile to the top
+            _childSpaces.ForEach(s => s.Draw(sb, offset + Area.Location.ToVector2()));
         }
 
         public void AddControl(object control)

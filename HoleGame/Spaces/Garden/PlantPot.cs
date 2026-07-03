@@ -32,13 +32,13 @@ namespace HoleGame.Spaces.Garden
             _priceInput = priceInput;
         }
 
-        public void Draw(SpriteBatch sb)
+        public void Draw(SpriteBatch sb, Vector2 offset)
         {
-            sb.DrawCircle(_position, 100, 30, Colors.DefaultColor);
+            sb.DrawCircle(_position + offset, 100, 30, Colors.DefaultColor);
 
             if (_planted)
             {
-                sb.DrawCircle(_position, _progress, 30, _plantColor);
+                sb.DrawCircle(_position + offset, _progress, 30, _plantColor);
             }
         }
 
@@ -55,7 +55,7 @@ namespace HoleGame.Spaces.Garden
             if (mouse.Clicked && !mouse.ClickHandled && Vector2.Distance(_position, mouse.Location) < _potRadius) //clicked in a pot
             {
                 mouse.ClickHandled = true;
-                 
+
                 if (!_planted) //pot is empty
                 {
                     var currPlantCost = _priceInput.Number;

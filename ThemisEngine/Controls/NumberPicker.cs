@@ -20,7 +20,7 @@ namespace ThemisEngine.Controls
             Vector2 position,
             int startingNumber,
             int[] buttonValues,
-            string formatString = null,
+            string formatString = null!,
             int? minNumber = null,
             int? maxNumber = null)
         {
@@ -43,16 +43,16 @@ namespace ThemisEngine.Controls
             }
         }
 
-        public void Draw(SpriteBatch sb)
+        public void Draw(SpriteBatch sb, Vector2 offset)
         {
-            _currNumberText.Draw(sb);
-            _buttons.ForEach(b => b.Draw(sb));
+            _currNumberText.Draw(sb, offset);
+            _buttons.ForEach(b => b.Draw(sb, offset));
         }
 
         public void Update(GameTime gameTime, MouseInput mouse)
         {
-            _buttons.ForEach(b => b.Update(null, mouse));
-            _currNumberText.Update(null, null);
+            _buttons.ForEach(b => b.Update(null!, mouse));
+            _currNumberText.Update(null!, null!);
         }
 
         private Rectangle AddPriceChangeButton(int amount, Vector2 position)

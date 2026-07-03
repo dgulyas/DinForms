@@ -32,14 +32,14 @@ namespace ThemisEngine.Controls
         /// </summary>
         /// <param name="rect">The space that the progress bar should take up</param>
         /// <param name="progressFunc">A function called every update, setting Progress to it's value</param>
-        public ProgressBar(Rectangle rect, Func<int> progressFunc = null)
+        public ProgressBar(Rectangle rect, Func<int> progressFunc = null!)
         {
             _outlineRect = rect;
             _barRect = new Rectangle(rect.Location + new Point(1, 2), rect.Size - new Point(2, 2));
             _progressFunc = progressFunc;
         }
 
-        public void Draw(SpriteBatch sb)
+        public void Draw(SpriteBatch sb, Vector2 offset)
         {
             sb.DrawRectangle(_outlineRect, Colors.DefaultColor, 2);
 

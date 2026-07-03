@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using ThemisEngine.Interfaces;
 
 namespace ThemisEngine.Drawing
@@ -12,7 +13,7 @@ namespace ThemisEngine.Drawing
             DrawAction = drawAction;
         }
 
-        public void Draw(SpriteBatch sb)
+        public void Draw(SpriteBatch sb, Vector2 offset)
         {
             DrawAction(sb);
         }

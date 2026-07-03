@@ -17,7 +17,7 @@ namespace ThemisEngine.Controls
 
         public string TextString = "";
         public string FormatString = "";
-        public Func<string> FormatValue;
+        public Func<string> FormatValue = default!;
 
         public SpriteFont Font = Resources.Font;
         public float Scale = 1;
@@ -30,7 +30,7 @@ namespace ThemisEngine.Controls
 
         public Text() { }
 
-        public Text(Vector2 pos, string tString, string fString = null, string formatValues = null)
+        public Text(Vector2 pos, string tString, string fString = null!, string formatValues = null!)
         {
             Position = pos;
             TextString = tString;
@@ -54,14 +54,14 @@ namespace ThemisEngine.Controls
         {
             FormatString = fString;
             FormatValue = fValue;
-            Update(null, null);
+            Update(null!, null!);
             if (pos.HasValue)
             {
                 Position = pos.Value;
             }
         }
 
-        public void Draw(SpriteBatch sb)
+        public void Draw(SpriteBatch sb, Vector2 offset)
         {
             sb.DrawString(Font, TextString, Position, Color, 0, Vector2.Zero, Scale, SpriteEffects.None, 0);
         }

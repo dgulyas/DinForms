@@ -13,7 +13,7 @@ namespace ThemisEngine.Drawing
         #region Private Members
 
         private static readonly Dictionary<string, List<Vector2>> circleCache = [];
-        private static Texture2D pixel;
+        private static Texture2D pixel = default!;
 
         #endregion
 

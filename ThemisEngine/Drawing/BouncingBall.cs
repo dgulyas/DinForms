@@ -29,13 +29,13 @@ namespace ThemisEngine.Drawing
             _end = end;
             _location = start;
 
-            _step = new Vector2((end.X - start.X) / 40, (end.Y - start.Y) / 40); 
+            _step = new Vector2((end.X - start.X) / 40, (end.Y - start.Y) / 40);
         }
 
-        public void Draw(SpriteBatch sb)
+        public void Draw(SpriteBatch sb, Vector2 offset)
         {
             var textureCenter = new Vector2(Resources.Circle.Width / 2, Resources.Circle.Height / 2);
-            sb.Draw(Resources.Circle, _location, null, _color, 0f, textureCenter, 1f, SpriteEffects.None, 1f);
+            sb.Draw(Resources.Circle, _location + offset - textureCenter, _color);
         }
 
         public void Update(GameTime gameTime, MouseInput mouse)

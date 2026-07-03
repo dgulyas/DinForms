@@ -11,7 +11,11 @@ namespace HoleGame.Spaces.BasicWindows
         public Color BackgroundColor;
         public Color BorderColor;
 
+        public BaseSpace ContainedSpace;
+
         public override string ID { get => id; set => id = value; }
+
+        private int _borderSize = 8;
 
         public override void Initialize()
         {
@@ -29,19 +33,28 @@ namespace HoleGame.Spaces.BasicWindows
             AddControl(bb);
         }
 
-        private void MakeBorder(int borderSize = 8)
+        private void MakeBorder(int borderSize = -1)
         {
-            var box = new Box(new Rectangle(Area.Left, Area.Top, Area.Width, borderSize + 30), BorderColor);
+            if(borderSize > 0){
+                _borderSize = borderSize;
+            }
+
+            var box = new Box(new Rectangle(Area.Left, Area.Top, Area.Width, _borderSize + 62), BorderColor);
             AddControl(box);
-            box = new Box(new Rectangle(Area.Left, Area.Top, borderSize, Area.Height), BorderColor);
+            box = new Box(new Rectangle(Area.Left, Area.Top, _borderSize, Area.Height), BorderColor);
             AddControl(box);
-            box = new Box(new Rectangle(Area.Left, Area.Bottom - borderSize, Area.Width, borderSize), BorderColor);
+            box = new Box(new Rectangle(Area.Left, Area.Bottom - _borderSize, Area.Width, _borderSize), BorderColor);
             AddControl(box);
-            box = new Box(new Rectangle(Area.Right - borderSize, Area.Top, borderSize, Area.Height), BorderColor);
+            box = new Box(new Rectangle(Area.Right - _borderSize, Area.Top, _borderSize, Area.Height), BorderColor);
             AddControl(box);
         }
 
+        //TODO: test this
+        private Rectangle GetInnerWindowRect(){
+            return new Rectangle(Area.Left + _borderSize, Area.Top + _borderSize + 62, Area.Width - (2 * _borderSize), Area.Height - _borderSize - _borderSize - 62);
+        }
+
         private string id;
-        
+
     }
 }

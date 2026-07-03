@@ -14,7 +14,7 @@ namespace ThemisEngine.Controls
         /// </summary>
         public bool Enabled = true;
 
-        public event EventHandler Trigger;
+        public event EventHandler Trigger = default!;
 
         public Timer(double triggerIntervalMilliseconds)
         {

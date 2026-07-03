@@ -18,14 +18,14 @@ namespace ThemisEngine.Controls
         public Color Color;
         public bool Visible = true;
 
-        public event EventHandler Click;
+        public event EventHandler Click = default!;
 
         private static readonly int textXOffset = 10;
         private static readonly int textYOffset = 6;
 
-        private readonly Text _text;
+        private readonly Text _text = default!;
 
-        public Button(string text, Vector2 location = default, Texture2D texture = default, SpriteFont font = default, Color buttonColor = default, Color txtColor = default)
+        public Button(string text, Vector2 location = default, Texture2D texture = default!, SpriteFont font = default!, Color buttonColor = default, Color txtColor = default)
         {
             Texture = texture == default ? Resources.Square : texture;
             Color = buttonColor == default ? Colors.DefaultColor : buttonColor;
@@ -57,8 +57,8 @@ namespace ThemisEngine.Controls
         public void Draw(SpriteBatch sb, Vector2 offset)
         {
             if (!Visible) return;
-            sb.Draw(Texture, Rect + offset, Color);
-            _text?.Draw(sb);
+            sb.Draw(Texture, Rect, Color);
+            _text?.Draw(sb, offset);
         }
 
         public void SetLocation(int X, int Y)

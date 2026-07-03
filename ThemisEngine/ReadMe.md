@@ -23,7 +23,7 @@ Controls can implement one or both of these interfaces. Something like a timer t
 
 ### Moving spaces (Not supported yet)
 
-Spaces have an offset that's passed to their controls and child spaces when they're drawn. Moving a space means moving this offset. This lets the controls inside of a space move with the space. Controls should draw themselves relative to this point, not relative to the screen. Unless that's what you want. I'm not your mom.
+Spaces have an offset that's passed to their controls and child spaces when they're drawn. Moving a space means moving/changing this offset. This lets the controls inside of a space move with the space. Controls should draw themselves relative to this point, not relative to the screen. Unless that's what you want. I'm not your mom.
 
 For example, if you want the space to move up when the scroll wheel is used, you could create a control that checks mouse state on update, and adjusts the space's offset. The space would then pass this offset to everything that's drawn inside of it.
 
@@ -40,8 +40,12 @@ The state of the keyboard will eventually be passed around during update, simila
 The static ColorScheme class tracks colors and provides a dictionary where you can add your own colors. Ideally you would load your colors into ColorScheme on start up and then have all the controls use them. Then changing colors during runtime should change them everywhere. The controls that come with the engine default to these colors.
 
 ## TODO:
-Add offset to draw method
+Add offset to draw method (TODO: What does this mean?)
 Add keyboard input
 Implement adding and using resources (fonts, Textures, ect) from outside the engine
 
 Separate engine project into it's own repo and generate nuget package
+
+Make a control that iterates through the list of child spaces and draws a button for each. Clicking on the button brings the space to the top and makes it visible, or hides it.
+
+There's no support of only drawing part of a control, which would be useful if it was only half in the window. Maybe draw them to a texture and then draw part of the texture? Possible to click on a control that's outside of its window, but checking that it's in the window's bounds solves that. Make sure to check it's in the actual window, not in like the window border.

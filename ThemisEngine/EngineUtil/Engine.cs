@@ -5,10 +5,10 @@ namespace ThemisEngine.EngineUtil
 {
     public class Engine : Game
     {
-        private SpriteBatch _spriteBatch;
+        private SpriteBatch _spriteBatch = default!;
         private readonly GraphicsDeviceManager _graphics;
 
-        private MouseInput _previousMouseInput;
+        private MouseInput _previousMouseInput = default!;
         public BaseSpace TopSpace;
 
         public Engine(BaseSpace topSpace)
@@ -54,7 +54,7 @@ namespace ThemisEngine.EngineUtil
             GraphicsDevice.Clear(Colors.DefaultBackgroundColor);
 
             _spriteBatch.Begin();
-            TopSpace.Draw(_spriteBatch);
+            TopSpace.Draw(_spriteBatch, new Vector2(0,0));
             _spriteBatch.End();
 
             base.Draw(gameTime);

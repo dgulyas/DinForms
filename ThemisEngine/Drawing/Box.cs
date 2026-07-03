@@ -25,7 +25,7 @@ namespace ThemisEngine.Drawing
             }
         }
 
-        public void Draw(SpriteBatch sb)
+        public void Draw(SpriteBatch sb, Vector2 offset)
         {
             sb.Draw(Resources.Square, _rect, _color);
         }

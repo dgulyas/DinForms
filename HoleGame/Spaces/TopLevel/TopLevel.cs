@@ -10,7 +10,6 @@ namespace HoleGame.Spaces.TopLevel
         public override string ID { get => spaceTitle; set => spaceTitle = value; }
 
         private string spaceTitle;
-        private string id;
 
         public override void Initialize()
         {
@@ -19,14 +18,16 @@ namespace HoleGame.Spaces.TopLevel
 
             Hidden = false;
 
-            for(int i = 1; i < 7; i++){
+            for(int i = 1; i < 8; i++){
                 CreateWindow(i);
             }
 
-        } 
+        }
 
-        private void CreateWindow(int offset){
-            
+        private void CreateWindow(int offset)
+        {
+            //var bBallSpace =
+
             var win = new BasicWindow
             {
                 BorderColor = Colors.Frame,

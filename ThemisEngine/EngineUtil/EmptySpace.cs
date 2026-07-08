@@ -11,6 +11,10 @@ namespace ThemisEngine.EngineUtil
 
         private string spaceTitle;
 
+        public EmptySpace(string st = ""){
+            spaceTitle = st;
+        }
+
 
         public override void Initialize()
         {}

@@ -28,10 +28,12 @@ namespace ThemisEngine.EngineUtil
 
         // The area that the space covers. Used for deciding if the click was inside the space
         // and defining control layout
-        //TODO: Should this be a size 0 rectangle, instead of the max size?
+        //TODO: Should this default to a size 0 rectangle, instead of the max size? Probably yes.
+        // Is the X,Y of this the offset within the parent space????
         public Rectangle Area = new Rectangle(0,0,(int)Resources.ScreenSize.X, (int)Resources.ScreenSize.Y);
 
         // The spaces contained within this space
+        // The space at [0] is on the bottom.
         private LinkedList<BaseSpace> _childSpaces = new LinkedList<BaseSpace>();
 
         // A control can be in both of the following lists.
@@ -94,17 +96,20 @@ namespace ThemisEngine.EngineUtil
             UpdateControlLists();
         }
 
-        public virtual void Draw(SpriteBatch sb, Vector2 offset)
+        public virtual void Draw(SpriteBatch sb, Vector2 parentOffset)
         {
             if(Hidden)
             {
                 return;
             }
 
-            _drawables.ForEach(d => d.Draw(sb, offset + Area.Location.ToVector2()));
+            //This is the offset for this space.
+            var ourOffset = parentOffset + Area.Location.ToVector2();
 
-            // Iterate forwards, drawing from the bottom of the pile to the top
-            _childSpaces.ForEach(s => s.Draw(sb, offset + Area.Location.ToVector2()));
+            _drawables.ForEach(d => d.Draw(sb, ourOffset));
+
+            // Iterate from 0 to n, drawing from the bottom of the pile to the top
+            _childSpaces.ForEach(s => s.Draw(sb, ourOffset));
         }
 
         public void AddControl(object control)

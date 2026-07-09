@@ -26,8 +26,6 @@ namespace HoleGame.Spaces.TopLevel
 
         private void CreateWindow(int offset)
         {
-            //var bBallSpace =
-
             var win = new BasicWindow
             {
                 BorderColor = Colors.Frame,

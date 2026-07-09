@@ -1,6 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ThemisEngine.Drawing;
 using ThemisEngine.EngineUtil;
 using ThemisEngine.Interfaces;
 using ThemisEngine.StackUtil;
